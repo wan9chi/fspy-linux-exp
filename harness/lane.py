@@ -101,21 +101,20 @@ def claim(lane, shard=None, offset=0):
         # requeued repos (fixer overrides) first
         rq = os.path.join(EXP, "requeue.txt")
         if os.path.exists(rq):
+            # each line grants the repo one more attempt
             with open(rq) as f:
-                for line in f:
-                    r = line.strip()
-                    if not r:
-                        continue
-                    attempts = sum(1 for c in claims if c["repo"] == r)
-                    if attempts == 1:
-                        e = next((q for q in queue if q["repo"] == r), None)
-                        if e:
-                            d = os.path.join(RESULTS, slug(r))
-                            if os.path.isdir(d):
-                                os.replace(d, d + ".attempt1")
-                            with open(claims_p, "a") as f2:
-                                f2.write(json.dumps({"repo": r, "lane": lane, "at": now(), "attempt": 2}) + "\n")
-                            return dict(e, attempt=2)
+                lines = [ln.strip() for ln in f if ln.strip()]
+            for r in dict.fromkeys(lines):
+                attempts = sum(1 for c in claims if c["repo"] == r)
+                if 1 <= attempts < 1 + lines.count(r):
+                    e = next((q for q in queue if q["repo"] == r), None)
+                    if e:
+                        d = os.path.join(RESULTS, slug(r))
+                        if os.path.isdir(d):
+                            os.replace(d, f"{d}.attempt{attempts}")
+                        with open(claims_p, "a") as f2:
+                            f2.write(json.dumps({"repo": r, "lane": lane, "at": now(), "attempt": attempts + 1}) + "\n")
+                        return dict(e, attempt=attempts + 1)
         for e in queue:
             if e["repo"] in taken:
                 continue

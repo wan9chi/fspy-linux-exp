@@ -272,21 +272,23 @@ def access_sets(case_dir, norm):
             continue
         if r != p and os.path.exists(r):
             aliases[n] = norm(r)
+    # stored sets were computed while the checkout existed: an offline re-analysis only adds to them
     ap = os.path.join(case_dir, "aliases.txt.gz")
+    if os.path.exists(ap):
+        with gzip.open(ap, "rt", encoding="utf-8") as g:
+            stored = dict(l.split("\t", 1) for l in g.read().splitlines() if "\t" in l)
+        aliases = dict(stored, **aliases)
     if aliases:
         with gzip.open(ap, "wt", encoding="utf-8") as g:
             g.write("\n".join(f"{a}\t{b}" for a, b in sorted(aliases.items())))
-    elif os.path.exists(ap):
-        with gzip.open(ap, "rt", encoding="utf-8") as g:
-            aliases = dict(l.split("\t", 1) for l in g.read().splitlines() if "\t" in l)
     sets["aliases"] = aliases
     lp = os.path.join(case_dir, "links.txt.gz")
+    if os.path.exists(lp):
+        with gzip.open(lp, "rt", encoding="utf-8") as g:
+            links |= set(g.read().splitlines())
     if links:
         with gzip.open(lp, "wt", encoding="utf-8") as g:
             g.write("\n".join(sorted(links)))
-    elif os.path.exists(lp):  # offline re-analysis: checkout is gone
-        with gzip.open(lp, "rt", encoding="utf-8") as g:
-            links = set(g.read().splitlines())
     sets["link_targets"] = links
     return sets
 
