@@ -267,11 +267,26 @@ def run_mode(mode, case, case_dir, vp, work, env, cpus, tag):
         p = subprocess.Popen(argv, cwd=cwd, env=renv, stdout=fo, stderr=fe, stdin=subprocess.DEVNULL, start_new_session=True)
         s = Sampler(p.pid, tag)
         s.start()
-        rc = p.wait()
+        disk_abort = False
+        while True:
+            try:
+                rc = p.wait(timeout=5)
+                break
+            except subprocess.TimeoutExpired:
+                if not disk_abort and disk_free_gb() < 2.5:
+                    # a runaway build would fill the disk for every lane: stop this run
+                    disk_abort = True
+                    try:
+                        os.killpg(p.pid, signal.SIGKILL)
+                    except OSError:
+                        pass
+                    reap(tag)
     wall = time.monotonic() - t0
     s.stop()
     leftovers = reap(tag)
     r = {"argv_rc": rc, "wall": round(wall, 2), "leftovers": leftovers}
+    if disk_abort:
+        r["disk_abort"] = True
     r.update(s.result())
     try:
         with open(timef) as f:
@@ -297,6 +312,10 @@ def run_mode(mode, case, case_dir, vp, work, env, cpus, tag):
     else:
         r["rc"] = rc
     return r
+
+
+class DiskLow(Exception):
+    pass
 
 
 def run_case(case, info, rdir, work, lane, cpus, modes=None, ctx=None):
@@ -326,8 +345,12 @@ def run_case(case, info, rdir, work, lane, cpus, modes=None, ctx=None):
     base_tag = f"{lane}-{os.getpid()}-{int(time.time())}"
     for mode in modes or MODES:
         wait_for_memory()
+        if disk_free_gb() < 5:
+            raise DiskLow(f"{disk_free_gb():.1f} GB free before {mode}")
         runs[mode] = run_mode(mode, case, case_dir, vp, work, env, cpus, f"{base_tag}-{mode}")
         write_json(os.path.join(case_dir, "runs.json"), runs)
+        if runs[mode].get("disk_abort"):
+            raise DiskLow(f"disk below 2.5 GB during {mode}")
         if mode == "untracked" and runs[mode]["rc"] != 0 and not modes:
             break
     if not modes and runs["untracked"]["rc"] == 0:
@@ -386,11 +409,16 @@ def process(entry, lane, cpus, keep=False):
         log(f"FAIL {entry['repo']} {info['fail']['class']}:{info['fail']['stage']} ({time.time() - t0:.0f}s)")
         if not keep:
             clean_dir(work)
+        free_disk(lane)
         return
     ctx = repo_ctx(work, lane)
     write_json(os.path.join(rdir, "ctx.json"), ctx)
     classes = {}
+    disk_low = None
     for case in info["cases"]:
+        if disk_low:
+            classes[case["id"]] = ["SKIPPED_DISK"]
+            continue
         if time.time() - t0 > REPO_BUDGET:
             log(f"BUDGET {entry['repo']} skip {case['id']}")
             classes[case["id"]] = ["SKIPPED_BUDGET"]
@@ -398,6 +426,11 @@ def process(entry, lane, cpus, keep=False):
         try:
             res = run_case(case, info, rdir, work, lane, cpus, ctx=ctx)
             classes[case["id"]] = res["classes"]
+        except DiskLow as ex:
+            disk_low = str(ex)
+            classes[case["id"]] = ["SKIPPED_DISK"]
+            log(f"DISK {entry['repo']} {case['id']} {ex}")
+            clean_dir(work)
         except Exception as ex:  # noqa: BLE001
             classes[case["id"]] = ["HARNESS_ERROR"]
             log(f"HARNESS_ERROR {entry['repo']} {case['id']} {ex!r}")
@@ -409,6 +442,15 @@ def process(entry, lane, cpus, keep=False):
     if not keep:
         clean_dir(work)
     clean_dir(tmp)
+    free_disk(lane)
+
+
+def free_disk(lane):
+    clean_dir(os.path.join(EXP, "lanes", lane, "pmcache"))
+    if disk_free_gb() < 20:
+        log(f"disk {disk_free_gb():.1f} GB free: pruning the store")
+        subprocess.run([sys.executable, "-I", os.path.join(HARNESS, "prune-store.py")], timeout=3600)
+        log(f"disk {disk_free_gb():.1f} GB free after prune")
 
 
 def main():

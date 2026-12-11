@@ -33,7 +33,8 @@ BRIDGE = "https://registry-bridge.viteplus.dev"
 SRC_EXT = {".ts": "//", ".tsx": "//", ".js": "//", ".jsx": "//", ".mjs": "//", ".cjs": "//", ".mts": "//", ".cts": "//",
            ".css": "/*", ".scss": "/*", ".less": "/*", ".vue": "<!--", ".svelte": "<!--", ".html": "<!--", ".md": "<!--",
            ".mdx": "{/*", ".astro": "<!--"}
-TASK_RE = re.compile(r"^\s*\[\d+\]\s+(\S+?):\s+\$ ")
+# `  [2] pkg#task: ~/sub$ cmd ✓` (the cwd is shown when it isn't the package root)
+TASK_RE = re.compile(r"^\s*\[(\d+)\]\s+(\S+?):\s+(?:\S*\$|\$)\s(.*?)(?:\s+([✓✗])(?:\s+\(.*\))?)?\s*$")
 STATUS_RE = re.compile(r"^\s*→\s+(.*)$")
 
 
@@ -97,7 +98,9 @@ def parse_summary(text):
     for line in text.splitlines():
         m = TASK_RE.match(line)
         if m:
-            cur = {"task": m.group(1), "status": "", "inputs": [], "outputs": []}
+            # one task can run several commands; each is its own cache entry
+            cur = {"task": f"[{m.group(1)}] {m.group(2)}: {m.group(3)}", "status": "", "inputs": [], "outputs": [],
+                   "failed": m.group(4) == "✗"}
             tasks.append(cur)
             in_inputs = False
             continue
@@ -125,12 +128,38 @@ def parse_summary(text):
     return tasks
 
 
+def kind(t):
+    # vp never caches a failed run, so a failed task can't be expected to hit
+    return "failed" if t.get("failed") else status_kind(t["status"])
+
+
+def task_key(tid):
+    # "[3] pkg#task: cmd" -> "pkg#task: cmd"; summaries list tasks in completion order, and one
+    # invocation can run the same task more than once
+    return re.sub(r"^\[\d+\]\s*", "", tid)
+
+
+def run3_verdict(readers, run2_tasks, run3_tasks):
+    """False hit: a task that read the edited file and has no miss in run 3. Suspect: a hit in run 3
+    that replays the same saved time as run 2 (the old entry) although another occurrence missed."""
+    keys = {task_key(r) for r in readers}
+    old_saved = {(task_key(t[0]), t[2]) for t in run2_tasks if t[1] == "hit"}
+    false_hits, suspects = [], []
+    for k in sorted(keys):
+        occ = [t for t in run3_tasks if task_key(t[0]) == k]
+        if occ and not any(t[1] == "miss" for t in occ) and any(t[1] == "hit" for t in occ):
+            false_hits.append(k)
+        elif any(t[1] == "hit" and (k, t[2]) in old_saved for t in occ):
+            suspects.append(k)
+    return false_hits, suspects
+
+
 def status_kind(s):
     if s.startswith("Cache hit") or s.startswith("Remote cache hit"):
         return "hit"
     if s.startswith("Cache miss"):
         return "miss"
-    if s.startswith("Not cached"):
+    if s.startswith("Not cached") or s.startswith("Cache disabled"):
         return "notcached"
     return "other"
 
@@ -218,10 +247,11 @@ def preview_install(work, jwork, pm, version, env, logf):
         if isinstance(pkg.get("pnpm"), dict) and "overrides" in pkg["pnpm"]:
             pkg["pnpm"]["overrides"].update(ov)
         yaml.safe_dump(ws, open(wsp, "w"), sort_keys=False)
-        cmd = ["pnpm", "install", "--no-frozen-lockfile", f"--registry={BRIDGE}/"]
+        cmd = ["pnpm", "install", "--no-frozen-lockfile", f"--registry={BRIDGE}/", "--config.strict-peer-dependencies=false"]
     elif pm == "npm":
-        pkg.setdefault("overrides", {}).update(ov)
-        cmd = ["npm", "install", "--no-audit", "--no-fund", f"--registry={BRIDGE}/"]
+        direct = {**(pkg.get("dependencies") or {}), **(pkg.get("devDependencies") or {}), **(pkg.get("optionalDependencies") or {})}
+        pkg.setdefault("overrides", {}).update({k: v for k, v in ov.items() if k not in direct or direct[k] == v})
+        cmd = ["npm", "install", "--no-audit", "--no-fund", f"--registry={BRIDGE}/", "--min-release-age=0"]
     elif pm.startswith("yarn"):
         pkg.setdefault("resolutions", {}).update(ov)
         cmd = ["yarn", "install"]
@@ -229,8 +259,9 @@ def preview_install(work, jwork, pm, version, env, logf):
         pkg.setdefault("overrides", {}).update(ov)
         cmd = ["bun", "install"]
     json.dump(pkg, open(pkgp, "w"), indent=2)
+    # bridge builds are minutes old: switch off minimum-release-age gates
     ienv = dict(env, npm_config_registry=BRIDGE, YARN_NPM_REGISTRY_SERVER=BRIDGE, YARN_ENABLE_IMMUTABLE_INSTALLS="false",
-                BUN_CONFIG_REGISTRY=BRIDGE)
+                YARN_NPM_MINIMAL_AGE_GATE="0", BUN_CONFIG_REGISTRY=BRIDGE)
     rc = lane.sh(cmd, jwork, ienv, logf, 1500)
     return rc, ov
 
@@ -250,7 +281,7 @@ def check_repo(pc, a):
     finally:
         shutil.rmtree(work, ignore_errors=True)
     n = res.get("new") or {}
-    res["valid"] = not res.get("error") and any(t[1] != "notcached" for t in (n.get("run1") or {}).get("tasks", []))
+    res["valid"] = not res.get("error") and any(t[1] in ("hit", "miss") for t in (n.get("run1") or {}).get("tasks", []))
     return res
 
 
@@ -313,13 +344,20 @@ def _check_repo(pc, a):
         r = {}
         rc1, t1, w1 = run_vp(vp, ["run", "-v"] + task_args, cwd, env, os.path.join(odir, f"{impl}-run1.txt"))
         s1 = parse_summary(t1)
+        if not any(kind(t) == "miss" for t in s1):
+            # nothing cacheable succeeded (cache disabled, or the task fails with the preview): not a usable repo
+            r["run1"] = {"rc": rc1, "wall": round(w1, 1), "tasks": [(t["task"], kind(t), t["status"][:160]) for t in s1]}
+            res[impl] = r
+            continue
         rc2, t2, w2 = run_vp(vp, ["run", "-vv"] + task_args, cwd, env, os.path.join(odir, f"{impl}-run2.txt"))
         s2 = parse_summary(t2)
-        r["run1"] = {"rc": rc1, "wall": round(w1, 1), "tasks": [(t["task"], status_kind(t["status"]), t["status"][:160]) for t in s1]}
-        r["run2"] = {"rc": rc2, "wall": round(w2, 1), "tasks": [(t["task"], status_kind(t["status"]), t["status"][:160]) for t in s2]}
+        r["run1"] = {"rc": rc1, "wall": round(w1, 1), "tasks": [(t["task"], kind(t), t["status"][:160]) for t in s1]}
+        r["run2"] = {"rc": rc2, "wall": round(w2, 1), "tasks": [(t["task"], kind(t), t["status"][:160]) for t in s2]}
         # pick the probe file: a source file some task read
         probe = None
         for t in s2:
+            if kind(t) != "hit":
+                continue
             for inp in t["inputs"]:
                 p = inp["path"]
                 ext = os.path.splitext(p)[1]
@@ -338,9 +376,10 @@ def _check_repo(pc, a):
             rc3, t3, w3 = run_vp(vp, ["run", "-v"] + task_args, cwd, env, os.path.join(odir, f"{impl}-run3.txt"))
             s3 = parse_summary(t3)
             r["probe"] = {"file": probe[1], "readers": readers}
-            r["run3"] = {"rc": rc3, "wall": round(w3, 1), "tasks": [(t["task"], status_kind(t["status"]), t["status"][:160]) for t in s3]}
-            r["false_hits"] = [t["task"] for t in s3 if t["task"] in readers and status_kind(t["status"]) == "hit"]
-            r["other_misses"] = [(t["task"], t["status"][:160]) for t in s3 if t["task"] not in readers and status_kind(t["status"]) == "miss"]
+            r["run3"] = {"rc": rc3, "wall": round(w3, 1), "tasks": [(t["task"], kind(t), t["status"][:160]) for t in s3]}
+            r["false_hits"], r["suspect_hits"] = run3_verdict(readers, r["run2"]["tasks"], r["run3"]["tasks"])
+            rk = {task_key(x) for x in readers}
+            r["other_misses"] = [(t["task"], t["status"][:160]) for t in s3 if task_key(t["task"]) not in rk and kind(t) == "miss"]
         else:
             r["probe"] = None
         # new file in a directory no task read as a folder and no task input lives in
@@ -363,10 +402,10 @@ def _check_repo(pc, a):
             rc4, t4, w4 = run_vp(vp, ["run", "-vv"] + task_args, cwd, env, os.path.join(odir, f"{impl}-run4.txt"))
             s4 = parse_summary(t4)
             r["run4"] = {"dir": target, "rc": rc4, "wall": round(w4, 1),
-                         "tasks": [(t["task"], status_kind(t["status"]), t["status"][:200]) for t in s4]}
-            r["false_misses"] = [(t["task"], t["status"][:200]) for t in s4 if status_kind(t["status"]) == "miss"]
-        r["unexpected_run1_hits"] = [t["task"] for t in s1 if status_kind(t["status"]) == "hit"]
-        r["run2_not_hit"] = [(t["task"], t["status"][:200]) for t in s2 if status_kind(t["status"]) != "hit"]
+                         "tasks": [(t["task"], kind(t), t["status"][:200]) for t in s4]}
+            r["false_misses"] = [(t["task"], t["status"][:200]) for t in s4 if kind(t) == "miss"]
+        r["unexpected_run1_hits"] = [t["task"] for t in s1 if kind(t) == "hit"]
+        r["run2_not_hit"] = [(t["task"], t["status"][:200]) for t in s2 if kind(t) == "miss"]
         res[impl] = r
     return res
 
@@ -392,7 +431,8 @@ def run(a):
         try:
             res = check_repo(pc, a)
         except Exception as ex:  # noqa: BLE001
-            res = {"repo": pc["repo"], "case": pc["case"], "error": repr(ex)[:500]}
+            import traceback
+            res = {"repo": pc["repo"], "case": pc["case"], "error": repr(ex)[:500], "trace": traceback.format_exc()[-1500:]}
         valid += bool(res.get("valid"))
         with open(out, "a") as f:
             f.write(json.dumps(res) + "\n")
@@ -412,6 +452,21 @@ def main():
         select(a.rest[0], a.rest[1], int(a.rest[2]) if len(a.rest) > 2 else 15)
     elif a.cmd == "run":
         run(a)
+    elif a.cmd == "reanalyze":
+        # recompute run-3 verdicts in a results file with the current rules
+        out = []
+        for l in open(a.rest[0]):
+            if not l.strip():
+                continue
+            r = json.loads(l)
+            for impl in ("new", "main"):
+                n = r.get(impl) or {}
+                if n.get("probe") and n.get("run3"):
+                    n["false_hits"], n["suspect_hits"] = run3_verdict(n["probe"]["readers"], n["run2"]["tasks"], n["run3"]["tasks"])
+                    rk = {task_key(x) for x in n["probe"]["readers"]}
+                    n["other_misses"] = [(t[0], t[2]) for t in n["run3"]["tasks"] if task_key(t[0]) not in rk and t[1] == "miss"]
+            out.append(json.dumps(r))
+        open(a.rest[0], "w").write("\n".join(out) + "\n")
 
 
 if __name__ == "__main__":

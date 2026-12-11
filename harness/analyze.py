@@ -158,7 +158,7 @@ TMP_MKTEMP = re.compile(r"(?<=[-._])[A-Za-z0-9]{6}(?=/|$)")
 DIGITS = re.compile(r"\d{5,}")
 
 
-LONG_ID = re.compile(r"(?<=/)(?=[A-Za-z0-9_-]*(?:[0-9]|[A-Z][a-z]|[a-z][A-Z]))[A-Za-z0-9_-]{16,}(?=(?:\.[A-Za-z0-9-]+)*(?:/|$))")
+LONG_ID = re.compile(r"(?<=/)(?=[A-Za-z0-9_-]*(?:[0-9]|[A-Z][a-z]|[a-z][A-Z]))[A-Za-z0-9_-]{16,}(?=(?:\.[A-Za-z0-9*-]+)*(?:/|$))")
 
 
 # bundler content hashes: the 8 chars before the extension (`Header_VMHx-syv.mjs`, `page--zX3vNaU.js`)
@@ -166,7 +166,7 @@ BUNDLE_HASH = re.compile(r"(?<=[-_.])(?=[A-Za-z0-9_-]{0,7}[0-9A-Z])[A-Za-z0-9_-]
 
 
 # timestamps in file names (npm debug logs `2026-12-11T19_01_16_804Z-debug-0.log`)
-TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}[_:]\d{2}[_:]\d{2}(?:[_.]\d{1,6})?Z?")
+TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}[-_:]\d{2}[-_:]\d{2}(?:[-_.]\d{1,6})?Z?")
 
 
 # turbopack chunk names end in a 13-char content hash: `[root-of-the-server]__00peoe_39m9u_._.js`
@@ -176,7 +176,22 @@ TURBOPACK_CHUNK = re.compile(r"[0-9a-z_-]{13}(?=\._\.(?:js|css)(?:\.map)?$)")
 ATOMIC_TMP = re.compile(r"\.(tmp|temp)[-._][A-Za-z0-9*_-]{4,}$|\.[A-Za-z0-9]{6,}\.(tmp|temp)$")
 
 
+# git object fan-out dirs, loose-object temp files and git's mkstemp names (`objects/5e`, `tmp_obj_flEbLA`, `.git/t4Xb3W0`):
+# content hashes of commits that carry timestamps, so they differ on every run
+GIT_OBJ_DIR = re.compile(r"(?<=/objects/)(?:\*/)?[0-9a-f]{2}(?=/|$)")
+GIT_TMP = re.compile(r"(?<=/)tmp_obj_[A-Za-z0-9]{6}$|(?<=\.git/)t[A-Za-z0-9]{6}$")
+# a file name that encodes a path under the per-lane TMPDIR (`--home-…-exp-tmp-l2-zeno-run-B0hFpx-project--`)
+ENCODED_TMP = re.compile(r"(?<=/)[^/]*-exp-tmp-[a-z0-9]+-[^/]*")
+
+
+UUID = re.compile(r"(?:[0-9a-f]{8}|\*)-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-(?:[0-9a-f]{12}|\*)", re.I)
+
+
 def generic(path):
+    path = ENCODED_TMP.sub("*", path)
+    path = GIT_OBJ_DIR.sub("*", path)
+    path = GIT_TMP.sub("*", path)
+    path = UUID.sub("*", path)
     path = ATOMIC_TMP.sub(".tmp*", path)
     path = TURBOPACK_CHUNK.sub("*", path)
     path = TIMESTAMP.sub("*", path)
@@ -278,7 +293,7 @@ def access_sets(case_dir, norm):
 
 CACHE_DIR_RE = re.compile(
     r"/(\.next/cache|node_modules/\.cache|node_modules/\.vite|node_modules/\.vite-temp|\.turbo|\.nx|\.cache|"
-    r"_cacache|\.parcel-cache|\.svelte-kit|\.nuxt|\.astro|\.angular/cache|\.wrangler|\.eslintcache|\.tsbuildinfo)(/|$)"
+    r"_cacache|node-compile-cache|\.parcel-cache|\.svelte-kit|\.nuxt|\.astro|\.angular/cache|\.wrangler|\.eslintcache|\.tsbuildinfo)(/|$)"
 )
 
 

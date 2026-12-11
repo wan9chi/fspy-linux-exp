@@ -141,6 +141,11 @@ def base_env(lane, node_major, extra=None):
         NUXT_TELEMETRY_DISABLED="1",
         STORYBOOK_DISABLE_TELEMETRY="1",
         GIT_TERMINAL_PROMPT="0",
+        # metadata/download caches per lane, deleted after each repo (they filled the VM disk when shared)
+        npm_config_cache_dir=os.path.join(EXP, "lanes", lane, "pmcache", "pnpm"),
+        pnpm_config_cache_dir=os.path.join(EXP, "lanes", lane, "pmcache", "pnpm"),
+        YARN_CACHE_FOLDER=os.path.join(EXP, "lanes", lane, "pmcache", "yarn"),
+        XDG_CACHE_HOME=os.path.join(EXP, "lanes", lane, "pmcache", "xdg"),  # Cypress, puppeteer, node-gyp downloads
     )
     if m.get("extra_ca"):
         env["NODE_EXTRA_CA_CERTS"] = m["extra_ca"]
