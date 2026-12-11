@@ -108,6 +108,8 @@ class Normalizer:
     def __call__(self, path):
         if "//" in path:
             path = re.sub(r"/{2,}", "/", path)
+        if len(path) > 1 and path.endswith("/"):
+            path = path.rstrip("/") or "/"
         for rx, rep in PROC_RE:
             if rx.match(path):
                 path = rx.sub(rep, path, count=1)
@@ -138,7 +140,11 @@ DIGITS = re.compile(r"\d{5,}")
 LONG_ID = re.compile(r"(?<=/)(?=[A-Za-z0-9_-]*(?:[0-9]|[A-Z][a-z]|[a-z][A-Z]))[A-Za-z0-9_-]{16,}(?=/|$)")
 
 
+ATOMIC_TMP = re.compile(r"\.(tmp|temp)[-._][A-Za-z0-9]{4,}$|\.[A-Za-z0-9]{6,}\.(tmp|temp)$")
+
+
 def generic(path):
+    path = ATOMIC_TMP.sub(".tmp*", path)
     path = LONG_ID.sub("*", path)
     path = GENERIC_SEG.sub("*", path)
     path = DIGITS.sub("*", path)
@@ -371,6 +377,8 @@ def aggregate(out_dir, roots):
     for root in roots:
         env = os.path.basename(os.path.normpath(root))
         for rdir in sorted(os.listdir(root)):
+            if ".partial-" in rdir or ".attempt" in rdir:
+                continue
             rpath = os.path.join(root, rdir)
             info = read_json(os.path.join(rpath, "repo.json"))
             if not info:

@@ -302,12 +302,15 @@ def run_case(case, info, rdir, work, lane, cpus, modes=None, ctx=None):
     write_json(os.path.join(case_dir, "case.json"), case)
     env = base_env(lane, info["node"], load_override(slug(info["repo"])).get("env"))
     vp = find_vp(work, case.get("cwd", "."))
+    run_pre = not modes or "pre" in modes
+    if modes:
+        modes = [m for m in modes if m != "pre"]
     runs = read_json(os.path.join(case_dir, "runs.json"), {}) if modes else {}
     if not vp:
         runs["untracked"] = {"rc": 127, "wall": 0, "error": "no-vp"}
         write_json(os.path.join(case_dir, "runs.json"), runs)
         return analyze.classify(case_dir, ctx)
-    if not modes:
+    if run_pre:
         plog = os.path.join(case_dir, "pre.log")
         for p in case.get("pre", []):
             pcwd = os.path.normpath(os.path.join(work, p.get("cwd", ".")))
@@ -398,7 +401,8 @@ def process(entry, lane, cpus, keep=False):
 def main():
     global LOG_PREFIX
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "prep", "case"])
+    ap.add_argument("cmd", choices=["run", "prep", "case", "trace"])
+    ap.add_argument("--strace", default="trace=openat,openat2,getdents64,execve")
     ap.add_argument("--lane", required=True)
     ap.add_argument("--cpus", default="")
     ap.add_argument("--driver-cpus", default="")
@@ -435,13 +439,36 @@ def main():
         res = run_case(case, info, rdir, work, a.lane, a.cpus, modes=modes, ctx=repo_ctx(work, a.lane))
         print(json.dumps(res, indent=1)[:6000])
         return
+    if a.cmd == "trace":
+        # strace the untracked run of an official case in this lane's prepared copy
+        from common import OFFICIAL_RESULTS
+        sl, cid, out = a.rest[0], a.rest[1], a.rest[2]
+        info = read_json(os.path.join(OFFICIAL_RESULTS, sl, "repo.json"))
+        case = next(c for c in info["cases"] if c["id"] == cid)
+        work = os.path.join(EXP, "lanes", a.lane, "work", sl)
+        env = base_env(a.lane, info["node"], load_override(sl).get("env"))
+        vp = find_vp(work, case.get("cwd", "."))
+        cwd = os.path.normpath(os.path.join(work, case.get("cwd", ".")))
+        argv = ["strace", "-f", "-qq", "-y", "-e", a.strace, "-o", out, vp] + case["args"]
+        if a.cpus:
+            argv = ["taskset", "-c", a.cpus] + argv
+        rc = subprocess.run(argv, cwd=cwd, env=dict(env, **case.get("env", {})), stdin=subprocess.DEVNULL,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=RUN_TIMEOUT * 2).returncode
+        print(json.dumps({"rc": rc, "out": out, "repo": work, "tmp": os.path.join(EXP, "tmp", a.lane)}))
+        return
     shard = None
     if a.shard:
         i, n = a.shard.split("/")
         shard = (int(i), int(n))
-    t_start = time.time()
+    t_start = float(os.environ.get("EXP_LANE_T0") or time.time())
+    os.environ["EXP_LANE_T0"] = str(t_start)
+    code_mtime = max(os.path.getmtime(os.path.join(HARNESS, f)) for f in os.listdir(HARNESS) if f.endswith(".py"))
     log(f"lane start cpus={a.cpus} shard={a.shard} budget={a.budget_minutes}")
     while True:
+        newest = max(os.path.getmtime(os.path.join(HARNESS, f)) for f in os.listdir(HARNESS) if f.endswith(".py"))
+        if newest > code_mtime:
+            log("harness changed; re-exec")
+            os.execv(sys.executable, [sys.executable, "-I", os.path.abspath(__file__)] + sys.argv[1:])
         if os.path.exists(os.path.join(EXP, "STOP")):
             log("STOP file present; exiting")
             break
