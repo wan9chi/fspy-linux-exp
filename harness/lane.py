@@ -212,6 +212,9 @@ def prepare(entry, lane, rdir, work):
         if sh(cmd, jwork, env, plog, 1200, shell=True) != 0:
             return fail("override-pre-install")
     inst = ovr.get("install") or d["pm"]["install"]
+    t_lock = time.time()
+    while os.path.exists(os.path.join(EXP, "STORE_PRUNE.lock")) and time.time() - t_lock < 2400:
+        time.sleep(10)  # prune-store.py is freeing disk; installing now could lose store files
     rc = sh(inst, jwork, env, plog, 1500, shell=isinstance(inst, str))
     if rc != 0:
         t = tail(plog, 60)
@@ -342,7 +345,17 @@ def run_case(case, info, rdir, work, lane, cpus, modes=None, ctx=None):
 
 
 def repo_ctx(work, lane):
-    return {"tmp": os.path.join(EXP, "tmp", lane), "repo": work, "tools": TOOLS, "home": os.path.expanduser("~")}
+    ctx = {"tmp": os.path.join(EXP, "tmp", lane), "repo": work, "tools": TOOLS, "home": os.path.expanduser("~")}
+    real = {}
+    for name, key in (("$TMP", "tmp"), ("$REPO", "repo"), ("$TOOLS", "tools"), ("$HOME", "home")):
+        r = os.path.realpath(ctx[key])
+        if r != ctx[key]:
+            real[name] = r
+    for c in os.listdir(TOOLS):
+        if os.path.islink(os.path.join(TOOLS, c)):
+            real[f"$TOOLS/{c}"] = os.path.realpath(os.path.join(TOOLS, c))
+    ctx["real"] = real
+    return ctx
 
 
 def clean_dir(path):

@@ -22,4 +22,7 @@ for lc in $lanes; do
     fi
   fi
 done
+if [ "$1" = ensure ] && [ "$(df -BG --output=avail "$EXP" | tail -n 1 | tr -dc 0-9)" -lt 12 ] && [ ! -f "$EXP/STORE_PRUNE.lock" ]; then
+  (nohup setsid python3 -I "$EXP/harness/prune-store.py" > /dev/null 2>&1 < /dev/null &) ; echo "prune started"
+fi
 echo "alive=$alive dead=${dead:- none} disk=$(df -BG --output=avail "$EXP" | tail -n 1 | tr -d ' ') mem=$(awk '/MemAvailable/{printf "%.1fG", $2/1e6}' /proc/meminfo) userns=$(sysctl -n kernel.apparmor_restrict_unprivileged_userns 2>/dev/null)"

@@ -64,12 +64,30 @@ def select(cases_csv, out, n=15):
     out_list = []
     for c in chosen:
         pm_order.setdefault(c["pm"], []).append(c)
-    while len(out_list) < n and any(pm_order.values()):
+    while any(pm_order.values()):
         for pm in list(pm_order):
-            if pm_order[pm] and len(out_list) < n:
+            if pm_order[pm]:
                 out_list.append(pm_order[pm].pop(0))
-    write_json(out, {"cases": out_list, "eligible_repos": len(chosen)})
+    write_json(out, {"cases": out_list, "eligible_repos": len(chosen), "target": n})
     print(f"selected {len(out_list)} of {len(chosen)} repos")
+
+
+def on_bridge(name, version):
+    # curl, not urllib: Python's strict X.509 checks reject some CA bundles
+    r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "30", f"{BRIDGE}/{name}/{version}"],
+                       capture_output=True, text=True)
+    return r.stdout.strip() == "200"
+
+
+def installed_version(work, cwd):
+    d = os.path.normpath(os.path.join(work, cwd))
+    while True:
+        p = os.path.join(d, "node_modules", "vite-plus", "package.json")
+        if os.path.exists(p):
+            return json.load(open(p)).get("version")
+        if d == work or len(d) <= len(work):
+            return None
+        d = os.path.dirname(d)
 
 
 def parse_summary(text):
@@ -134,6 +152,7 @@ def preview_install(work, jwork, pm, version, env, logf):
     for m in re.finditer(r"@voidzero-dev/(vite-plus-[a-z]+)(?![a-z-])", texts):
         if m.group(1) in ("vite-plus-core", "vite-plus-test"):
             names.add(f"@voidzero-dev/{m.group(1)}")
+    names = {n for n in names if on_bridge(n, version)}
     ov = {n: version for n in names}
     alias = {}
     pkg_texts = texts
@@ -145,9 +164,38 @@ def preview_install(work, jwork, pm, version, env, logf):
             if f in ("package.json", "pnpm-workspace.yaml"):
                 pkg_texts += open(os.path.join(root, f), errors="replace").read()
     for dep, core in (("vite", "vite-plus-core"), ("vitest", "vite-plus-test")):
-        if re.search(rf"['\"]?{dep}['\"]?\s*:\s*['\"]?npm:@voidzero-dev/{core}@", pkg_texts):
+        if f"@voidzero-dev/{core}" in names and re.search(rf"['\"]?{dep}['\"]?\s*:\s*['\"]?npm:@voidzero-dev/{core}@", pkg_texts):
             alias[dep] = f"npm:@voidzero-dev/{core}@{version}"
     ov.update(alias)
+    # direct dependency specs: npm rejects overrides that conflict with them, and they pin the version for every pm
+    for root, dirs, files in os.walk(jwork):
+        dirs[:] = [d for d in dirs if d not in ("node_modules", ".git")]
+        if root.count(os.sep) - jwork.count(os.sep) >= 3:
+            dirs[:] = []
+        if "package.json" not in files:
+            continue
+        pj = os.path.join(root, "package.json")
+        try:
+            dj = json.load(open(pj))
+        except ValueError:
+            continue
+        changed = False
+        for sec in ("dependencies", "devDependencies", "optionalDependencies"):
+            deps = dj.get(sec) or {}
+            for k in list(deps):
+                if k not in ov:
+                    continue
+                spec = str(deps[k])
+                if spec.startswith(("catalog:", "workspace:")):
+                    continue
+                if k in ("vite", "vitest") and not spec.startswith("npm:@voidzero-dev/"):
+                    continue
+                deps[k] = ov[k]
+                changed = True
+        if changed:
+            json.dump(dj, open(pj, "w"), indent=2)
+    with open(os.path.join(jwork, ".npmrc"), "a") as f:
+        f.write(f"\nregistry={BRIDGE}/\n@voidzero-dev:registry={BRIDGE}/\n")
     pkgp = os.path.join(jwork, "package.json")
     pkg = json.load(open(pkgp))
     if pm == "pnpm":
@@ -156,6 +204,11 @@ def preview_install(work, jwork, pm, version, env, logf):
         if not os.path.exists(wsp):
             ws["packages"] = ["."]
         ws.setdefault("overrides", {}).update(ov)
+        cats = [ws.get("catalog") or {}] + list((ws.get("catalogs") or {}).values())
+        for cat in cats:
+            for k in list(cat):
+                if k in ov:
+                    cat[k] = ov[k]
         excl = ["vite-plus", "@voidzero-dev/*"]
         if ws.get("trustPolicy"):
             ws["trustPolicyExclude"] = sorted(set(ws.get("trustPolicyExclude") or []) | set(excl))
@@ -165,10 +218,10 @@ def preview_install(work, jwork, pm, version, env, logf):
         if isinstance(pkg.get("pnpm"), dict) and "overrides" in pkg["pnpm"]:
             pkg["pnpm"]["overrides"].update(ov)
         yaml.safe_dump(ws, open(wsp, "w"), sort_keys=False)
-        cmd = ["pnpm", "install", "--no-frozen-lockfile"]
+        cmd = ["pnpm", "install", "--no-frozen-lockfile", f"--registry={BRIDGE}/"]
     elif pm == "npm":
         pkg.setdefault("overrides", {}).update(ov)
-        cmd = ["npm", "install", "--no-audit", "--no-fund"]
+        cmd = ["npm", "install", "--no-audit", "--no-fund", f"--registry={BRIDGE}/"]
     elif pm.startswith("yarn"):
         pkg.setdefault("resolutions", {}).update(ov)
         cmd = ["yarn", "install"]
@@ -191,6 +244,17 @@ def run_vp(vp, args, cwd, env, out):
 
 
 def check_repo(pc, a):
+    work = os.path.join(EXP, "lanes", a.lane, "work", slug(pc["repo"]))
+    try:
+        res = _check_repo(pc, a)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    n = res.get("new") or {}
+    res["valid"] = not res.get("error") and any(t[1] != "notcached" for t in (n.get("run1") or {}).get("tasks", []))
+    return res
+
+
+def _check_repo(pc, a):
     repo = pc["repo"]
     sl = slug(repo)
     odir = os.path.join(PDIR, a.mode, sl)
@@ -226,8 +290,10 @@ def check_repo(pc, a):
         vp = lane.find_vp(work, case.get("cwd", "."))
         vr = subprocess.run([vp, "--version"], cwd=cwd, env=env, capture_output=True, text=True)
         res["vp_version"] = (vr.stdout + vr.stderr).strip()[:300]
-        if a.version.split(".")[-1][:7] not in res["vp_version"] and a.version not in res["vp_version"]:
-            res["warn_version"] = True
+        res["installed"] = installed_version(work, case.get("cwd", "."))
+        if res["installed"] != a.version:
+            res["error"] = f"preview-not-installed ({res['installed']})"
+            return res
         vps["new"] = vp
     else:
         with open(os.path.join(jwork, "vite-task.json"), "w") as f:
@@ -302,7 +368,6 @@ def check_repo(pc, a):
         r["unexpected_run1_hits"] = [t["task"] for t in s1 if status_kind(t["status"]) == "hit"]
         r["run2_not_hit"] = [(t["task"], t["status"][:200]) for t in s2 if status_kind(t["status"]) != "hit"]
         res[impl] = r
-    shutil.rmtree(work, ignore_errors=True)
     return res
 
 
@@ -310,17 +375,25 @@ def run(a):
     plan = read_json(a.plan)
     lane.LOG_PREFIX = a.lane
     out = os.path.join(PDIR, f"results-{a.mode}.jsonl")
-    done = set()
+    done, valid = set(), 0
     if os.path.exists(out):
-        done = {json.loads(l)["repo"] for l in open(out) if l.strip()}
+        for l in open(out):
+            if l.strip():
+                r = json.loads(l)
+                done.add(r["repo"])
+                valid += bool(r.get("valid"))
     for pc in plan["cases"]:
+        if valid >= plan.get("target", 15):
+            break
         if pc["repo"] in done:
             continue
+        lane.wait_for_memory()
         lane.log(f"P4 {a.mode} {pc['repo']} {pc['case']}")
         try:
             res = check_repo(pc, a)
         except Exception as ex:  # noqa: BLE001
             res = {"repo": pc["repo"], "case": pc["case"], "error": repr(ex)[:500]}
+        valid += bool(res.get("valid"))
         with open(out, "a") as f:
             f.write(json.dumps(res) + "\n")
         lane.log(f"P4 result {json.dumps(res)[:400]}")

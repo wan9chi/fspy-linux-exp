@@ -145,7 +145,9 @@ def base_env(lane, node_major, extra=None):
     if m.get("extra_ca"):
         env["NODE_EXTRA_CA_CERTS"] = m["extra_ca"]
     if extra:
-        env.update(extra)
+        # override files are shared by machines: `$TOOLS` and `$PATH` expand per machine
+        for k, v in extra.items():
+            env[k] = str(v).replace("$TOOLS", TOOLS).replace("$PATH", env["PATH"])
     return env
 
 

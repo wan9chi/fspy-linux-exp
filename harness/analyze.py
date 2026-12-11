@@ -21,6 +21,7 @@ CRASH_RE = re.compile(
 SUMMARY_LINE_RE = re.compile(r"^\s*fspy: \d+ accesses\. status: .*$", re.M)
 RAND_SEG = re.compile(r"(?<=[-._])(?=[0-9a-zA-Z]*[0-9])[0-9a-zA-Z]{8,}")
 WHOLE_RAND = re.compile(r"^(?=[0-9a-zA-Z]*[0-9])(?=[0-9a-zA-Z]*[a-zA-Z])[0-9a-zA-Z]{8,}$|^[0-9a-f]{8,}$")
+NANOID = re.compile(r"^(?=[A-Za-z0-9_-]*(?:[0-9]|[A-Z][a-z]|[a-z][A-Z]))[A-Za-z0-9_-]{16,}$")
 GENERIC_SEG = re.compile(r"(?<=[-._])(?=[0-9a-zA-Z]*(?:[0-9]|[A-Z][a-z]|[a-z][A-Z]))[0-9a-zA-Z]{6,}")
 PSEUDO = ("/dev/", "/proc/", "/sys/")
 PROC_RE = [
@@ -102,8 +103,26 @@ def load_raw(gz):
 
 
 class Normalizer:
-    def __init__(self, tmp, repo, tools, home):
-        self.subs = [(x.rstrip("/"), name) for x, name in ((tmp, "$TMP"), (repo, "$REPO"), (tools, "$TOOLS"), (home, "$HOME")) if x]
+    def __init__(self, tmp, repo, tools, home, real=None):
+        subs = []
+        for x, name in ((tmp, "$TMP"), (repo, "$REPO"), (tools, "$TOOLS"), (home, "$HOME")):
+            if not x:
+                continue
+            x = x.rstrip("/")
+            subs.append((x, name))
+            # the codespace keeps lanes, TMPDIR and the pnpm store on /tmp behind symlinks; programs report either spelling
+            r = (real or {}).get(name) or os.path.realpath(x)
+            if r and r != x:
+                subs.append((r, name))
+            if name == "$TOOLS" and os.path.isdir(x):
+                for c in os.listdir(x):
+                    cp = os.path.join(x, c)
+                    if os.path.islink(cp):
+                        subs.append((os.path.realpath(cp), f"{name}/{c}"))
+            for k, v in (real or {}).items():
+                if k.startswith(name + "/"):
+                    subs.append((v, k))
+        self.subs = sorted(set(subs), key=lambda t: -len(t[0]))
 
     def __call__(self, path):
         if "//" in path:
@@ -125,6 +144,8 @@ class Normalizer:
                 if k < 0:
                     k = path.find("/node_modules/.cache/")
                 head, rest = path[:k], path[k:]
+            # nanoid-style names (21 chars of [A-Za-z0-9_-]) first, before RAND_SEG cuts them at '-' or '_'
+            rest = "/".join("*" if NANOID.match(seg) else seg for seg in rest.split("/"))
             rest = RAND_SEG.sub("*", rest)
             rest = "/".join("*" if WHOLE_RAND.match(seg) else seg for seg in rest.split("/"))
             path = head + sep + rest
@@ -137,19 +158,36 @@ TMP_MKTEMP = re.compile(r"(?<=[-._])[A-Za-z0-9]{6}(?=/|$)")
 DIGITS = re.compile(r"\d{5,}")
 
 
-LONG_ID = re.compile(r"(?<=/)(?=[A-Za-z0-9_-]*(?:[0-9]|[A-Z][a-z]|[a-z][A-Z]))[A-Za-z0-9_-]{16,}(?=/|$)")
+LONG_ID = re.compile(r"(?<=/)(?=[A-Za-z0-9_-]*(?:[0-9]|[A-Z][a-z]|[a-z][A-Z]))[A-Za-z0-9_-]{16,}(?=(?:\.[A-Za-z0-9-]+)*(?:/|$))")
 
 
-ATOMIC_TMP = re.compile(r"\.(tmp|temp)[-._][A-Za-z0-9]{4,}$|\.[A-Za-z0-9]{6,}\.(tmp|temp)$")
+# bundler content hashes: the 8 chars before the extension (`Header_VMHx-syv.mjs`, `page--zX3vNaU.js`)
+BUNDLE_HASH = re.compile(r"(?<=[-_.])(?=[A-Za-z0-9_-]{0,7}[0-9A-Z])[A-Za-z0-9_-]{8}(?=\.(?:m?js|cjs|css|map|wasm|svg|png|jpe?g|woff2?|json|html)(?:\.map)?$)")
+
+
+# timestamps in file names (npm debug logs `2026-12-11T19_01_16_804Z-debug-0.log`)
+TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}[_:]\d{2}[_:]\d{2}(?:[_.]\d{1,6})?Z?")
+
+
+# turbopack chunk names end in a 13-char content hash: `[root-of-the-server]__00peoe_39m9u_._.js`
+TURBOPACK_CHUNK = re.compile(r"[0-9a-z_-]{13}(?=\._\.(?:js|css)(?:\.map)?$)")
+
+
+ATOMIC_TMP = re.compile(r"\.(tmp|temp)[-._][A-Za-z0-9*_-]{4,}$|\.[A-Za-z0-9]{6,}\.(tmp|temp)$")
 
 
 def generic(path):
     path = ATOMIC_TMP.sub(".tmp*", path)
+    path = TURBOPACK_CHUNK.sub("*", path)
+    path = TIMESTAMP.sub("*", path)
+    path = BUNDLE_HASH.sub("*", path)
     path = LONG_ID.sub("*", path)
     path = GENERIC_SEG.sub("*", path)
     path = DIGITS.sub("*", path)
     if path.startswith("$TMP/"):
         path = TMP_MKTEMP.sub("*", path)
+        # every top-level entry of the per-lane TMPDIR is created by the run itself
+        path = re.sub(r"^\$TMP/[^/]+", "$TMP/*", path)
     return path
 
 
@@ -206,6 +244,27 @@ def access_sets(case_dir, norm):
                         links.add(norm(os.path.realpath(p)))
                 except (OSError, ValueError):
                     pass
+    # main paths new didn't record: their resolved path, for files main reached through a symlinked directory
+    aliases = {}
+    new_paths = {p for p, _ in sets["new1"] | sets["new2"]}
+    for k, p in load_raw(os.path.join(case_dir, "main.raw.gz")) or []:
+        n = norm(p)
+        if n in new_paths or n in aliases:
+            continue
+        try:
+            r = os.path.realpath(p)
+        except (OSError, ValueError):
+            continue
+        if r != p and os.path.exists(r):
+            aliases[n] = norm(r)
+    ap = os.path.join(case_dir, "aliases.txt.gz")
+    if aliases:
+        with gzip.open(ap, "wt", encoding="utf-8") as g:
+            g.write("\n".join(f"{a}\t{b}" for a, b in sorted(aliases.items())))
+    elif os.path.exists(ap):
+        with gzip.open(ap, "rt", encoding="utf-8") as g:
+            aliases = dict(l.split("\t", 1) for l in g.read().splitlines() if "\t" in l)
+    sets["aliases"] = aliases
     lp = os.path.join(case_dir, "links.txt.gz")
     if links:
         with gzip.open(lp, "wt", encoding="utf-8") as g:
@@ -219,7 +278,7 @@ def access_sets(case_dir, norm):
 
 CACHE_DIR_RE = re.compile(
     r"/(\.next/cache|node_modules/\.cache|node_modules/\.vite|node_modules/\.vite-temp|\.turbo|\.nx|\.cache|"
-    r"\.parcel-cache|\.svelte-kit|\.nuxt|\.astro|\.angular/cache|\.wrangler|\.eslintcache|\.tsbuildinfo)(/|$)"
+    r"_cacache|\.parcel-cache|\.svelte-kit|\.nuxt|\.astro|\.angular/cache|\.wrangler|\.eslintcache|\.tsbuildinfo)(/|$)"
 )
 
 
@@ -243,11 +302,17 @@ def compare(sets):
     union_generic = {generic(p) for p in union_paths}
     miss_strict = {x for x in m - union if x[0] not in noise_paths}
     miss_kind_only = {x for x in miss_strict if x[0] in union_paths}
-    miss_pattern = {x for x in miss_strict - miss_kind_only if generic(x[0]) in union_generic}
-    miss_link = {x for x in miss_strict - miss_kind_only - miss_pattern if x[0] in link_targets}
+    # the same file reached through `..` components: new reports the path as the program spelled it
+    union_lexical = {os.path.normpath(p) for p in union_paths if "/.." in p}
+    miss_spelling = {x for x in miss_strict - miss_kind_only if x[0] in union_lexical}
+    miss_pattern = {x for x in miss_strict - miss_kind_only - miss_spelling if generic(x[0]) in union_generic}
+    miss_link = {x for x in miss_strict - miss_kind_only - miss_spelling - miss_pattern if x[0] in link_targets}
     union_cache_roots = {r for r in (cache_root(p) for p in union_paths) if r}
-    miss_cache = {x for x in miss_strict - miss_kind_only - miss_pattern - miss_link if cache_root(x[0]) in union_cache_roots}
-    miss = miss_strict - miss_kind_only - miss_pattern - miss_link - miss_cache
+    miss_cache = {x for x in miss_strict - miss_kind_only - miss_spelling - miss_pattern - miss_link if cache_root(x[0]) in union_cache_roots}
+    aliases = sets.get("aliases", {})
+    miss_alias = {x for x in miss_strict - miss_kind_only - miss_spelling - miss_pattern - miss_link - miss_cache
+                  if aliases.get(x[0]) in union_paths}
+    miss = miss_strict - miss_kind_only - miss_spelling - miss_pattern - miss_link - miss_cache - miss_alias
     kinds_by_path = {}
     for p, k in union:
         kinds_by_path.setdefault(p, set()).add(k)
@@ -274,6 +339,10 @@ def compare(sets):
         "miss_strict": len(miss_strict),
         "miss_kind_only": len(miss_kind_only),
         "miss_pattern_noise": len(miss_pattern),
+        "miss_spelling": len(miss_spelling),
+        "miss_symlink_alias": len(miss_alias),
+        "miss_alias_sample": sorted(f"{k} {p}" for p, k in miss_alias)[:10],
+        "miss_spelling_sample": sorted(f"{k} {p}" for p, k in miss_spelling)[:10],
         "miss_pseudo_fs": len(pseudo - n1 - n2),
         "miss_symlink_target": len(miss_link),
         "miss_cache_state": len(miss_cache),
@@ -327,7 +396,7 @@ def classify(case_dir, ctx):
         cls.append("MAIN_FAIL")
     ok = all(r and r["rc"] == u["rc"] and not r.get("timed_out") for r in (n1, n2, mn))
     if ok:
-        norm = Normalizer(ctx.get("tmp"), ctx.get("repo"), ctx.get("tools"), ctx.get("home"))
+        norm = Normalizer(ctx.get("tmp"), ctx.get("repo"), ctx.get("tools"), ctx.get("home"), ctx.get("real"))
         sets = access_sets(case_dir, norm)
         if sets is not None:
             cmp = compare(sets)
@@ -367,7 +436,7 @@ FIELDS = [
     "u_tree_rss", "n1_tree_rss", "n2_tree_rss", "m_tree_rss",
     "u_maps", "n1_maps", "n2_maps", "m_maps", "n_maps_comm",
     "u_procs", "n1_procs", "n1_acc", "n2_acc", "m_acc",
-    "n_new1", "n_main", "noise", "miss", "miss_kind_only", "miss_pattern_noise", "miss_symlink_target", "miss_cache_state", "miss_pseudo_fs", "extra", "args",
+    "n_new1", "n_main", "noise", "miss", "miss_kind_only", "miss_pattern_noise", "miss_spelling", "miss_symlink_alias", "miss_symlink_target", "miss_cache_state", "miss_pseudo_fs", "extra", "args",
 ]
 
 
@@ -416,7 +485,8 @@ def aggregate(out_dir, roots):
                     "n1_acc": g("new1", "accesses"), "n2_acc": g("new2", "accesses"), "m_acc": g("main", "accesses"),
                     "n_new1": cmp.get("n_new1", ""), "n_main": cmp.get("n_main", ""), "noise": cmp.get("noise", ""),
                     "miss": cmp.get("miss", ""), "miss_kind_only": cmp.get("miss_kind_only", ""),
-                    "miss_pattern_noise": cmp.get("miss_pattern_noise", ""), "miss_symlink_target": cmp.get("miss_symlink_target", ""),
+                    "miss_pattern_noise": cmp.get("miss_pattern_noise", ""), "miss_spelling": cmp.get("miss_spelling", ""), "miss_symlink_alias": cmp.get("miss_symlink_alias", ""),
+                    "miss_symlink_target": cmp.get("miss_symlink_target", ""),
                     "miss_cache_state": cmp.get("miss_cache_state", ""), "miss_pseudo_fs": cmp.get("miss_pseudo_fs", ""),
                     "extra": cmp.get("extra", ""),
                     "args": " ".join(c.get("args", [])),
