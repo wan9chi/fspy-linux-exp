@@ -185,6 +185,8 @@ ATOMIC_TMP = re.compile(r"\.(tmp|temp)[-._][A-Za-z0-9*_-]{3,}$|\.[A-Za-z0-9]{6,}
 # content hashes of commits that carry timestamps, so they differ on every run
 GIT_OBJ_DIR = re.compile(r"(?<=/objects/)(?:\*/)?[0-9a-f]{2}(?=/|$)")
 GIT_TMP = re.compile(r"(?<=/)tmp_obj_[A-Za-z0-9]{6}$|(?<=\.git/)t[A-Za-z0-9]{6}$")
+# rustc's per-invocation temp dirs inside the output dir (`out/rustciIbBbW`, `out/rmetadgKnk8`)
+RUSTC_TMP = re.compile(r"(?<=/)(rustc|rmeta)[A-Za-z0-9]{6}(?=/|$)")
 # a file name that encodes a path under the per-lane TMPDIR (`--home-…-exp-tmp-l2-zeno-run-B0hFpx-project--`)
 ENCODED_TMP = re.compile(r"(?<=/)[^/]*-exp-tmp-[a-z0-9]+-[^/]*")
 
@@ -196,6 +198,7 @@ def generic(path):
     path = ENCODED_TMP.sub("*", path)
     path = GIT_OBJ_DIR.sub("*", path)
     path = GIT_TMP.sub("*", path)
+    path = RUSTC_TMP.sub(r"\1*", path)
     path = UUID.sub("*", path)
     path = ATOMIC_TMP.sub(".tmp*", path)
     path = TURBOPACK_CHUNK.sub("*", path)
