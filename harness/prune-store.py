@@ -58,6 +58,10 @@ def main():
         if os.path.isdir(default_store):
             r = subprocess.run(["pnpm", "store", "prune", "--store-dir", default_store], env=env, capture_output=True, text=True, cwd=EXP, timeout=1800)
             log.write(f"{now()} default store prune rc={r.returncode} {(r.stdout + r.stderr)[-200:]!r}\n")
+        # deleting caches can change what a running case does (a re-download), so only when the prune was not enough
+        if disk_free_gb() >= 10:
+            log.write(f"{now()} done disk={disk_free_gb():.1f}G (caches kept)\n")
+            return
         for d in (os.path.expanduser("~/.cache/pnpm"), os.path.expanduser("~/.cache/yarn"), f"{TOOLS}/bun-cache", f"{TOOLS}/npm-cache",
                   os.path.expanduser("~/.yarn/berry/cache")):
             shutil.rmtree(d, ignore_errors=True)

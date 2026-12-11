@@ -193,6 +193,11 @@ RUST_TEMPFILE = re.compile(r"(?<=/)\.tmp[A-Za-z0-9]{6}(?=/|$)")
 # content-addressed names of objects created at test time (`<sha1>:data.bin`) and ULIDs (`…%3A01M9KGB1S74B5XE37Q25K74CJG%3A…`)
 SHA_PREFIX = re.compile(r"(?<=/)[0-9a-f]{40}(?=:)")
 ULID = re.compile(r"0[0-7][0-9A-HJKMNP-TV-Z]{24}(?![0-9A-Za-z])")
+# jiti cache names flatten the source path with `-`, so a mkdtemp dir shows up as `-XXXXXX-`
+JITI_MKTEMP = re.compile(r"(?<=/jiti/)([^/]*?-)[A-Za-z0-9]{6}(?=-)")
+# mkdtemp-style hidden dirs anywhere (`.registry-757zcs`) and hex temp files (`f0299cdc3344.tmp`)
+HIDDEN_MKTEMP = re.compile(r"(?<=/\.)([A-Za-z0-9_]+-)[A-Za-z0-9]{6}(?=/|$)")
+HEX_TMP = re.compile(r"(?<=/)[0-9a-f]{8,}(?=\.tmp$)")
 # a file name that encodes a path under the per-lane TMPDIR (`--home-…-exp-tmp-l2-zeno-run-B0hFpx-project--`)
 ENCODED_TMP = re.compile(r"(?<=/)[^/]*-exp-tmp-[a-z0-9]+-[^/]*")
 
@@ -209,6 +214,9 @@ def generic(path):
     path = BUNDLE_REQUIRE.sub("*", path)
     path = SHA_PREFIX.sub("*", path)
     path = ULID.sub("*", path)
+    path = JITI_MKTEMP.sub(lambda m: m.group(1) + "*", path)
+    path = HIDDEN_MKTEMP.sub(lambda m: m.group(1) + "*", path)
+    path = HEX_TMP.sub("*", path)
     path = UUID.sub("*", path)
     path = ATOMIC_TMP.sub(".tmp*", path)
     path = TURBOPACK_CHUNK.sub("*", path)
@@ -324,7 +332,7 @@ def access_sets(case_dir, norm):
 
 CACHE_DIR_RE = re.compile(
     r"/(\.next/cache|node_modules/\.cache|node_modules/\.vite|node_modules/\.vite-temp|\.turbo|\.nx|\.cache|"
-    r"_cacache|node-compile-cache|\.parcel-cache|\.svelte-kit|\.nuxt|\.astro|\.angular/cache|\.wrangler|\.eslintcache|\.tsbuildinfo)(/|$)"
+    r"_cacache|node-compile-cache|mesa_shader_cache|\.parcel-cache|\.svelte-kit|\.nuxt|\.astro|\.angular/cache|\.wrangler|\.eslintcache|\.tsbuildinfo)(/|$)"
 )
 
 
