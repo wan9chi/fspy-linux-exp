@@ -198,6 +198,8 @@ JITI_MKTEMP = re.compile(r"(?<=/jiti/)([^/]*?-)[A-Za-z0-9]{6}(?=-)")
 # mkdtemp-style hidden dirs anywhere (`.registry-757zcs`) and hex temp files (`f0299cdc3344.tmp`)
 HIDDEN_MKTEMP = re.compile(r"(?<=/\.)([A-Za-z0-9_]+-)[A-Za-z0-9]{6}(?=/|$)")
 HEX_TMP = re.compile(r"(?<=/)[0-9a-f]{8,}(?=\.tmp$)")
+# pacquet's staging files: `<file>_pacquet-stage_<pid>_<nanos>_<counter>`
+PACQUET_STAGE = re.compile(r"_pacquet-stage_[0-9*]+_[0-9*]+_[0-9*]+$")
 # a file name that encodes a path under the per-lane TMPDIR (`--home-…-exp-tmp-l2-zeno-run-B0hFpx-project--`)
 ENCODED_TMP = re.compile(r"(?<=/)[^/]*-exp-tmp-[a-z0-9]+-[^/]*")
 
@@ -217,6 +219,7 @@ def generic(path):
     path = JITI_MKTEMP.sub(lambda m: m.group(1) + "*", path)
     path = HIDDEN_MKTEMP.sub(lambda m: m.group(1) + "*", path)
     path = HEX_TMP.sub("*", path)
+    path = PACQUET_STAGE.sub("_pacquet-stage_*", path)
     path = UUID.sub("*", path)
     path = ATOMIC_TMP.sub(".tmp*", path)
     path = TURBOPACK_CHUNK.sub("*", path)
