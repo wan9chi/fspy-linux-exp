@@ -178,7 +178,10 @@ TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}[-_:]\d{2}[-_:]\d{2}(?:[-_.]\d{1
 TURBOPACK_CHUNK = re.compile(r"[0-9a-z_-]{13}(?=\._\.(?:js|css)(?:\.map)?$)")
 
 
-ATOMIC_TMP = re.compile(r"\.(tmp|temp)[-._][A-Za-z0-9*_-]{3,}$|\.[A-Za-z0-9]{6,}\.(tmp|temp)$")
+ATOMIC_TMP = re.compile(r"\.(tmp|temp)[-._](?:\*|[A-Za-z0-9*_-]{3,})$|\.[A-Za-z0-9]{6,}\.(tmp|temp)$")
+# random file names before an extension (`conflicts/LpfrnUgNBX.json`), only under the per-run temp dirs: in source dirs
+# the same shape matches real camelCase names
+TMP_RAND_BASENAME = re.compile(r"(?<=/)(?=[0-9a-zA-Z]*(?:[0-9]|[a-z][A-Z]))[0-9a-zA-Z]{8,15}(?=\.[A-Za-z])")
 
 
 # git object fan-out dirs, loose-object temp files and git's mkstemp names (`objects/5e`, `tmp_obj_flEbLA`, `.git/t4Xb3W0`):
@@ -232,8 +235,10 @@ def generic(path):
     if path.startswith("/tmp/"):
         # programs that hardcode /tmp instead of honouring TMPDIR
         path = TMP_MKTEMP.sub("*", path)
+        path = TMP_RAND_BASENAME.sub("*", path)
     if path.startswith("$TMP/"):
         path = TMP_MKTEMP.sub("*", path)
+        path = TMP_RAND_BASENAME.sub("*", path)
         # every top-level entry of the per-lane TMPDIR is created by the run itself
         path = re.sub(r"^\$TMP/[^/]+", "$TMP/*", path)
     return path
