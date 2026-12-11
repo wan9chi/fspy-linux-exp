@@ -1,4 +1,6 @@
-work/
-results/
 *.csv
 *.csv.gz
+*.pyc
+__pycache__/
+results/
+work/

@@ -1,0 +1,63 @@
+name: exp
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: number of shards
+        default: "8"
+      budget_minutes:
+        description: minutes each shard keeps taking repos
+        default: "300"
+      queue_offset:
+        description: first queue index for this wave
+        default: "0"
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      shards: ${{ steps.m.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "list=$(python3 -c 'import json,sys;print(json.dumps(list(range(1,int(sys.argv[1])+1))))' ${{ inputs.shards }})" >> "$GITHUB_OUTPUT"
+      - name: build fspy-cli new and main
+        run: SKIP_PW_DEPS=1 EXP=$HOME/exp bash harness/setup-machine.sh gha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bins
+          path: ~/exp/bin
+  run:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.build.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: actions/download-artifact@v4
+        with:
+          name: bins
+          path: ~/exp/bin
+      - name: setup
+        run: |
+          chmod +x ~/exp/bin/*
+          SKIP_BUILD=1 EXP=$HOME/exp bash harness/setup-machine.sh gha
+          cp -r harness ~/exp/harness
+          cp queue.jsonl ~/exp/queue.jsonl
+          echo '{"env": "gha", "arch": "x86_64", "lanes": {}}' > ~/exp/machine.json
+      - name: lane
+        run: |
+          python3 -I ~/exp/harness/lane.py run --lane g${{ matrix.shard }} --cpus 0-1 \
+            --shard ${{ matrix.shard }}/${{ inputs.shards }} \
+            --budget-minutes ${{ inputs.budget_minutes }} --queue-offset ${{ inputs.queue_offset }}
+      - name: pack
+        if: always()
+        run: tar -C ~/exp -czf results-${{ matrix.shard }}.tgz results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.shard }}
+          path: results-${{ matrix.shard }}.tgz
