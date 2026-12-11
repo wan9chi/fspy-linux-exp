@@ -178,7 +178,7 @@ TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}[-_:]\d{2}[-_:]\d{2}(?:[-_.]\d{1
 TURBOPACK_CHUNK = re.compile(r"[0-9a-z_-]{13}(?=\._\.(?:js|css)(?:\.map)?$)")
 
 
-ATOMIC_TMP = re.compile(r"\.(tmp|temp)[-._][A-Za-z0-9*_-]{4,}$|\.[A-Za-z0-9]{6,}\.(tmp|temp)$")
+ATOMIC_TMP = re.compile(r"\.(tmp|temp)[-._][A-Za-z0-9*_-]{3,}$|\.[A-Za-z0-9]{6,}\.(tmp|temp)$")
 
 
 # git object fan-out dirs, loose-object temp files and git's mkstemp names (`objects/5e`, `tmp_obj_flEbLA`, `.git/t4Xb3W0`):
@@ -345,8 +345,8 @@ def compare(sets):
     union_generic_tf = {generic_tmp_first(p) for p in union_paths if p.startswith(("/tmp/", "$TMP/"))}
     miss_strict = {x for x in m - union if x[0] not in noise_paths}
     miss_kind_only = {x for x in miss_strict if x[0] in union_paths}
-    # the same file reached through `..` components: new reports the path as the program spelled it
-    union_lexical = {os.path.normpath(p) for p in union_paths if "/.." in p}
+    # the same file reached through `.` or `..` components: new reports the path as the program spelled it
+    union_lexical = {os.path.normpath(p) for p in union_paths if "/.." in p or "/./" in p}
     miss_spelling = {x for x in miss_strict - miss_kind_only if x[0] in union_lexical}
     miss_pattern = {x for x in miss_strict - miss_kind_only - miss_spelling
                     if generic(x[0]) in union_generic or generic_tmp_first(x[0]) in union_generic_tf}
