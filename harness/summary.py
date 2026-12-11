@@ -45,7 +45,7 @@ def main():
                     okrepo = True
                 for c in cl:
                     if c in ANOM:
-                        key = f"{rd}/{cid}:{c}"
+                        key = f"{rd}/{cid}:{c}" + (f"#{info['attempt']}" if info.get("attempt", 1) > 1 else "")
                         if key not in seen:
                             anomalies.append(key)
             if okrepo:

@@ -4,6 +4,7 @@ Library: normalize(), load_raw(), classify_case() used by lane.py.
 CLI:     python3 -I analyze.py aggregate OUT_DIR RESULTS_DIR...  -> cases.csv, groups.json
          python3 -I analyze.py case CASE_DIR                     -> re-run classification
 """
+import collections
 import csv
 import gzip
 import json
@@ -165,6 +166,10 @@ LONG_ID = re.compile(r"(?<=/)(?=[A-Za-z0-9_-]*(?:[0-9]|[A-Z][a-z]|[a-z][A-Z]))[A
 BUNDLE_HASH = re.compile(r"(?<=[-_.])(?=[A-Za-z0-9_-]{0,7}[0-9A-Z])[A-Za-z0-9_-]{8}(?=\.(?:m?js|cjs|css|map|wasm|svg|png|jpe?g|woff2?|json|html)(?:\.map)?$)")
 
 
+# inside bundler chunk/asset dirs a hash may be all lowercase (`chunks/dialog-…_txctkpcd.mjs`)
+BUNDLE_HASH_LC = re.compile(r"(?<=/(?:chunks|assets|_astro)/)([^/]*[-_])[a-z]{8}(?=\.(?:m?js|cjs|css)(?:\.map)?$)")
+
+
 # timestamps in file names (npm debug logs `2026-12-11T19_01_16_804Z-debug-0.log`)
 TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}[-_:]\d{2}[-_:]\d{2}(?:[-_.]\d{1,6})?Z?")
 
@@ -196,14 +201,25 @@ def generic(path):
     path = TURBOPACK_CHUNK.sub("*", path)
     path = TIMESTAMP.sub("*", path)
     path = BUNDLE_HASH.sub("*", path)
+    path = BUNDLE_HASH_LC.sub(lambda m: m.group(1) + "*", path)
     path = LONG_ID.sub("*", path)
     path = GENERIC_SEG.sub("*", path)
     path = DIGITS.sub("*", path)
+    if path.startswith("/tmp/"):
+        # programs that hardcode /tmp instead of honouring TMPDIR
+        path = TMP_MKTEMP.sub("*", path)
     if path.startswith("$TMP/"):
         path = TMP_MKTEMP.sub("*", path)
         # every top-level entry of the per-lane TMPDIR is created by the run itself
         path = re.sub(r"^\$TMP/[^/]+", "$TMP/*", path)
     return path
+
+
+def generic_tmp_first(path):
+    """generic() with mkdtemp suffixes cut first: LONG_ID swallows `name-OsKoQK` whole but not `name-ETYLAQ`."""
+    if path.startswith(("/tmp/", "$TMP/")):
+        path = TMP_MKTEMP.sub("*", path)
+    return generic(path)
 
 
 def group_key(path):
@@ -304,6 +320,15 @@ def cache_root(path):
     return generic(path[: m.end(1) + 1]) if m else None
 
 
+def coarse_root(path):
+    if path.startswith("$REPO"):
+        return "$REPO node_modules" if "/node_modules/" in path else "$REPO (outside node_modules)"
+    for r in ("$TOOLS", "$HOME", "$TMP"):
+        if path.startswith(r):
+            return r
+    return "/" + path.split("/")[1] if path.startswith("/") else path.split("/")[0]
+
+
 def compare(sets):
     n1, n2, m = sets["new1"], sets["new2"], sets["main"]
     link_targets = sets.get("link_targets", set())
@@ -317,12 +342,14 @@ def compare(sets):
     union = n1 | n2
     union_paths = {p for p, _ in union}
     union_generic = {generic(p) for p in union_paths}
+    union_generic_tf = {generic_tmp_first(p) for p in union_paths if p.startswith(("/tmp/", "$TMP/"))}
     miss_strict = {x for x in m - union if x[0] not in noise_paths}
     miss_kind_only = {x for x in miss_strict if x[0] in union_paths}
     # the same file reached through `..` components: new reports the path as the program spelled it
     union_lexical = {os.path.normpath(p) for p in union_paths if "/.." in p}
     miss_spelling = {x for x in miss_strict - miss_kind_only if x[0] in union_lexical}
-    miss_pattern = {x for x in miss_strict - miss_kind_only - miss_spelling if generic(x[0]) in union_generic}
+    miss_pattern = {x for x in miss_strict - miss_kind_only - miss_spelling
+                    if generic(x[0]) in union_generic or generic_tmp_first(x[0]) in union_generic_tf}
     miss_link = {x for x in miss_strict - miss_kind_only - miss_spelling - miss_pattern if x[0] in link_targets}
     union_cache_roots = {r for r in (cache_root(p) for p in union_paths) if r}
     miss_cache = {x for x in miss_strict - miss_kind_only - miss_spelling - miss_pattern - miss_link if cache_root(x[0]) in union_cache_roots}
@@ -369,6 +396,8 @@ def compare(sets):
         "miss": len(miss),
         "extra": len(extra),
         "extra_kind_only": len(extra_kind_only),
+        "extra_by_kind": dict(collections.Counter(k for _, k in extra_paths)),
+        "extra_by_root": dict(collections.Counter(coarse_root(p) for p, _ in extra_paths)),
         "miss_groups": groups_miss,
         "extra_groups": groups_extra,
         "miss_sample": sorted(f"{k} {p}" for p, k in miss)[:200],
@@ -459,6 +488,7 @@ FIELDS = [
 
 def aggregate(out_dir, roots):
     rows, groups = [], {"miss": {}, "extra": {}, "miss_kind": {}}
+    breakdown = {}
     repos = []
     for root in roots:
         env = os.path.basename(os.path.normpath(root))
@@ -508,6 +538,10 @@ def aggregate(out_dir, roots):
                     "extra": cmp.get("extra", ""),
                     "args": " ".join(c.get("args", [])),
                 })
+                for bk in ("extra_by_kind", "extra_by_root"):
+                    tgt = breakdown.setdefault(env, {}).setdefault(bk, {})
+                    for k2, n2 in (cmp.get(bk) or {}).items():
+                        tgt[k2] = tgt.get(k2, 0) + n2
                 for kind in ("miss", "extra", "miss_kind"):
                     for gk, n in (cmp.get(f"{kind}_groups") or {}).items():
                         e = groups[kind].setdefault(gk, {"pairs": 0, "cases": 0, "examples": []})
@@ -530,6 +564,7 @@ def aggregate(out_dir, roots):
     for kind in groups:
         groups[kind] = dict(sorted(groups[kind].items(), key=lambda kv: -kv[1]["cases"]))
     write_json(os.path.join(out_dir, "groups.json"), groups)
+    write_json(os.path.join(out_dir, "extra_breakdown.json"), breakdown)
     return rows, repos, groups
 
 

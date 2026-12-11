@@ -94,7 +94,19 @@ def main():
         out.append(f"\n### {title}: {len(g)} groups\n")
         if g:
             out.append(table(["group", "cases", "rows", "examples"],
-                             [[k, v["cases"], v["pairs"], "<br>".join(v["examples"][:3])] for k, v in list(g.items())[:n]]))
+                             [[k, v["cases"], v["pairs"], "<br>".join(v["examples"][:3])]
+                              for k, v in sorted(g.items(), key=lambda kv: (-kv[1]["cases"], -kv[1]["pairs"], kv[0]))[:n]]))
+
+    # ---- extra breakdown
+    bd_p = os.path.join(a.agg, "extra_breakdown.json")
+    if os.path.exists(bd_p):
+        bd = json.load(open(bd_p))
+        out.append("\n### EXTRA rows by kind and by root (path-level EXTRA, all tracked cases)\n")
+        for bk, title in (("extra_by_kind", "kind"), ("extra_by_root", "root")):
+            keys2 = sorted({k for e in bd for k in (bd[e].get(bk) or {})},
+                           key=lambda k: -sum((bd[e].get(bk) or {}).get(k, 0) for e in bd))[:15]
+            out.append(table([title] + sorted(bd), [[k] + [(bd[e].get(bk) or {}).get(k, 0) for e in sorted(bd)] for k in keys2]))
+            out.append("")
 
     # ---- maps / memory
     out.append("\n## Peak mappings and memory (tracked cases with all four modes)\n")
