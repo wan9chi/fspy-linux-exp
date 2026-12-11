@@ -53,7 +53,13 @@ def main():
         env = base_env("prune", 24)
         r = subprocess.run(["pnpm", "store", "prune"], env=env, capture_output=True, text=True, cwd=EXP, timeout=1800)
         log.write(f"{now()} pnpm store prune rc={r.returncode} {(r.stdout + r.stderr)[-300:]!r}\n")
-        for d in (os.path.expanduser("~/.cache/pnpm"), os.path.expanduser("~/.cache/yarn"), f"{TOOLS}/bun-cache", f"{TOOLS}/npm-cache"):
+        # pnpm's default store also takes writes from repos whose own config overrides the store dir
+        default_store = os.path.expanduser("~/.local/share/pnpm/store")
+        if os.path.isdir(default_store):
+            r = subprocess.run(["pnpm", "store", "prune", "--store-dir", default_store], env=env, capture_output=True, text=True, cwd=EXP, timeout=1800)
+            log.write(f"{now()} default store prune rc={r.returncode} {(r.stdout + r.stderr)[-200:]!r}\n")
+        for d in (os.path.expanduser("~/.cache/pnpm"), os.path.expanduser("~/.cache/yarn"), f"{TOOLS}/bun-cache", f"{TOOLS}/npm-cache",
+                  os.path.expanduser("~/.yarn/berry/cache")):
             shutil.rmtree(d, ignore_errors=True)
         log.write(f"{now()} done disk={disk_free_gb():.1f}G\n")
     finally:
