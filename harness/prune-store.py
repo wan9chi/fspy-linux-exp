@@ -2,6 +2,7 @@
 
   python3 -I prune-store.py      (started by lanes-ctl.sh when free disk is low)
 """
+import glob
 import os
 import shutil
 import subprocess
@@ -53,6 +54,11 @@ def main():
         env = base_env("prune", 24)
         r = subprocess.run(["pnpm", "store", "prune"], env=env, capture_output=True, text=True, cwd=EXP, timeout=1800)
         log.write(f"{now()} pnpm store prune rc={r.returncode} {(r.stdout + r.stderr)[-300:]!r}\n")
+        # pnpm 9/10 keep their own v10 store next to v11; only a pnpm 10 prunes it
+        pnpm10 = sorted(glob.glob(f"{TOOLS}/corepack/v1/pnpm/10.*/bin/pnpm.cjs"))
+        if pnpm10 and os.path.isdir(f"{TOOLS}/pnpm-store/v10"):
+            r = subprocess.run(["node", pnpm10[-1], "store", "prune", "--store-dir", f"{TOOLS}/pnpm-store"], env=env, capture_output=True, text=True, cwd=EXP, timeout=1800)
+            log.write(f"{now()} v10 store prune rc={r.returncode} {(r.stdout + r.stderr)[-200:]!r}\n")
         # pnpm's default store also takes writes from repos whose own config overrides the store dir
         default_store = os.path.expanduser("~/.local/share/pnpm/store")
         if os.path.isdir(default_store):
