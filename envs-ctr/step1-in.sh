@@ -7,6 +7,7 @@ if [ -f /etc/alpine-release ]; then export RUSTFLAGS="-D warnings -C target-feat
 S=/w/s1; [ -d $S/.git ] || git init -q $S
 git -C $S fetch -q --depth 1 https://github.com/voidzero-dev/vite-task.git "$SHA" && git -C $S checkout -q -f FETCH_HEAD
 cd $S; rustup show active-toolchain > /dev/null 2>&1 || rustup toolchain install > $L/toolchain.log 2>&1
+rustup target add "$(uname -m)-unknown-linux-musl" > /dev/null 2>&1   # fspy builds its launcher for the musl target
 rustc -vV | tee $L/rustc.txt
 pk=""
 for c in crates/fspy*; do c=${c#crates/}

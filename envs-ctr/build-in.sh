@@ -15,6 +15,7 @@ for pair in $BUILDS; do
   test "$(git -C /w/src rev-parse HEAD)" = "$sha" || { echo "sha mismatch $n"; exit 1; }
   cd /w/src
   rustup show active-toolchain > /dev/null 2>&1 || rustup toolchain install > /w/logs/toolchain-$n.log 2>&1
+  rustup target add "$(uname -m)-unknown-linux-musl" > /dev/null 2>&1   # fspy builds its launcher for the musl target
   t0=$(date +%s)
   cargo build -q --release -p fspy --example cli > /w/logs/build-$n.log 2>&1; rc=$?
   echo "$n build rc=$rc in $(( $(date +%s) - t0 ))s"
