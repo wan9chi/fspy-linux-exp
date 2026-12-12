@@ -1,0 +1,112 @@
+name: integ
+# Round 2 `vp run` integration checks (ROUND-2.md A10, A12, A8, §4.5, B7 at vp level): the vite-plus preview build
+# (every vite-task crate at NEW2) against the latest released vite-plus (main's LD_PRELOAD backend). Scripts: integ/.
+on:
+  workflow_dispatch:
+    inputs:
+      checks:
+        description: checks on glibc runners
+        default: a10 a12 a8 seccomp race nested paths b7
+      musl_checks:
+        description: checks in the node:24-alpine container
+        default: a10 a12 a8 seccomp race b7
+      b7n:
+        description: B7 iterations
+        default: "100"
+permissions:
+  contents: read
+env:
+  NEW2: 03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a
+  NEW1: e6699521c2086da746873920fa4ae76314a8cd18
+  MAIN: 1e28c75721325705e335429105bed172d667b0cb
+  PREV: 0.0.0-commit.30d9196d72264e125a9e0c0f9ae45c9e80fc9f09
+  BRIDGE: https://registry-bridge.viteplus.dev
+  MAINVP: 1.10.0
+jobs:
+  build:
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: ~/exp/bin
+          key: fspy-cli-r2-${{ runner.arch }}-${{ env.NEW2 }}-${{ env.NEW1 }}-${{ env.MAIN }}-${{ hashFiles('harness2/setup-machine.sh') }}
+      - name: build fspy-cli new2, new1, main
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: ONLY_BUILD=1 EXP=$HOME/exp bash harness2/setup-machine.sh gha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bins-${{ runner.arch }}
+          path: ~/exp/bin
+  gnu:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: bins-${{ runner.arch }}
+          path: ~/exp/bin
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: install
+        run: |
+          set -eu
+          chmod +x ~/exp/bin/fspy-cli-*
+          npm install -g pnpm@12
+          sh integ/install.sh ~/integ/vp-new2 "$PREV" "$BRIDGE"
+          sh integ/install.sh ~/integ/vp-main "$MAINVP"
+      - name: checks
+        run: |
+          set -u
+          name=gha-$(uname -m)-gnu
+          sudo mkdir -p /mnt/nx
+          sudo mount -t tmpfs -o noexec,size=64m,uid=$(id -u),gid=$(id -g),mode=0700 tmpfs /mnt/nx
+          export VPN=$HOME/integ/vp-new2/node_modules/.bin/vp VPM=$HOME/integ/vp-main/node_modules/.bin/vp
+          export W=$HOME/integ/w T=$HOME/integ/tmp OUT=$HOME/out/$name NX=/mnt/nx B7N=${{ inputs.b7n }}
+          export F2=$HOME/exp/bin/fspy-cli-new2 F1=$HOME/exp/bin/fspy-cli-new1
+          mkdir -p "$OUT"
+          { uname -a; lscpu | head -20; nproc; ldd --version | head -1; node --version; "$VPN" --version | head -1; "$VPM" --version | head -1
+            findmnt -no TARGET,FSTYPE,OPTIONS /mnt/nx; cat /sys/kernel/security/lsm; echo; cat ~/exp/bin/BUILDS.txt; } > "$OUT/env.txt" 2>&1
+          cat "$OUT/env.txt"
+          bash integ/checks.sh ${{ inputs.checks }} 2>&1 | tee "$OUT/run.log" | grep -E '^(RESULT|NOTE|==)' | cut -c1-600
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ runner.arch }}-gnu
+          path: ~/out
+  musl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: checks in node:24-alpine
+        run: |
+          set -u
+          docker pull -q node:24-alpine
+          mkdir -p "$RUNNER_TEMP/out"
+          docker image inspect node:24-alpine --format '{{json .RepoDigests}}' | tee "$RUNNER_TEMP/out/image-digest.txt"
+          docker run --rm --tmpfs /tmp/nx:noexec -e B7N=${{ inputs.b7n }} -e PREV -e BRIDGE -e MAINVP \
+            -v "$PWD/integ:/integ:ro" -v "$RUNNER_TEMP/out:/out" node:24-alpine \
+            sh /integ/musl-run.sh gha-x86_64-musl ${{ inputs.musl_checks }} 2>&1 | tee "$RUNNER_TEMP/out/run.log" | grep -E '^(RESULT|NOTE|==)' | cut -c1-600
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-x64-musl
+          path: ${{ runner.temp }}/out
