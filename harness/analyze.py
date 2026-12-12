@@ -206,6 +206,8 @@ HEX_TMP = re.compile(r"(?<=/)[0-9a-f]{8,}(?=\.tmp$)")
 # pacquet's staging files: `<file>_pacquet-stage_<pid>_<nanos>_<counter>`
 # twoslash virtual project dirs are numbered in code-block processing order (concurrent): .twoslash/<n>/
 TWOSLASH_DIR = re.compile(r"(?<=/\.twoslash/)\d+(?=/|$)")
+# Playwright screencast frames: page@<32-hex page guid>-<frame>.jpeg, a new guid per run
+PW_SCREENCAST = re.compile(r"(?<=/page@)[0-9a-f]{32}(?=-)")
 PACQUET_STAGE = re.compile(r"_pacquet-stage_[0-9*]+_[0-9*]+_[0-9*]+$")
 # a file name that encodes a path under the per-lane TMPDIR (`--home-…-exp-tmp-l2-zeno-run-B0hFpx-project--`)
 ENCODED_TMP = re.compile(r"(?<=/)[^/]*-exp-tmp-[a-z0-9]+-[^/]*")
@@ -227,6 +229,7 @@ def generic(path):
     path = HIDDEN_MKTEMP.sub(lambda m: m.group(1) + "*", path)
     path = HEX_TMP.sub("*", path)
     path = TWOSLASH_DIR.sub("*", path)
+    path = PW_SCREENCAST.sub("*", path)
     path = PACQUET_STAGE.sub("_pacquet-stage_*", path)
     path = UUID.sub("*", path)
     path = ATOMIC_TMP.sub(".tmp*", path)
