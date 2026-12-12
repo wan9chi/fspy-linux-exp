@@ -5,7 +5,8 @@
 R1_RESULTS: round 1's results root with vm/, cs/, gha/ (<slug>/repo.json, done|fail, <case>/result.json).
 MACHINE=DIR: a round-2 results root (<slug>/ dirs; Actions artifacts extracted into one dir per machine).
 MACHINE is vm, arm or x86; round-1 reference machines: vm -> vm, arm -> vm, x86 -> the repo's r1_machines
-(queue field, else gha then cs). `<slug>~node26` dirs compare with the same repo's round-1 (Node 24) result.
+(queue field, else gha then cs). `<slug>~node26` dirs compare with the same repo's round-1 (Node 24) result;
+`<slug>~a5` dirs (retired A5-only entries) are ignored.
 
 Per case (round-2 mode mapping: classes judge NEW2; result.json "new1" holds NEW1's own classes, same run):
   same                     same class set (EXTRA, MISS_KIND and SLOW ignored)
@@ -224,6 +225,8 @@ def main():
             if not os.path.isdir(rp) or not info or ".attempt" in d or ".partial" in d or ".dup-" in d:
                 continue
             sl, _, variant = d.partition("~")
+            if variant == "a5":
+                continue  # A5-only entries were retired (cases lacked earlier cases' outputs); see a5-from-sweep.py
             repo = info.get("repo")
             r1m, r1repo = r1_ref(r1, machine, sl, info.get("r1_machines"))
             done = read_json(os.path.join(rp, "done"))
