@@ -239,11 +239,11 @@ def generic(path):
     if path.startswith("$TMP/"):
         path = TMP_MKTEMP.sub("*", path)
         path = TMP_RAND_BASENAME.sub("*", path)
+        # every top-level entry of the per-lane TMPDIR is created by the run itself
+        path = re.sub(r"^\$TMP/[^/]+", "$TMP/*", path)
     if "/TMP/" in path:
         # case-folding tests stat an upper-cased copy of their temp dir path
         path = TMP_MKTEMP.sub("*", path)
-        # every top-level entry of the per-lane TMPDIR is created by the run itself
-        path = re.sub(r"^\$TMP/[^/]+", "$TMP/*", path)
     return path
 
 
