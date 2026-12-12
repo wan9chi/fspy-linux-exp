@@ -312,7 +312,8 @@ def preview_install(ctx, jwork, pm, version, env, logf):
         if ws.get("trustPolicy"):
             ws["trustPolicyExclude"] = sorted(set(ws.get("trustPolicyExclude") or []) | set(excl))
         if ws.get("minimumReleaseAge"):
-            ws["minimumReleaseAgeExclude"] = sorted(set(ws.get("minimumReleaseAgeExclude") or []) | set(excl))
+            # the preview pulls in release candidates days old (tsrs): switch the gate off, as for npm and Yarn
+            ws["minimumReleaseAge"] = 0
         # pnpm still honours package.json "pnpm.overrides" on older majors
         if isinstance(pkg.get("pnpm"), dict) and "overrides" in pkg["pnpm"]:
             pkg["pnpm"]["overrides"].update(ov)
@@ -338,8 +339,17 @@ def preview_install(ctx, jwork, pm, version, env, logf):
     rc = lane.sh(cmd, jwork, ienv, logf, ctx.left(1500))
     if rc != 0:
         t = open(logf, errors="replace").read()[-20000:]
-        if any(x in t for x in ("ECONNRESET", "ETIMEDOUT", "EAI_AGAIN", "socket hang up", " 503", " 502", "ERR_SOCKET")):
+        if any(x in t for x in ("ECONNRESET", "ETIMEDOUT", "EAI_AGAIN", "socket hang up", " 503", " 502", " 504",
+                                "Gateway Timeout", "ERR_SOCKET")):
+            time.sleep(30)
             rc = lane.sh(cmd, jwork, ienv, logf, ctx.left(1500))
+    if rc != 0 and "Found a stale Vitest alias" in open(logf, errors="replace").read()[-20000:]:
+        # the preview's `vp config` (a prepare script) asks for `vp migrate` before installing
+        vp = lane.find_vp(jwork, ".")
+        if vp:
+            lane.sh([vp, "migrate", "--no-interactive", "--no-agent", "--no-editor", "--no-hooks"], jwork, ienv, logf, ctx.left(900))
+            rc = lane.sh(cmd, jwork, ienv, logf, ctx.left(1500))
+            ov["_migrated_before_install"] = rc
     return rc, ov
 
 
@@ -466,6 +476,9 @@ def _check_repo(pc, a, work):
     ilog = os.path.join(odir, "install.log")
     rc, ov = preview_install(ctx, jwork, res["pm"], a.version, env, ilog)
     res["overrides"] = ov
+    wsp = os.path.join(jwork, "pnpm-workspace.yaml")
+    if os.path.isfile(wsp):
+        shutil.copyfile(wsp, os.path.join(odir, "pnpm-workspace.after-install.yaml"))
     if rc != 0:
         res["error"] = "preview-install"
         res["install_tail"] = lane.tail(ilog, 25, 3000)
