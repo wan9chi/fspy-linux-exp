@@ -24,10 +24,18 @@ fi
   grep -E '^(Seccomp|NoNewPrivs|CapEff)' /proc/self/status; } > "$EXP/logs/musl-env.txt" 2>&1 || true
 echo '{"env": "gha-musl", "arch": "'"$(uname -m)"'"}' > "$EXP/machine.json"
 chown -R "$HUID" "$EXP"
+# P4_SHARDS="i,j" N: one lane per listed shard, run concurrently (lane p<i>, out $EXP/p4out/<target>-<i>)
 cat > /tmp/p4-run.sh <<EOS
 cd "$EXP"
 export EXP="$EXP" P4_FORCE_NODE=24 P4_PRUNE=1
-exec python3 -I "$EXP/p4/p4.py" run $*
+if [ -n "${P4_SHARDS:-}" ]; then
+  for s in \$(echo "${P4_SHARDS}" | tr , ' '); do
+    python3 -I "$EXP/p4/p4.py" run --lane p\$s --shard \$s/${P4_NSHARDS} --out "$EXP/p4out/${P4_TARGET}-\$s" $* > "$EXP/logs/p4-p\$s.log" 2>&1 &
+  done
+  wait
+else
+  exec python3 -I "$EXP/p4/p4.py" run $*
+fi
 EOS
 chmod 755 /tmp/p4-run.sh
 exec su p4 -s /bin/bash -c /tmp/p4-run.sh
