@@ -433,7 +433,8 @@ def check_repo(pc, a):
     except Budget:
         res = {"repo": pc["repo"], "case": pc["case"]["id"], "error": "budget"}
     finally:
-        shutil.rmtree(work, ignore_errors=True)
+        if os.environ.get("P4_KEEP") != "1":  # P4_KEEP=1 keeps the work tree for a manual look
+            shutil.rmtree(work, ignore_errors=True)
         for sub in ("pmcache",):
             shutil.rmtree(os.path.join(EXP, "lanes", a.lane, sub), ignore_errors=True)
         tmp = os.path.join(EXP, "tmp", a.lane)
@@ -564,7 +565,8 @@ def _check_repo(pc, a, work):
     if probe:
         readers = [t["task"] for t in s2 if any(i["path"] == probe[1] for i in t["inputs"])]
         edit_pin(os.path.join(jwork, probe[1]), probe[2])
-        rc3, t3, w3 = run_vp(ctx, vp, ["run", "--cache", "-v"] + task_args, cwd, env, os.path.join(odir, "run3.txt"))
+        # -vv: a hit lists the inputs of the entry it matched, so a run-3 hit shows which version of the file it saw
+        rc3, t3, w3 = run_vp(ctx, vp, ["run", "--cache", "-vv"] + task_args, cwd, env, os.path.join(odir, "run3.txt"))
         markers["run3"] = marker_lines(t3)
         s3 = parse_summary(t3)
         r["probe"] = {"file": probe[1], "readers": readers}
@@ -629,6 +631,9 @@ def run(a):
             if l.strip():
                 done.add(json.loads(l)["repo"])
     mine = plan["cases"]
+    # repos a target already has a usable result for (from earlier runs): p4/done.json {"<target>": [repo, ...]}
+    skip = set((read_json(os.path.join(HERE, "done.json"), {}) or {}).get(a.target, []))
+    mine = [c for c in mine if c["repo"] not in skip]
     if a.shard:
         i, n = (int(x) for x in a.shard.split("/"))
         mine = [c for c in mine if c["idx"] % n == i - 1]
