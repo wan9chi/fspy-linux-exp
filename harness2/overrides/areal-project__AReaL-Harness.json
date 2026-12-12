@@ -1,0 +1,4 @@
+{
+ "js_root": "clients/gui",
+ "install": ["pnpm", "install", "--frozen-lockfile"]
+}

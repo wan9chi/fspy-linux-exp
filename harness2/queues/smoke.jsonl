@@ -1,0 +1,2 @@
+{"category": "caching", "commit": "7478a241b84c054d1aadb39493a9944f8752c05f", "idx": 0, "monorepo": true, "prio": 0, "r1_idx": 121, "r1_machines": ["vm"], "repo": "cloudflare/cloudflare-os-workshop", "stars": 6, "tier": 1, "why": ["smoke"]}
+{"category": "caching", "commit": "7478a241b84c054d1aadb39493a9944f8752c05f", "idx": 1, "monorepo": true, "node": 26, "prio": 0, "r1_idx": 121, "r1_machines": ["vm"], "repo": "cloudflare/cloudflare-os-workshop", "stars": 6, "tier": 1, "variant": "node26", "why": ["smoke", "node26-pass"]}

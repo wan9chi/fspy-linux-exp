@@ -1,0 +1,9 @@
+{
+ "post_install": [
+  "sed -i \"s/dependsOn: \\['build-aria'\\]/dependsOn: ['build:aria']/\" vite.config.ts && grep -q \"dependsOn: \\['build:aria'\\]\" vite.config.ts"
+ ],
+ "cases": [
+  {"id": "c1-build-ui", "task": "build-ui", "args": ["run", "--no-cache", "build-ui"], "cwd": ".", "pre": [{"cmd": "pnpm build:libs", "cwd": "."}], "env": {}},
+  {"id": "c2-build-docs", "task": "build-docs", "args": ["run", "--no-cache", "build-docs"], "cwd": ".", "pre": [{"cmd": "pnpm build:libs", "cwd": "."}], "env": {}}
+ ]
+}

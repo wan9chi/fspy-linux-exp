@@ -1,0 +1,112 @@
+name: exp2
+# Round 2 differential re-sweep (ROUND-2.md §5): modes untracked, main, new1 (NEW1 e6699521), new2 (NEW2 03fbfbff).
+# The build job compiles the three fspy-cli binaries for the runner's arch; each run job is one lane over one shard of
+# the queue. Repo code is untrusted: no token is persisted and lanes run with a minimal environment.
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: runner label (ubuntu-24.04 = x86-64, ubuntu-24.04-arm = arm64)
+        default: ubuntu-24.04
+        type: choice
+        options: [ubuntu-24.04, ubuntu-24.04-arm]
+      queue:
+        description: queue file in the repo
+        default: harness2/queues/x86.jsonl
+      shards:
+        description: number of shards
+        default: "12"
+      budget_minutes:
+        description: minutes each shard keeps taking repos (job timeout is 355)
+        default: "270"
+      queue_offset:
+        description: first queue index for this wave
+        default: "0"
+permissions:
+  contents: read
+env:
+  NEW2: 03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a
+  NEW1: e6699521c2086da746873920fa4ae76314a8cd18
+  MAIN: 1e28c75721325705e335429105bed172d667b0cb
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+    outputs:
+      shards: ${{ steps.m.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: m
+        run: echo "list=$(python3 -c 'import json,sys;print(json.dumps(list(range(1,int(sys.argv[1])+1))))' ${{ inputs.shards }})" >> "$GITHUB_OUTPUT"
+      - name: verify harness copy
+        run: bash harness2/verify-copy.sh harness2
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: ~/exp/bin
+          key: fspy-cli-r2-${{ runner.arch }}-${{ env.NEW2 }}-${{ env.NEW1 }}-${{ env.MAIN }}-${{ hashFiles('harness2/setup-machine.sh') }}
+      - name: build fspy-cli new2, new1, main
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: ONLY_BUILD=1 EXP=$HOME/exp bash harness2/setup-machine.sh gha
+      - name: machine
+        run: |
+          cat ~/exp/bin/BUILDS.txt; uname -a; lscpu
+          grep -m1 '^Features' /proc/cpuinfo || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bins
+          path: ~/exp/bin
+  run:
+    needs: build
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.build.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: actions/download-artifact@v4
+        with:
+          name: bins
+          path: ~/exp/bin
+      - name: setup
+        run: |
+          set -eu
+          chmod +x ~/exp/bin/fspy-cli-*
+          mkdir -p ~/exp/harness ~/exp/logs ~/exp/results
+          cp -r harness2/. ~/exp/harness/
+          bash ~/exp/harness/verify-copy.sh ~/exp/harness
+          SKIP_BUILD=1 bash ~/exp/harness/setup-machine.sh gha
+          cp "${{ inputs.queue }}" ~/exp/queue.jsonl
+          case "$(uname -m)" in x86_64) envn=x86;; *) envn=arm;; esac
+          echo "{\"env\": \"$envn\", \"arch\": \"$(uname -m)\", \"lanes\": {}, \"min_free_gb\": 8, \"prune_below_gb\": 12}" > ~/exp/machine.json
+          echo "LANE=${envn:0:1}${{ matrix.shard }}" >> "$GITHUB_ENV"
+          { echo "runner=${{ inputs.runner }} shard=${{ matrix.shard }}/${{ inputs.shards }} queue=${{ inputs.queue }} offset=${{ inputs.queue_offset }}"
+            uname -a; lscpu; grep -m1 '^Features' /proc/cpuinfo || true; nproc; free -g; df -h ~
+            cat ~/exp/bin/BUILDS.txt; sysctl kernel.apparmor_restrict_unprivileged_userns; } > ~/exp/results/_machine-${{ matrix.shard }}.txt 2>&1
+          sha256sum ~/exp/bin/fspy-cli-* >> ~/exp/results/_machine-${{ matrix.shard }}.txt
+      - name: prune guard
+        run: nohup setsid bash ~/exp/harness/guard.sh > /dev/null 2>&1 < /dev/null &
+      - name: lane
+        # bounded below the job timeout so the always() pack/upload steps still run
+        timeout-minutes: 335
+        run: |
+          python3 -I ~/exp/harness/lane.py run --lane "$LANE" --cpus 0-1 \
+            --shard ${{ matrix.shard }}/${{ inputs.shards }} \
+            --budget-minutes ${{ inputs.budget_minutes }} --queue-offset ${{ inputs.queue_offset }} 2>&1 | tee ~/exp/logs/lane-$LANE.log
+      - name: pack
+        if: always()
+        run: |
+          touch ~/exp/GUARD_STOP
+          df -h ~ > ~/exp/logs/df-end.txt
+          tar -C ~/exp -czf results-${{ matrix.shard }}.tgz results logs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.shard }}
+          path: results-${{ matrix.shard }}.tgz

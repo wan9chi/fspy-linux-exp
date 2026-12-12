@@ -1,0 +1,11 @@
+{
+ "env": {
+  "EXP_TOOLS": "$TOOLS",
+  "JAVA_HOME": "$TOOLS/jdk-21",
+  "PATH": "$TOOLS/jdk-21/bin:$PATH"
+ },
+ "pre_install": [
+  "test -x \"$EXP_TOOLS/jdk-21/bin/java\" || ( set -e; a=$(uname -m); case \"$a\" in x86_64|amd64) a=x64;; arm64) a=aarch64;; esac; d=$(mktemp -d \"$EXP_TOOLS/.jdk-dl.XXXXXX\"); curl -fsSL --retry 3 -o \"$d/jdk.tgz\" \"https://api.adoptium.net/v3/binary/latest/21/ga/linux/$a/jdk/hotspot/normal/eclipse\"; mkdir \"$d/x\"; tar -xzf \"$d/jdk.tgz\" -C \"$d/x\" --strip-components=1; mv -T \"$d/x\" \"$EXP_TOOLS/jdk-21\" || test -x \"$EXP_TOOLS/jdk-21/bin/java\"; rm -rf \"$d\" )",
+  "java -version"
+ ]
+}
