@@ -10,18 +10,23 @@ cd $S; rustup show active-toolchain > /dev/null 2>&1 || rustup toolchain install
 rustc -vV | tee $L/rustc.txt
 pk=""
 for c in crates/fspy*; do c=${c#crates/}
-  case $c in fspy_benchmark*|fspy_detours_sys|fspy_preload_windows|fspy_preload_macos) continue;; esac; pk="$pk -p $c"; done
+  case $c in fspy_benchmark*|fspy_detours_sys|fspy_preload_windows|fspy_preload_macos) continue;; esac
+  # Alpine 3.25's gcc turns the loader fixture's `-fno-pie -static` into static-pie and the link fails: that crate runs
+  # on its own below so the rest still builds
+  [ -f /etc/alpine-release ] && [ $c = fspy_elf_loader_tests ] && continue
+  pk="$pk -p $c"; done
 echo "packages:$pk"
 cargo test $pk --no-run > $L/build.log 2>&1; echo "build rc=$? $(date -u +%T)"
 cargo test $pk --no-fail-fast > $L/test.log 2>&1; echo "default rc=$? $(date -u +%T)"
+cargo test -p fspy_elf_loader_tests --no-fail-fast > $L/test-elf.log 2>&1; echo "elf-loader (debug) rc=$? $(date -u +%T)"
 cargo test --release -p fspy_elf_loader_tests --no-fail-fast > $L/test-release.log 2>&1; echo "release-elf rc=$? $(date -u +%T)"
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0 COREPACK_HOME=/w/tools/corepack PATH=$(ls -d /w/tools/shims-v24 2>/dev/null):/w/tools/node-v24/bin:$PATH
 pnpm install --frozen-lockfile --ignore-scripts > $L/pnpm-install.log 2>&1; echo "pnpm install rc=$? $(date -u +%T)"
 pnpm --filter vite-task-tools rebuild bun > $L/pnpm-rebuild.log 2>&1; echo "rebuild bun rc=$?"
 cargo test $pk --no-fail-fast -- --ignored > $L/test-ignored.log 2>&1; echo "ignored rc=$? $(date -u +%T)"
-for f in test test-release test-ignored; do
+for f in test test-elf test-release test-ignored; do
   echo "## $f: $(grep -E '^test result:' $L/$f.log | awk '{p+=$4; f+=$6; i+=$8} END {print p" passed, "f" failed, "i" ignored"}')"
-  grep -E '^    [a-z_:]+$|^---- .* stdout ----' $L/$f.log | grep -- '----' | head -10
+  grep -E '^---- .* stdout ----|^error: (failed|could not)' $L/$f.log | head -10
 done
 rm -rf $CARGO_TARGET_DIR
 echo STEP1-DONE

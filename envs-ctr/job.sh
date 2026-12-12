@@ -27,7 +27,7 @@ case $J in
     else B="new2:$NEW2 new1:$NEW1 main:$MAIN"; M="untracked main new1 new2"; MR="untracked:2 main:2 new1:2 new2:5"
       x ctr bash /scripts/chromium-in.sh; fi
     x -e BUILDS="$B" ctr bash /scripts/build-in.sh | tail -8
-    cp $W/bin/BUILDS.txt $W/out/
+    cp $W/bin/BUILDS.txt $W/out/ || { echo "BUILD FAILED"; exit 1; }
     echo "::group::step 2"; x -e MODES="$M" -e B=/w/bin -e WK=/w/step2 -e SRC=/scripts/src ctr bash /scripts/step2.sh > $W/out/step2.log 2>&1; tail -3 $W/out/step2.log; echo "::endgroup::"
     echo "::group::A4"; x -e B=/w/bin -e D=/w/a4/jest16 -e MODES_RUNS="$MR" ctr bash /scripts/a4-jest.sh > $W/out/a4.log 2>&1; cat $W/out/a4.log | tail -12; echo "::endgroup::"
     echo "::group::probes"; x -e MODES="$(echo $M | tr ' ' ,)" -e B=/w/bin -e OUT=/w/out/probes -e WORKD=/w/gb -e EXTRA= ctr bash /scripts/probes-in.sh; echo "::endgroup::"
@@ -38,7 +38,7 @@ case $J in
     if [ $J = e1-cases ]; then B="new2:$NEW2 new1:$NEW1"; MODES=untracked,new1,new2; ST=Michael-Obele/svelte-motion,discordkit/discordkit,paperboytm/spool
     else B="new2:$NEW2 new1:$NEW1 main:$MAIN"; MODES=untracked,main,new1,new2; ST=; x ctr bash /scripts/chromium-in.sh; fi
     x -e BUILDS="$B" ctr bash /scripts/build-in.sh | tail -6
-    cp $W/bin/BUILDS.txt $W/out/
+    cp $W/bin/BUILDS.txt $W/out/ || { echo "BUILD FAILED"; exit 1; }
     sudo rm -rf $W/target $W/src
     E=${J%-cases}
     x -e ENVN=$E-x86 -e MODES=$MODES -e N=24 -e PLAN=/scripts/plan-$E.json -e QUEUE=/h/harness/queues/x86.jsonl -e STRACE_REPOS=$ST ctr sh /scripts/cases-in.sh 2>&1 | tee $W/out/cases-n24.log | grep -E '^\{"repo"|^free|CASES-DONE|Traceback' | cut -c1-400
