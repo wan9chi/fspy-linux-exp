@@ -8,12 +8,15 @@ Writes OUT_DIR/{vm,x86,arm}.jsonl and OUT_DIR/queues.json (counts, priority reas
   arm.jsonl round 1's VM repos, no Node 26 pass                  (Actions ubuntu-24.04-arm)
   x86.jsonl round 1's Actions + codespace repos, then Node 26    (Actions ubuntu-24.04)
 Commits are the SHAs round 1 actually ran (repo.json commit_used, else the pinned commit).
+Also OUT_DIR/a5-{vm,x86}.jsonl: Gate A item A5 (b6-scan.json a5_cases), variant "a5" with a "cases" list, cases
+where each ran (vm on the VM, gha and cs on Actions x86-64); vm.jsonl starts with the VM's A5 entries (prio -1).
 Order (ROUND-2 §5): prio 0 = Next.js builds and cases flagged by the B6 / process-lookup scans; prio 1 = tsgo
 typechecks and builds that run esbuild's binary or a Rust build tool (rolldown, rspack, swc); prio 2 = every other
 repo that produced cases in round 1; prio 3 = the Node 26 pass (variant "node26", node 26); prio 4 = repos whose
 round-1 setup failed (no tracked case to compare). Round 1's queue order within a priority.
-Scans hook: SCANS_DIR/b6-scan.json and proc-scan.json, any JSON shape: strings "<machine>/<slug>/<case>",
-"<slug>/<case>", dicts with repo(+case) keys, or keys of those forms; each flagged repo goes to prio 0.
+Scans: SCANS_DIR/b6-scan.json (flagged_cases/_repos, next16_strict, next16_broad_only, next15_with_swc_binding) and
+proc-scan.json (repos with inside_tree/outside_tree/unclear hits or round-1 trace evidence, and
+round1_trace_process_enumeration) put a repo at prio 0.
 No paths from the result dirs are written out: only repo names, SHAs, case ids and reasons.
 """
 import argparse
@@ -88,46 +91,50 @@ def load_machine(root, m, cache):
 
 
 def scan_flags(scans_dir):
-    flags = {}  # slug -> set(reasons)
-    if not scans_dir:
-        return flags, []
-    seen_files = []
-    for name, why in (("b6-scan.json", "scan:B6"), ("proc-scan.json", "scan:proc")):
-        p = os.path.join(scans_dir, name)
-        data = read_json(p)
-        if data is None:
+    """slug -> reasons for prio 0, from the scans agent's b6-scan.json and proc-scan.json; plus the A5 case list."""
+    flags, files, a5 = {}, [], []
+    b6 = read_json(os.path.join(scans_dir, "b6-scan.json")) if scans_dir else None
+    if b6:
+        files.append("b6-scan.json")
+        a5 = list(b6.get("a5_cases") or [])
+        for key, why in (("flagged_cases", "scan:B6"), ("flagged_repos", "scan:B6"), ("next16_strict", "scan:next16"),
+                         ("next16_broad_only", "scan:next16-broad"), ("next15_with_swc_binding", "scan:next15-swc")):
+            for x in b6.get(key) or []:
+                if isinstance(x, dict) and x.get("repo"):
+                    flags.setdefault(slug(x["repo"]), set()).add(why)
+    proc = read_json(os.path.join(scans_dir, "proc-scan.json")) if scans_dir else None
+    if proc:
+        files.append("proc-scan.json")
+        for r in proc.get("repos") or []:
+            cls = {h.get("class") for h in r.get("hits") or []} & {"inside_tree", "outside_tree", "unclear"}
+            if cls or r.get("round1_trace_evidence"):
+                flags.setdefault(slug(r["repo"]), set()).add("scan:proc")
+        for k in proc.get("round1_trace_process_enumeration") or {}:
+            parts = k.split("/")
+            if len(parts) >= 2:
+                flags.setdefault(parts[1], set()).add("scan:proc-trace")
+    return flags, files, a5
+
+
+def a5_queue(a5, data):
+    """A5 (Gate A): the listed cases where each ran; vm cases on the VM, gha and cs cases on Actions x86-64."""
+    groups = {}
+    for x in a5:
+        m = x["machine"]
+        tgt = "vm" if m == "vm" else "x86"
+        r = data.get(m, {}).get(x["repo"])
+        if not r:
             continue
-        seen_files.append(name)
-
-        def add(s, reason=why):
-            s = s.strip()
-            m = re.match(r"^(?:(?:vm|cs|gha)/)?([A-Za-z0-9_.-]+__[A-Za-z0-9_.-]+)(?:/|$)", s)
-            if m:
-                flags.setdefault(m.group(1), set()).add(reason)
-                return
-            m = re.match(r"^([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)(?:\s|$)", s)
-            if m and "__" not in s:
-                flags.setdefault(slug(f"{m.group(1)}/{m.group(2)}"), set()).add(reason)
-
-        def walk(x, depth=0):
-            if depth > 6:
-                return
-            if isinstance(x, dict):
-                if isinstance(x.get("repo"), str):
-                    if x.get("flagged", True) not in (False, 0, "no") and x.get("hits", 1) not in (0, [], {}):
-                        add(x["repo"] if "/" in x["repo"] else x["repo"])
-                for k, v in x.items():
-                    if isinstance(k, str) and ("__" in k or k.count("/") >= 1) and v not in (False, 0, None, [], {}):
-                        add(k)
-                    walk(v, depth + 1)
-            elif isinstance(x, list):
-                for v in x:
-                    if isinstance(v, str):
-                        add(v)
-                    else:
-                        walk(v, depth + 1)
-        walk(data)
-    return flags, seen_files
+        g = groups.setdefault((tgt, x["repo"]), {"r": r, "cases": [], "machines": set()})
+        if x["case"] not in g["cases"]:
+            g["cases"].append(x["case"])
+        g["machines"].add(m)
+    out = {"vm": [], "x86": []}
+    for (tgt, repo), g in groups.items():
+        e = entry(g["r"], -1, ["A5"], sorted(g["machines"]))
+        e.update(variant="a5", cases=g["cases"])
+        out[tgt].append(e)
+    return out
 
 
 def priority(r, flags):
@@ -194,13 +201,17 @@ def main():
     if a.signals_cache:
         with open(a.signals_cache, "w") as f:
             json.dump(cache, f, sort_keys=True)
-    flags, scan_files = scan_flags(a.scans)
+    flags, scan_files, a5 = scan_flags(a.scans)
+    a5q = a5_queue(a5, data)
     os.makedirs(a.out, exist_ok=True)
     vm = data["vm"]
     x86 = dict(data["cs"])
     x86.update(data["gha"])  # a repo run on both: Actions metadata (same commit unless a fallback differed)
     picks, n_clean = node26_picks(vm, x86)
+    for name in ("vm", "x86"):
+        write_queue(os.path.join(a.out, f"a5-{name}.jsonl"), [dict(e) for e in a5q[name]])
     summary = {"scan_files": scan_files, "scan_flagged": {k: sorted(v) for k, v in sorted(flags.items())},
+               "a5": {k: {e["repo"]: e["cases"] for e in v} for k, v in a5q.items()},
                "node26_candidates": n_clean, "node26": [p["repo"] for p in picks], "queues": {}}
     for name, src, with26 in (("vm", vm, True), ("arm", vm, False), ("x86", x86, True)):
         es = []
@@ -210,21 +221,18 @@ def main():
                 ms = [m for m in ms if m != "vm"]
             p, why = priority(r, flags)
             es.append(entry(r, p, why, ms))
-        # scan-flagged repos that this machine's round-1 list lacks are added at prio 0 (VM and x86 only)
-        if name in ("vm", "x86"):
-            have = {slug(e["repo"]) for e in es}
-            pool = {slug(k): v for m in MACHINES for k, v in data[m].items()}
-            for s, why in flags.items():
-                if s not in have and s in pool:
-                    es.append(dict(entry(pool[s], 0, sorted(why) + ["added-from-scan"], [pool[s]["machine"]])))
+        if name == "vm":
+            es.extend(dict(e) for e in a5q["vm"])  # VM lanes take A5 first, then the sweep
         if with26:
             for r in picks:
                 e = entry(x86[r["repo"]] if name == "x86" else r, 3, ["node26-pass"], ["vm", x86[r["repo"]]["machine"]])
                 e.update(variant="node26", node=26)
                 es.append(e)
         write_queue(os.path.join(a.out, f"{name}.jsonl"), es)
-        summary["queues"][name] = {f"prio{p}": sum(1 for e in es if e["prio"] == p) for p in range(5)}
+        summary["queues"][name] = {f"prio{p}": sum(1 for e in es if e["prio"] == p) for p in range(-1, 5)}
         summary["queues"][name]["total"] = len(es)
+    queued = {slug(json.loads(ln)["repo"]) for n in ("vm", "x86") for ln in open(os.path.join(a.out, f"{n}.jsonl"))}
+    summary["scan_flagged_not_queued"] = sorted(set(flags) - queued)
     with open(os.path.join(a.out, "queues.json"), "w") as f:
         json.dump(summary, f, indent=1, sort_keys=True)
     print(json.dumps(summary["queues"], indent=1), f"node26 picks {len(picks)} of {n_clean} clean", "scans:", scan_files or "none yet")

@@ -221,7 +221,7 @@ def main():
         for d in sorted(os.listdir(root)):
             rp = os.path.join(root, d)
             info = read_json(os.path.join(rp, "repo.json"))
-            if not os.path.isdir(rp) or not info or ".attempt" in d or ".partial" in d:
+            if not os.path.isdir(rp) or not info or ".attempt" in d or ".partial" in d or ".dup-" in d:
                 continue
             sl, _, variant = d.partition("~")
             repo = info.get("repo")

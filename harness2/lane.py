@@ -212,6 +212,12 @@ def prepare(entry, lane, rdir, work):
             c.setdefault("env", {})
             c.setdefault("cwd", ".")
             c.setdefault("source", "override")
+    if entry.get("cases"):
+        # a queue entry may name its cases (A5): run only those, in the listed order
+        want = list(entry["cases"])
+        byid = {c["id"]: c for c in d["cases"]}
+        info["missing_cases"] = [c for c in want if c not in byid]
+        d["cases"] = [byid[c] for c in want if c in byid]
     info["cases"] = d["cases"]
     env = base_env(lane, node, ovr.get("env"))
     write_json(os.path.join(rdir, "repo.json"), info)

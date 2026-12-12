@@ -1,4 +1,98 @@
 {
+ "a5": {
+  "vm": {
+   "Moltenship/time": [
+    "c4-build"
+   ],
+   "TypeCellOS/BlockNote": [
+    "c5-build-site"
+   ],
+   "boardsesh/boardsesh": [
+    "c1-typecheck"
+   ],
+   "cascivo/cascivo": [
+    "c1-build"
+   ],
+   "jamiedavenport/stet": [
+    "c3-tc",
+    "c4-build"
+   ],
+   "langgenius/dify": [
+    "c6-e2e-web-build"
+   ],
+   "marimo-team/mdx-marimo": [
+    "c2-build"
+   ],
+   "pkc918/mpc-plus": [
+    "c1-build",
+    "c2-docs-types-check",
+    "c4-docs-build"
+   ],
+   "pradel/stackspulse": [
+    "c1-build"
+   ],
+   "usekaneo/kaneo": [
+    "c1-build"
+   ]
+  },
+  "x86": {
+   "Moltenship/time": [
+    "c4-build"
+   ],
+   "TypeCellOS/BlockNote": [
+    "c5-build-site"
+   ],
+   "aidenybai/cnfast": [
+    "c4-cnfast-benchmark-build"
+   ],
+   "aidenybai/tailwind-stylex": [
+    "c2-demo-build"
+   ],
+   "boardsesh/boardsesh": [
+    "c1-typecheck"
+   ],
+   "cascivo/cascivo": [
+    "c1-build"
+   ],
+   "discordkit/discordkit": [
+    "c3-e2e"
+   ],
+   "garden-co/jazz": [
+    "c5-build-vercel-docs"
+   ],
+   "jamiedavenport/stet": [
+    "c3-tc",
+    "c4-build"
+   ],
+   "marimo-team/mdx-marimo": [
+    "c2-build"
+   ],
+   "noxaur/finite": [
+    "c2-build",
+    "c4-build"
+   ],
+   "pkc918/mpc-plus": [
+    "c1-build",
+    "c2-docs-types-check",
+    "c4-docs-build"
+   ],
+   "pradel/stackspulse": [
+    "c1-build"
+   ],
+   "stefvw93/wych": [
+    "c1-build"
+   ],
+   "usekaneo/kaneo": [
+    "c1-build"
+   ],
+   "x-ryoppippi/nishiki": [
+    "c3-bench"
+   ],
+   "yangshun/tilery": [
+    "c2-build"
+   ]
+  }
+ },
  "node26": [
   "cloudflare/cloudflare-os-workshop",
   "851-labs/tokenmaxxing",
@@ -24,30 +118,370 @@
  "node26_candidates": 58,
  "queues": {
   "arm": {
-   "prio0": 15,
-   "prio1": 52,
-   "prio2": 105,
+   "prio-1": 0,
+   "prio0": 55,
+   "prio1": 35,
+   "prio2": 82,
    "prio3": 0,
    "prio4": 17,
    "total": 189
   },
   "vm": {
-   "prio0": 15,
-   "prio1": 52,
-   "prio2": 105,
+   "prio-1": 10,
+   "prio0": 55,
+   "prio1": 35,
+   "prio2": 82,
    "prio3": 20,
    "prio4": 17,
-   "total": 209
+   "total": 219
   },
   "x86": {
-   "prio0": 27,
-   "prio1": 99,
-   "prio2": 176,
+   "prio-1": 0,
+   "prio0": 93,
+   "prio1": 77,
+   "prio2": 132,
    "prio3": 20,
    "prio4": 33,
    "total": 355
   }
  },
- "scan_files": [],
- "scan_flagged": {}
+ "scan_files": [
+  "b6-scan.json",
+  "proc-scan.json"
+ ],
+ "scan_flagged": {
+  "0xethen__bogey": [
+   "scan:proc"
+  ],
+  "10xdev4u-alt__openbuff": [
+   "scan:proc"
+  ],
+  "851-labs__tokenmaxxing": [
+   "scan:proc"
+  ],
+  "Absterrg0__Kurambit": [
+   "scan:proc"
+  ],
+  "AndersCan__justus": [
+   "scan:proc"
+  ],
+  "AndersCan__mantaq": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "AnnaSuSu__Cadro": [
+   "scan:proc"
+  ],
+  "AnthonyFangqing__agentic-ctf-solver-public": [
+   "scan:proc"
+  ],
+  "ItsWendell__palot": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "JPSAUD501__j3-bots": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "KOU050223__animeishi": [
+   "scan:proc"
+  ],
+  "Lingwcy__eta": [
+   "scan:proc"
+  ],
+  "Moltenship__time": [
+   "scan:next16"
+  ],
+  "Mr-Dark-debug__Moonfold": [
+   "scan:proc"
+  ],
+  "Phoenixmatrix__timelines": [
+   "scan:proc"
+  ],
+  "ScoreSaber__encore": [
+   "scan:proc"
+  ],
+  "Sdju__projector": [
+   "scan:proc"
+  ],
+  "SegaraRai__stillwind": [
+   "scan:B6"
+  ],
+  "Threadlines__threadlines": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "TypeCellOS__BlockNote": [
+   "scan:next16"
+  ],
+  "ZelinZhu-Richard__z9code": [
+   "scan:proc"
+  ],
+  "adihex__agentx": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "agritheory__stonecrop": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "aidenybai__cnfast": [
+   "scan:next16"
+  ],
+  "aidenybai__tailwind-stylex": [
+   "scan:next16"
+  ],
+  "allure-framework__allure-js": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "allure-framework__allure3": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "antdv-next__x": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "areal-project__AReaL-Harness": [
+   "scan:proc"
+  ],
+  "awaiden__dialex": [
+   "scan:next16-broad"
+  ],
+  "boardsesh__boardsesh": [
+   "scan:B6",
+   "scan:next16",
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "boburning__portcove": [
+   "scan:proc"
+  ],
+  "braintrustdata__braintrust-sdk-javascript": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "campdotdev__bones": [
+   "scan:next15-swc"
+  ],
+  "cascivo__cascivo": [
+   "scan:next16",
+   "scan:next16-broad",
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "chenxin-yan__crust": [
+   "scan:proc"
+  ],
+  "cloudflare__cloudflare-os": [
+   "scan:proc"
+  ],
+  "cloudflare__cloudflare-os-workshop": [
+   "scan:proc"
+  ],
+  "cloudflare__vinext": [
+   "scan:next16-broad",
+   "scan:proc"
+  ],
+  "deathemperor__infinitus": [
+   "scan:proc"
+  ],
+  "dimaggi-ai__d4research": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "discordkit__discordkit": [
+   "scan:next16",
+   "scan:next16-broad"
+  ],
+  "dmmulroy__overseer": [
+   "scan:proc"
+  ],
+  "eersnington__sideffect": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "evcc-io__evcc": [
+   "scan:proc"
+  ],
+  "fguitton__vscode-gedcom": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "freecorps__freecorpsNFE": [
+   "scan:proc"
+  ],
+  "gajus__zod-compiler": [
+   "scan:next16-broad"
+  ],
+  "gannonh__kata-code": [
+   "scan:proc"
+  ],
+  "garden-co__jazz": [
+   "scan:next16",
+   "scan:proc"
+  ],
+  "gjermundgaraba__clankersuite": [
+   "scan:proc"
+  ],
+  "go-to-k__cdkd": [
+   "scan:proc"
+  ],
+  "goat-si__goat": [
+   "scan:proc"
+  ],
+  "halo-dev__halo": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "heyq02__heyq02": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "hypervel__components": [
+   "scan:proc"
+  ],
+  "jacobragsdale__basis-ui": [
+   "scan:proc"
+  ],
+  "jamiedavenport__stet": [
+   "scan:next16",
+   "scan:next16-broad"
+  ],
+  "junyudev__nodex": [
+   "scan:proc"
+  ],
+  "k0chiii__Refine-demo": [
+   "scan:proc"
+  ],
+  "kenn-io__forge": [
+   "scan:proc"
+  ],
+  "kirill-konshin__next-electron-rsc": [
+   "scan:next15-swc"
+  ],
+  "langgenius__dify": [
+   "scan:next16",
+   "scan:next16-broad"
+  ],
+  "lyufan610610-cpu__dify-showcase": [
+   "scan:next16-broad"
+  ],
+  "marimo-team__marimohub": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "marimo-team__mdx-marimo": [
+   "scan:next16",
+   "scan:next16-broad"
+  ],
+  "mubeda__BibCode": [
+   "scan:proc"
+  ],
+  "nkzw-tech__fate": [
+   "scan:proc"
+  ],
+  "noxaur__finite": [
+   "scan:next16"
+  ],
+  "onmax__comark-ui": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "pdfme__pdfme": [
+   "scan:proc"
+  ],
+  "pingdotgg__t3code": [
+   "scan:proc"
+  ],
+  "pkc918__mpc-plus": [
+   "scan:next16",
+   "scan:next16-broad"
+  ],
+  "pondorasti__pondorasti": [
+   "scan:proc"
+  ],
+  "pradel__stackspulse": [
+   "scan:next16"
+  ],
+  "qntx__wallet": [
+   "scan:proc"
+  ],
+  "raylee-ai__lancer": [
+   "scan:proc"
+  ],
+  "remoodle__heresy": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "samebase__samebase": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "sigle__sigle": [
+   "scan:next16-broad"
+  ],
+  "skygenesisenterprise__astron-collection": [
+   "scan:proc"
+  ],
+  "stefvw93__wych": [
+   "scan:next16"
+  ],
+  "supabitapp__supaterm": [
+   "scan:proc"
+  ],
+  "syumai__void-docs-ja-unofficial": [
+   "scan:proc"
+  ],
+  "tedix-hq__tedix": [
+   "scan:proc"
+  ],
+  "theogmiguel__houston": [
+   "scan:proc"
+  ],
+  "tyler-mitchell__type-atlas": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "ubugeeei-prod__vize": [
+   "scan:proc"
+  ],
+  "usekaneo__kaneo": [
+   "scan:next16",
+   "scan:next16-broad"
+  ],
+  "vadimvalov__zhongwen": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "vaebe__ccui": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "vuejs-ai__vue-tui": [
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "x-ryoppippi__nishiki": [
+   "scan:next16",
+   "scan:next16-broad",
+   "scan:proc",
+   "scan:proc-trace"
+  ],
+  "yangshun__tilery": [
+   "scan:next16"
+  ],
+  "yielded-dev__sync": [
+   "scan:proc"
+  ],
+  "yssf-c__glui": [
+   "scan:proc"
+  ],
+  "zintljs__zintl": [
+   "scan:B6",
+   "scan:next16-broad"
+  ]
+ },
+ "scan_flagged_not_queued": []
 }
