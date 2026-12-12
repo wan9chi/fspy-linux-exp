@@ -1,0 +1,34 @@
+name: envs
+# Round 2 ROUND-2.md §6, x86-64 E2 (stock Rocky Linux 8.10 cloud image, its own 4.18 kernel, glibc 2.28) and E4 (stock
+# Ubuntu 22.04 cloud image on its GA 5.15 kernel) as KVM guests on an ubuntu-24.04 runner. Steps 1-3 per environment:
+# syscall probe, fspy tests, B6/B4/PR_SET_MM_MAP/D6/K1, the Gate B probe suite incl. the §4.6 matrix. Scripts: envs/.
+on:
+  workflow_dispatch:
+    inputs:
+      stages:
+        description: guest stages (name:timeout-minutes)
+        default: "setup:30 build:45 probe:5 tests:60 step2:20 gateb:100"
+permissions:
+  contents: read
+jobs:
+  kvm:
+    strategy:
+      fail-fast: false
+      matrix:
+        guest: [rocky8, u2204]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: run guest
+        env:
+          STAGES: ${{ inputs.stages }}
+          GUEST: ${{ matrix.guest }}
+        run: bash envs/kvm-run.sh "$GUEST" $STAGES
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ matrix.guest }}
+          path: out-${{ matrix.guest }}
