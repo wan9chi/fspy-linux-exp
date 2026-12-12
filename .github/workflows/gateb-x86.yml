@@ -1,0 +1,133 @@
+name: gateb-x86
+# Round 2 Gate B probe suite (ROUND-2.md §4.1, §4.2, §4.4, §4.6) on GitHub-hosted runners: x86-64 (ubuntu-24.04)
+# and arm64 (ubuntu-24.04-arm). Suite and wrapper: gateb/ (README.md, ci-gha.sh). fspy-cli is built per commit
+# from voidzero-dev/vite-task (cached by SHA and arch).
+on:
+  workflow_dispatch:
+    inputs:
+      runners:
+        description: JSON list of runner labels
+        default: '["ubuntu-24.04", "ubuntu-24.04-arm"]'
+      modes:
+        description: modes of the full run
+        default: untracked,main,new1,new2
+      only:
+        description: probe names or prefix* (empty = all)
+        default: ""
+      perpr:
+        description: probes for the untracked,pr13,pr14,pr15 attribution pass (NEW2 FAIL/ERROR probes are added)
+        default: altstack-*,nested-autodisarm,vfork-sigaltstack,ident-*
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(inputs.runners) }}
+        build:
+          - { name: new2, sha: 03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a }
+          - { name: new1, sha: e6699521c2086da746873920fa4ae76314a8cd18 }
+          - { name: main, sha: 1e28c75721325705e335429105bed172d667b0cb }
+          - { name: pr13, sha: 500351f348a326082b20af5b694011121e4a1b91 }
+          - { name: pr14, sha: 872cb6203712ed0672a300f7ce390a7fe1ad3b45 }
+          - { name: pr15, sha: a19441adc13c5a55c67ca02aab58a67cac227e40 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: ~/fspy-bin
+          key: gateb-fspy-cli-${{ runner.arch }}-${{ matrix.build.sha }}
+      - name: build fspy-cli ${{ matrix.build.name }}
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          NAME: ${{ matrix.build.name }}
+          SHA: ${{ matrix.build.sha }}
+        run: |
+          set -euo pipefail
+          command -v rustup >/dev/null || { curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none; }
+          export PATH="$HOME/.cargo/bin:$PATH"
+          git init -q ~/src
+          git -C ~/src fetch -q --depth 1 https://github.com/voidzero-dev/vite-task.git "$SHA"
+          git -C ~/src checkout -q FETCH_HEAD
+          cd ~/src
+          test "$(git rev-parse HEAD)" = "$SHA"
+          rustup show active-toolchain > /dev/null 2>&1 || rustup toolchain install   # reads rust-toolchain.toml
+          rustup target add "$(uname -m)-unknown-linux-musl"
+          cargo build --release -p fspy --example cli
+          mkdir -p ~/fspy-bin
+          cp target/release/examples/cli ~/fspy-bin/fspy-cli-$NAME
+          echo "$NAME $SHA $(uname -m) $(sha256sum ~/fspy-bin/fspy-cli-$NAME | cut -c1-16) $(rustc --version)" > ~/fspy-bin/BUILDS-$NAME.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-${{ runner.arch }}-${{ matrix.build.name }}
+          path: ~/fspy-bin
+  run:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(inputs.runners) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bin-${{ runner.arch }}-*
+          merge-multiple: true
+          path: ~/fspy-bin
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - name: tools
+        run: |
+          set -euo pipefail
+          chmod +x ~/fspy-bin/fspy-cli-*
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gcc strace gdb libgc-dev psmisc musl-tools procps >/dev/null
+          # Go: official tarball, sha256 from go.dev's JSON
+          case "$(uname -m)" in x86_64) GA=amd64;; aarch64) GA=arm64;; esac
+          curl -fsSL 'https://go.dev/dl/?mode=json' -o /tmp/go.json
+          read -r GF GS < <(python3 -I -c 'import json,sys; r=[f for f in json.load(open(sys.argv[1]))[0]["files"] if f["os"]=="linux" and f["arch"]==sys.argv[2] and f["kind"]=="archive"][0]; print(r["filename"], r["sha256"])' /tmp/go.json "$GA")
+          curl -fsSL "https://go.dev/dl/$GF" -o /tmp/go.tgz
+          echo "$GS  /tmp/go.tgz" | sha256sum -c -
+          mkdir -p ~/tools && tar -C ~/tools -xzf /tmp/go.tgz
+          echo "$HOME/tools/go/bin" >> "$GITHUB_PATH"
+          # .NET SDK, user-local
+          curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
+          bash /tmp/dotnet-install.sh --channel LTS --install-dir ~/dotnet > /tmp/dotnet-install.log 2>&1 || tail -20 /tmp/dotnet-install.log
+          echo "GATEB_DOTNET=$HOME/dotnet/dotnet" >> "$GITHUB_ENV"
+          echo "DOTNET_CLI_TELEMETRY_OPTOUT=1" >> "$GITHUB_ENV"
+          echo "DOTNET_NOLOGO=1" >> "$GITHUB_ENV"
+          # pnpm and yarn through corepack shims
+          mkdir -p ~/tools/shims
+          corepack enable --install-directory ~/tools/shims pnpm yarn
+          echo "$HOME/tools/shims" >> "$GITHUB_PATH"
+          echo "COREPACK_ENABLE_DOWNLOAD_PROMPT=0" >> "$GITHUB_ENV"
+          # Chromium for m-chromium-sandbox (same Playwright version as the probe)
+          npx -y playwright@1.63.0 install --with-deps chromium > /tmp/pw.log 2>&1 || tail -20 /tmp/pw.log
+          echo "GATEB_CHROMIUM=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)" >> "$GITHUB_ENV"
+          if ! command -v rustc >/dev/null; then
+            [ -x ~/.cargo/bin/rustc ] || curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
+      - name: probes
+        env:
+          MODES: ${{ inputs.modes }}
+          ONLY: ${{ inputs.only }}
+          PERPR: ${{ inputs.perpr }}
+        run: |
+          export GATEB_BIN="$HOME/fspy-bin" GATEB_WORK="$HOME/gb" GATEB_OUT="$HOME/out/gateb-$(uname -m)"
+          bash gateb/ci-gha.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gateb-${{ runner.arch }}
+          path: ~/out
