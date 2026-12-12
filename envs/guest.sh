@@ -19,16 +19,16 @@ echo "== stage $stage start $(date -u +%FT%TZ) on $(uname -srm) ($PRETTY_NAME)"
 case $stage in
 setup)
   if [ "$ID" = rocky ]; then
-    echo "exclude=kernel*" | sudo tee -a /etc/dnf/dnf.conf >/dev/null   # keep the image's own kernel
+    echo "exclude=kernel kernel-core kernel-modules kernel-modules-extra" | sudo tee -a /etc/dnf/dnf.conf >/dev/null   # keep the image's own kernel (kernel-headers stay installable)
     sudo dnf -y -q --enablerepo=powertools install gcc gcc-c++ make git strace python3.11 glibc-static libstdc++-static \
       gdb gc-devel libasan tar xz procps-ng psmisc time util-linux which unzip findutils diffutils \
       nss atk at-spi2-atk cups-libs libdrm libxkbcommon libXcomposite libXdamage libXrandr mesa-libgbm pango alsa-lib gtk3 >/dev/null
-    echo "dnf rc=$?"
+    rc=$?; echo "dnf rc=$rc"; [ $rc = 0 ] || exit 1
   else
     sudo DEBIAN_FRONTEND=noninteractive apt-get update -q >/dev/null
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q build-essential git strace gdb libgc-dev musl-tools python3 \
       procps psmisc curl xz-utils time >/dev/null
-    echo "apt rc=$?"
+    rc=$?; echo "apt rc=$rc"; [ $rc = 0 ] || exit 1
   fi
   curl -sSf https://sh.rustup.rs | sh -s -- -y -q --default-toolchain none --profile minimal >/dev/null 2>&1
   . ~/.cargo/env
@@ -117,7 +117,7 @@ gateb)
   export PATH=$T/tools/shims-v24:$PATH GATEB_CHROMIUM=$(ls -d $HOME/.cache/ms-playwright/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)
   mkdir -p $T/tmp/gateB
   PYBIN=$PY TMPDIR=$T/tmp/gateB $PY -I $E/probes/lib/driver.py --bin-dir $T/bin --work $T/tmp/gateB/work --modes untracked,main,new1,new2 \
-    --out $O/gateB --repeat-failing 3 > $O/gateB.log 2>&1; echo "gateb rc=$?"
+    --out $O/gateB --repeat-failing 3 > $O/gateb-driver.log 2>&1; echo "gateb rc=$?"
   tail -40 $O/gateB/summary-table.md 2>/dev/null | head -5
   ;;
 esac

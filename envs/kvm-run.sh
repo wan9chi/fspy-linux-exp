@@ -53,5 +53,6 @@ for st in "$@"; do
   echo "::endgroup::"; echo "$G stage $name rc=$rc" | tee -a $OUT/stages.txt
   [ $rc = 0 ] || rc_all=$rc
   $S 'tar -C ~ -czf - out' | tar -xzf - -C $OUT --strip-components=1 2>/dev/null
+  case $name in setup|build) [ $rc = 0 ] || { echo "$G: $name failed; skipping the remaining stages"; break; };; esac
 done
 exit 0

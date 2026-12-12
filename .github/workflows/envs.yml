@@ -8,6 +8,9 @@ on:
       stages:
         description: guest stages (name:timeout-minutes)
         default: "setup:30 build:45 probe:5 tests:60 step2:20 gateb:100"
+      guests:
+        description: JSON list of guests
+        default: '["rocky8", "u2204"]'
 permissions:
   contents: read
 jobs:
@@ -15,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        guest: [rocky8, u2204]
+        guest: ${{ fromJSON(inputs.guests) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     steps:
