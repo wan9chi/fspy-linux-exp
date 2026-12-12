@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "vendor"))
 import discover  # noqa: E402
 import lane  # noqa: E402
-from common import EXP, TOOLS, base_env, disk_free_gb, now, read_json, slug, write_json  # noqa: E402
+from common import EXP, MIN_FREE_GB, TOOLS, base_env, disk_free_gb, now, read_json, slug, write_json  # noqa: E402
 
 try:
     import yaml  # type: ignore
@@ -634,6 +634,12 @@ def run(a):
         if pc["repo"] in done:
             continue
         maybe_prune()
+        t_disk = time.time()
+        while disk_free_gb() < MIN_FREE_GB and time.time() - t_disk < 1800:
+            time.sleep(30)  # shared machine: wait for the prune guard rather than fill the disk
+        if disk_free_gb() < MIN_FREE_GB:
+            lane.log(f"disk below {MIN_FREE_GB} GB for 30 min, stopping")
+            break
         if a.mem_gate:
             lane.wait_for_memory(limit_kb=a.mem_gate * 1000)
         lane.log(f"P4 {a.target} {pc['repo']} {pc['case']['id']}")
