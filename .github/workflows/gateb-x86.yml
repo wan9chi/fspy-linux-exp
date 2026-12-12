@@ -17,6 +17,9 @@ on:
       perpr:
         description: probes for the untracked,pr13,pr14,pr15 attribution pass (NEW2 FAIL/ERROR probes are added)
         default: altstack-*,nested-autodisarm,vfork-sigaltstack,ident-*
+      extra:
+        description: script under gateb/debug/ to run after the suite (debugging), empty = none
+        default: ""
       keep:
         description: non-empty = keep run dirs and upload their logs and CSVs (raw strace output)
         default: ""
@@ -116,6 +119,7 @@ jobs:
         run: |
           export GATEB_BIN="$HOME/fspy-bin" GATEB_WORK="$HOME/gb" GATEB_OUT="$HOME/out/gateb-$(uname -m)"
           bash gateb/ci-gha.sh
+          if [ -n "${{ inputs.extra }}" ]; then bash "gateb/debug/${{ inputs.extra }}" 2>&1 | tail -60; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

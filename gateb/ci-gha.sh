@@ -44,6 +44,9 @@ t0=$(date +%s)
 "$here/run-probes.sh" "${args[@]}" --modes "$MODES" --out "$GATEB_OUT/main" 2>&1 | tee "$GATEB_OUT/main.log"
 echo "full run: $(( $(date +%s) - t0 )) s" | tee -a "$M"
 
+if [ -n "${KEEP:-}" ]; then  # raw strace logs and CSVs of the full run's run dirs (debugging; before the per-PR pass)
+  rsync -a --include='*/' --include='*.log' --include='*.csv' --exclude='*' "$GATEB_WORK/work/runs/" "$GATEB_OUT/runs-main/"
+fi
 failing=$(python3 -I - "$GATEB_OUT/main/results.jsonl" <<'PY'
 import json, sys
 bad = set()
@@ -61,9 +64,6 @@ if [ -n "$list" ]; then
   pa=(--bin-dir "$GATEB_BIN" --work "$GATEB_WORK/work" --cpus "$CPUS" --repeat-failing 3 --only "$list")
   "$here/run-probes.sh" "${pa[@]}" --modes untracked,pr13,pr14,pr15 --out "$GATEB_OUT/perpr" 2>&1 | tee "$GATEB_OUT/perpr.log"
   echo "per-PR run ($list): $(( $(date +%s) - t0 )) s" | tee -a "$M"
-fi
-if [ -n "${KEEP:-}" ]; then  # raw strace logs and CSVs of every run (debugging)
-  rsync -a --include='*/' --include='*.log' --include='*.csv' --exclude='*' "$GATEB_WORK/work/runs/" "$GATEB_OUT/runs/"
 fi
 for d in main perpr; do
   [ -d "$GATEB_OUT/$d/sets" ] && tar -C "$GATEB_OUT/$d" -czf "$GATEB_OUT/$d/sets.tgz" sets && rm -rf "$GATEB_OUT/$d/sets"
