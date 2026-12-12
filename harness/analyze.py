@@ -169,7 +169,7 @@ BUNDLE_HASH = re.compile(r"(?<=[-_.])(?=[A-Za-z0-9_-]{0,7}[0-9A-Z])[A-Za-z0-9_-]
 
 
 # inside bundler chunk/asset dirs a hash may be all lowercase (`chunks/dialog-…_txctkpcd.mjs`)
-BUNDLE_HASH_LC = re.compile(r"(?<=/(?:chunks|assets|_astro)/)([^/]*[-_])[a-z]{8}(?=\.(?:m?js|cjs|css)(?:\.map)?$)")
+BUNDLE_HASH_LC = re.compile(r"(?<=/(?:chunks|assets|_astro)/)([^/]*[-_])[a-z_-]{8}(?=\.(?:m?js|cjs|css)(?:\.map)?$)")
 
 
 # timestamps in file names (npm debug logs `2026-12-11T19_01_16_804Z-debug-0.log`)
