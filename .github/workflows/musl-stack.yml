@@ -1,0 +1,76 @@
+name: musl-stack
+# Round 2: does fspy's SIGSYS frame overrun musl's posix_spawn child stack (char stack[1024+PATH_MAX]) in a
+# CLONE_VM|CLONE_VFORK child of a thread without an alternate signal stack? fspy-cli built in node:24-alpine with
+# vite-task CI's musl RUSTFLAGS (dynamic musl, as vp ships); C repro + oxlint --type-aware repro. Scripts: musl-stack/.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: runs per case
+        default: "20"
+permissions:
+  contents: read
+env:
+  NEW2: 03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a
+  NEW1: e6699521c2086da746873920fa4ae76314a8cd18
+  MAIN: 1e28c75721325705e335429105bed172d667b0cb
+  PREV: 0.0.0-commit.30d9196d72264e125a9e0c0f9ae45c9e80fc9f09
+  BRIDGE: https://registry-bridge.viteplus.dev
+jobs:
+  build-run:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-24.04]
+        build: [new2-release, new2-debug, new1-release, main-release]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: build and run in node:24-alpine
+        env:
+          BUILD: ${{ matrix.build }}
+          N: ${{ inputs.n }}
+        run: |
+          set -u
+          case $BUILD in new2-*) sha=$NEW2;; new1-*) sha=$NEW1;; main-*) sha=$MAIN;; esac
+          prof=${BUILD#*-}
+          name="$(uname -m)-$BUILD"
+          mkdir -p "$RUNNER_TEMP/out"
+          docker pull -q node:24-alpine
+          docker image inspect node:24-alpine --format '{{json .RepoDigests}}' > "$RUNNER_TEMP/out/image-digest.txt"
+          docker run --rm -v "$PWD/musl-stack:/ms:ro" -v "$RUNNER_TEMP/out:/out" node:24-alpine \
+            sh /ms/ci-in.sh "$name" "$sha" "$prof" "$N" 2>&1 | tee "$RUNNER_TEMP/out/run-$name.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ matrix.runner }}-${{ matrix.build }}
+          path: ${{ runner.temp }}/out
+  vp:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: preview vp in node:24-alpine
+        env:
+          N: ${{ inputs.n }}
+        run: |
+          set -u
+          name="$(uname -m)-vp"
+          mkdir -p "$RUNNER_TEMP/out"
+          docker pull -q node:24-alpine
+          docker run --rm -e PREV -e BRIDGE -v "$PWD/musl-stack:/ms:ro" -v "$PWD/integ:/integ:ro" -v "$RUNNER_TEMP/out:/out" \
+            node:24-alpine sh /ms/vp-in.sh "$name" "$N" 2>&1 | tee "$RUNNER_TEMP/out/run-$name.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ matrix.runner }}-vp
+          path: ${{ runner.temp }}/out
