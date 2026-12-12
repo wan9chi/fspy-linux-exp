@@ -1,0 +1,52 @@
+#!/bin/bash
+# Runner side (GitHub-hosted ubuntu-24.04): one envs-ctr job. usage: job.sh e1-main|e3-main|e1-cases|e3-cases
+# Everything under test runs inside a stock Docker container with Docker's default seccomp profile (no --privileged,
+# no --security-opt). /w is the job's work dir; results land in /w/out (uploaded by the workflow).
+set -u
+J=$1; R=$GITHUB_WORKSPACE; W=$HOME/w; mkdir -p $W/out $HOME/croot
+NEW2=03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a NEW1=e6699521c2086da746873920fa4ae76314a8cd18 MAIN=1e28c75721325705e335429105bed172d667b0cb
+cp -r $R/gateb $W/probes   # the suite writes nothing into its dir, but keep the checkout pristine
+case $J in e1-*) IMG=node:24-alpine;; e3-*) IMG=node:24-bookworm;; esac
+start() {  # name image
+  docker run -d --name $1 --shm-size=256m --tmpfs /noexec:rw,noexec,nosuid,nodev,size=64m \
+    -v $W:/w -v $HOME/croot:/root -v $R/envs-ctr:/scripts:ro -v $W/probes:/probes -v $R/harness2:/h/harness:ro \
+    $2 tail -f /dev/null > /dev/null
+  docker exec $1 sh /scripts/setup-in.sh | tail -12
+}
+x() { docker exec "$@"; }
+{ echo "job $J image $IMG"; docker image inspect --format '{{index .RepoDigests 0}}' $IMG 2>/dev/null || true
+  docker version --format 'docker {{.Server.Version}}, containerd {{range .Server.Components}}{{.Name}}={{.Version}} {{end}}'
+  docker info --format 'security: {{.SecurityOptions}} cgroup v{{.CgroupVersion}} kernel {{.KernelVersion}}'
+  uname -a; nproc; free -g; df -h / ; } > $W/out/runner.txt 2>&1
+docker pull -q $IMG > /dev/null && docker image inspect --format '{{index .RepoDigests 0}}' $IMG >> $W/out/runner.txt
+cat $W/out/runner.txt
+case $J in
+  e1-main|e3-main)
+    start ctr $IMG
+    if [ $J = e1-main ]; then B="new2:$NEW2 new1:$NEW1"; M="untracked new1 new2"; MR="untracked:2 new1:2 new2:5"
+    else B="new2:$NEW2 new1:$NEW1 main:$MAIN"; M="untracked main new1 new2"; MR="untracked:2 main:2 new1:2 new2:5"
+      x ctr bash /scripts/chromium-in.sh; fi
+    x -e BUILDS="$B" ctr bash /scripts/build-in.sh | tail -8
+    cp $W/bin/BUILDS.txt $W/out/
+    echo "::group::step 2"; x -e MODES="$M" -e B=/w/bin -e WK=/w/step2 -e SRC=/scripts/src ctr bash /scripts/step2.sh > $W/out/step2.log 2>&1; tail -3 $W/out/step2.log; echo "::endgroup::"
+    echo "::group::A4"; x -e B=/w/bin -e D=/w/a4/jest16 -e MODES_RUNS="$MR" ctr bash /scripts/a4-jest.sh > $W/out/a4.log 2>&1; cat $W/out/a4.log | tail -12; echo "::endgroup::"
+    echo "::group::probes"; x -e MODES="$(echo $M | tr ' ' ,)" -e B=/w/bin -e OUT=/w/out/probes -e WORKD=/w/gb -e EXTRA= ctr bash /scripts/probes-in.sh; echo "::endgroup::"
+    echo "::group::step 1"; x -e SHA=$NEW2 ctr bash /scripts/step1-in.sh; echo "::endgroup::"
+    ;;
+  e1-cases|e3-cases)
+    start ctr $IMG
+    if [ $J = e1-cases ]; then B="new2:$NEW2 new1:$NEW1"; MODES=untracked,new1,new2; ST=Michael-Obele/svelte-motion,discordkit/discordkit,paperboytm/spool
+    else B="new2:$NEW2 new1:$NEW1 main:$MAIN"; MODES=untracked,main,new1,new2; ST=; x ctr bash /scripts/chromium-in.sh; fi
+    x -e BUILDS="$B" ctr bash /scripts/build-in.sh | tail -6
+    cp $W/bin/BUILDS.txt $W/out/
+    sudo rm -rf $W/target $W/src
+    E=${J%-cases}
+    x -e ENVN=$E-x86 -e MODES=$MODES -e N=24 -e PLAN=/scripts/plan-$E.json -e QUEUE=/h/harness/queues/x86.jsonl -e STRACE_REPOS=$ST ctr sh /scripts/cases-in.sh 2>&1 | tee $W/out/cases-n24.log | grep -E '^\{"repo"|^free|CASES-DONE|Traceback' | cut -c1-400
+    if [ $J = e1-cases ]; then docker rm -f ctr > /dev/null; start ctr22 node:22-alpine; C=ctr22; else C=ctr; fi
+    x -e ENVN=$E-x86 -e MODES=$MODES -e N=22 -e PLAN=/scripts/plan-$E.json -e QUEUE=/h/harness/queues/x86.jsonl -e STRACE_REPOS=$ST $C sh /scripts/cases-in.sh 2>&1 | tee $W/out/cases-n22.log | grep -E '^\{"repo"|^free|CASES-DONE|Traceback' | cut -c1-400
+    docker image inspect --format '{{index .RepoDigests 0}}' node:22-alpine >> $W/out/runner.txt 2>/dev/null
+    ( cd $W/exp && tar -czf $W/out/exp-results.tgz --exclude='*.csv' cases.jsonl results logs )
+    ;;
+esac
+sudo chown -R "$(id -u)" $W/out 2>/dev/null
+echo JOB-DONE

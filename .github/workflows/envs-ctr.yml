@@ -1,0 +1,36 @@
+name: envs-ctr
+# Round 2 container environments on x86-64 (ROUND-2.md §6): E1 = node:24-alpine / node:22-alpine (musl), E3 =
+# node:24-bookworm (glibc 2.36), both under Docker's default seccomp profile. Scripts: envs-ctr/ (job.sh is the
+# runner side). Repo code is untrusted: no token is persisted, everything under test runs inside the containers.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: JSON list of jobs (e1-main, e3-main, e1-cases, e3-cases)
+        default: '["e1-main", "e3-main", "e1-cases", "e3-cases"]'
+permissions:
+  contents: read
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(inputs.jobs) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: free disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+      - name: job
+        timeout-minutes: 330
+        run: bash envs-ctr/job.sh ${{ matrix.job }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: envs-ctr-${{ matrix.job }}
+          path: ~/w/out
