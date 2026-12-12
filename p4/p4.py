@@ -43,6 +43,7 @@ SRC_EXT = {".ts": "//", ".tsx": "//", ".js": "//", ".jsx": "//", ".mjs": "//", "
 # `  [2] pkg#task: ~/sub$ cmd ✓` (the cwd is shown when it isn't the package root)
 TASK_RE = re.compile(r"^\s*\[(\d+)\]\s+(\S+?):\s+(?:\S*\$|\$)\s(.*?)(?:\s+([✓✗])(?:\s+\(.*\))?)?\s*$")
 STATUS_RE = re.compile(r"^\s*→\s+(.*)$")
+BUILD_DIRS = {"dist", "build", "out", ".output", "coverage", ".next", ".nuxt", ".svelte-kit", "storybook-static"}
 INCOMPLETE_MARKERS = ("couldn't record everything", "task communication failed", "tracking incomplete",
                       "seccomp", "Text file busy")
 
@@ -483,6 +484,12 @@ def _check_repo(pc, a, work):
     if res["installed"] != a.version:
         res["error"] = f"preview-not-installed ({res['installed']})"
         return res
+    bdir = os.path.join(jwork, "node_modules", "@voidzero-dev")
+    res["bindings"] = sorted(x for x in os.listdir(bdir) if x.startswith("vite-plus-linux")) if os.path.isdir(bdir) else []
+    if not res["bindings"]:
+        pdir = os.path.join(jwork, "node_modules", ".pnpm")
+        res["bindings"] = sorted({x.split("@")[1] for x in os.listdir(pdir) if x.startswith("@voidzero-dev+vite-plus-linux")}) \
+            if os.path.isdir(pdir) else []
     pw = os.path.join(jwork, "node_modules", ".bin", "playwright")
     if os.path.exists(pw) and not a.target.endswith("musl"):
         lane.sh([pw, "install", "chromium"], jwork, env, os.path.join(odir, "pre.log"), ctx.left(900))
@@ -518,19 +525,26 @@ def _check_repo(pc, a, work):
     markers["run2"] = marker_lines(t2)
     s2 = parse_summary(t2)
     r["run2"] = {"rc": rc2, "wall": round(w2, 1), "tasks": tasks_of(s2)}
-    # pick the probe file: a source file some task read
+    # pick the probe file: a source file some task read; prefer one that no task writes (not an output, not under a
+    # build-output dir), else fall back to round 1's rule (any source file read)
+    outputs = {o["path"] for t in s2 for o in t["outputs"]}
     probe = None
-    for t in s2:
-        if kind(t) != "hit":
-            continue
-        for inp in t["inputs"]:
-            p = inp["path"]
-            ext = os.path.splitext(p)[1]
-            if inp["note"] or "node_modules" in p or ext not in SRC_EXT or p.startswith(".."):
+    for strict in (True, False):
+        for t in s2:
+            if kind(t) != "hit":
                 continue
-            full = os.path.join(jwork, p)
-            if os.path.isfile(full) and not os.path.islink(full):
-                probe = (t["task"], p, ext)
+            for inp in t["inputs"]:
+                p = inp["path"]
+                ext = os.path.splitext(p)[1]
+                if inp["note"] or "node_modules" in p or ext not in SRC_EXT or p.startswith(".."):
+                    continue
+                if strict and (p in outputs or set(p.split("/")[:-1]) & BUILD_DIRS):
+                    continue
+                full = os.path.join(jwork, p)
+                if os.path.isfile(full) and not os.path.islink(full):
+                    probe = (t["task"], p, ext)
+                    break
+            if probe:
                 break
         if probe:
             break
@@ -550,6 +564,8 @@ def _check_repo(pc, a, work):
     # new file in a directory no task read as a folder and no task input lives in
     folders = {i["path"].rstrip("/") for t in s2 for i in t["inputs"] if i["note"] in ("folder", "listing")}
     input_dirs = {os.path.dirname(i["path"]) for t in s2 for i in t["inputs"]}
+    # not a directory a task writes into either (a build would clean it)
+    input_dirs |= {o.split("/")[0] for o in outputs} | BUILD_DIRS
     target = None
     for cand in (".github", ".vscode", "docs", "scripts", ".changeset", "examples", ".husky"):
         d = os.path.join(jwork, cand)
