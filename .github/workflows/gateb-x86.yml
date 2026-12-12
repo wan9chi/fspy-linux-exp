@@ -17,6 +17,9 @@ on:
       perpr:
         description: probes for the untracked,pr13,pr14,pr15 attribution pass (NEW2 FAIL/ERROR probes are added)
         default: altstack-*,nested-autodisarm,vfork-sigaltstack,ident-*
+      keep:
+        description: non-empty = keep run dirs and upload their logs and CSVs (raw strace output)
+        default: ""
 permissions:
   contents: read
 env:
@@ -109,6 +112,7 @@ jobs:
           MODES: ${{ inputs.modes }}
           ONLY: ${{ inputs.only }}
           PERPR: ${{ inputs.perpr }}
+          KEEP: ${{ inputs.keep }}
         run: |
           export GATEB_BIN="$HOME/fspy-bin" GATEB_WORK="$HOME/gb" GATEB_OUT="$HOME/out/gateb-$(uname -m)"
           bash gateb/ci-gha.sh

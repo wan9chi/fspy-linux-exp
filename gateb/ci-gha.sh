@@ -1,7 +1,7 @@
 #!/bin/bash
 # Gate B probe suite on a GitHub-hosted runner (used by .github/workflows/gateb-x86.yml). Paths come from the
 # environment: GATEB_BIN (fspy-cli-<mode> builds), GATEB_WORK (work dir and TMPDIR, exec-allowed local disk),
-# GATEB_OUT (results). MODES, ONLY, SKIP, CPUS, PERPR (probe list for the per-PR attribution pass; '' = none) optional.
+# GATEB_OUT (results). MODES, ONLY, SKIP, KEEP (non-empty: keep run dirs, copy their logs and CSVs), CPUS, PERPR (probe list for the per-PR attribution pass; '' = none) optional.
 # The per-PR pass runs untracked,pr13,pr14,pr15 on PERPR plus every probe whose NEW2 verdict is FAIL or ERROR.
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
@@ -39,6 +39,7 @@ cat "$M"
 args=(--bin-dir "$GATEB_BIN" --work "$GATEB_WORK/work" --cpus "$CPUS" --repeat-failing 3)
 [ -n "${ONLY:-}" ] && args+=(--only "$ONLY")
 [ -n "${SKIP:-}" ] && args+=(--skip "$SKIP")
+[ -n "${KEEP:-}" ] && args+=(--keep)
 t0=$(date +%s)
 "$here/run-probes.sh" "${args[@]}" --modes "$MODES" --out "$GATEB_OUT/main" 2>&1 | tee "$GATEB_OUT/main.log"
 echo "full run: $(( $(date +%s) - t0 )) s" | tee -a "$M"
@@ -60,6 +61,9 @@ if [ -n "$list" ]; then
   pa=(--bin-dir "$GATEB_BIN" --work "$GATEB_WORK/work" --cpus "$CPUS" --repeat-failing 3 --only "$list")
   "$here/run-probes.sh" "${pa[@]}" --modes untracked,pr13,pr14,pr15 --out "$GATEB_OUT/perpr" 2>&1 | tee "$GATEB_OUT/perpr.log"
   echo "per-PR run ($list): $(( $(date +%s) - t0 )) s" | tee -a "$M"
+fi
+if [ -n "${KEEP:-}" ]; then  # raw strace logs and CSVs of every run (debugging)
+  rsync -a --include='*/' --include='*.log' --include='*.csv' --exclude='*' "$GATEB_WORK/work/runs/" "$GATEB_OUT/runs/"
 fi
 for d in main perpr; do
   [ -d "$GATEB_OUT/$d/sets" ] && tar -C "$GATEB_OUT/$d" -czf "$GATEB_OUT/$d/sets.tgz" sets && rm -rf "$GATEB_OUT/$d/sets"
