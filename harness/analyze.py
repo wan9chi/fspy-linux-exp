@@ -208,6 +208,8 @@ HEX_TMP = re.compile(r"(?<=/)[0-9a-f]{8,}(?=\.tmp$)")
 TWOSLASH_DIR = re.compile(r"(?<=/\.twoslash/)\d+(?=/|$)")
 # Playwright screencast frames: page@<32-hex page guid>-<frame>.jpeg, a new guid per run
 PW_SCREENCAST = re.compile(r"(?<=/page@)[0-9a-f]{32}(?=-)")
+# git revision arguments that git first checks as paths (cwd-relative): <sha>^, <sha>~n, <sha>..HEAD
+GIT_REV_ARG = re.compile(r"(?<=/)[0-9a-f]{40}(?=\^|~|\.\.)")
 PACQUET_STAGE = re.compile(r"_pacquet-stage_[0-9*]+_[0-9*]+_[0-9*]+$")
 # a file name that encodes a path under the per-lane TMPDIR (`--home-…-exp-tmp-l2-zeno-run-B0hFpx-project--`)
 ENCODED_TMP = re.compile(r"(?<=/)[^/]*-exp-tmp-[a-z0-9]+-[^/]*")
@@ -229,6 +231,7 @@ def generic(path):
     path = HIDDEN_MKTEMP.sub(lambda m: m.group(1) + "*", path)
     path = HEX_TMP.sub("*", path)
     path = TWOSLASH_DIR.sub("*", path)
+    path = GIT_REV_ARG.sub("*", path)
     path = PW_SCREENCAST.sub("*", path)
     path = PACQUET_STAGE.sub("_pacquet-stage_*", path)
     path = UUID.sub("*", path)
@@ -313,6 +316,11 @@ def access_sets(case_dir, norm):
                         hops += 1
                     if hops:
                         links.add(norm(os.path.realpath(p)))
+                    else:
+                        # a path under a symlinked directory (/bin/bash → /usr/bin/bash): its resolved spelling
+                        r = os.path.realpath(p)
+                        if r != p:
+                            links.add(norm(r))
                 except (OSError, ValueError):
                     pass
     # main paths new didn't record: their resolved path, for files main reached through a symlinked directory
