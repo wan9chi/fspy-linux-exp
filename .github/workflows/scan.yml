@@ -1,0 +1,34 @@
+name: scan
+# Static scans of the round-1 corpus for round 2 (§4.3): SWC plugins / Jest workerThreads (B6)
+# and process lookups (D1). Clones are untrusted data: nothing in them is executed.
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: JSON array of shard indexes to run
+        default: '[0,1,2,3,4,5,6,7]'
+      total:
+        description: number of shards the repo list is split into
+        default: '8'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Scan shard
+        run: scan/run-shard.sh ${{ matrix.shard }} ${{ inputs.total }} "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scan-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
