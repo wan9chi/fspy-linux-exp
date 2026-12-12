@@ -147,6 +147,8 @@ class Normalizer:
                 head, rest = path[:k], path[k:]
             # nanoid-style names (21 chars of [A-Za-z0-9_-]) first, before RAND_SEG cuts them at '-' or '_'
             rest = "/".join("*" if NANOID.match(seg) else seg for seg in rest.split("/"))
+            # Rust tempfile names (.tmpXXXXXX) before RAND_SEG, which would turn only the digit-containing ones into ".*"
+            rest = RUST_TEMPFILE.sub(".tmp*", rest)
             rest = RAND_SEG.sub("*", rest)
             rest = "/".join("*" if WHOLE_RAND.match(seg) else seg for seg in rest.split("/"))
             path = head + sep + rest
