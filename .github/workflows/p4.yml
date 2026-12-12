@@ -1,0 +1,114 @@
+name: p4
+# Round 2 P4 (ROUND-2.md section 8): cache end to end with the preview vite-plus build on every published Linux
+# target. gnu targets run on the host runner; musl targets run in node:24-alpine via `docker run` (default seccomp
+# profile, unprivileged user). Repo code is untrusted: no token is persisted and runs use a minimal environment.
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: comma list of x64-gnu, arm64-gnu, x64-musl, arm64-musl
+        default: x64-gnu,arm64-gnu,x64-musl,arm64-musl
+      shards:
+        description: shards per target
+        default: "8"
+      shard_list:
+        description: run only these shard numbers (comma list; empty = all)
+        default: ""
+      budget_minutes:
+        description: minutes each shard keeps taking repos (job timeout 300)
+        default: "230"
+      only:
+        description: comma list of repos (empty = the whole plan)
+        default: ""
+      version:
+        description: preview vite-plus version
+        default: 0.0.0-commit.30d9196d72264e125a9e0c0f9ae45c9e80fc9f09
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-24.04
+    outputs:
+      include: ${{ steps.m.outputs.include }}
+    steps:
+      - id: m
+        env:
+          TARGETS: ${{ inputs.targets }}
+          SHARDS: ${{ inputs.shards }}
+          SHARD_LIST: ${{ inputs.shard_list }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          runner = {"x64": "ubuntu-24.04", "arm64": "ubuntu-24.04-arm"}
+          n = int(os.environ["SHARDS"])
+          want = [int(x) for x in os.environ["SHARD_LIST"].split(",") if x.strip()] or list(range(1, n + 1))
+          inc = []
+          for t in [x.strip() for x in os.environ["TARGETS"].split(",") if x.strip()]:
+              arch, libc = t.split("-")
+              for s in want:
+                  inc.append({"target": t, "runner": runner[arch], "libc": libc, "shard": s})
+          print("include=" + json.dumps(inc))
+          PY
+  run:
+    needs: matrix
+    name: ${{ matrix.target }} ${{ matrix.shard }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.matrix.outputs.include) }}
+    env:
+      EXP: /home/runner/exp
+      TARGET: linux-${{ matrix.target }}
+      LANE: p${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Chromium-based test tasks need unprivileged user namespaces (same as the sweep's exp2 runners)
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: setup
+        run: |
+          set -eu
+          mkdir -p "$EXP/logs" "$EXP/p4out"
+          cp -r p4 "$EXP/p4"
+          bash "$EXP/p4/vendor/verify-copy.sh" "$EXP/p4"
+          { echo "target=$TARGET shard=${{ matrix.shard }}/${{ inputs.shards }} only=${{ inputs.only }}"
+            uname -a; lscpu | head -20; nproc; free -g; df -h "$HOME"; docker --version || true
+            sysctl kernel.apparmor_restrict_unprivileged_userns; } > "$EXP/p4out/_host-${{ matrix.shard }}.txt" 2>&1
+          if [ "${{ matrix.libc }}" = gnu ]; then
+            SKIP_BUILD=1 bash "$EXP/p4/vendor/setup-machine.sh" gha
+            echo "{\"env\": \"gha-p4\", \"arch\": \"$(uname -m)\"}" > "$EXP/machine.json"
+          else
+            docker pull -q node:24-alpine
+          fi
+      - name: p4
+        timeout-minutes: 280
+        env:
+          ONLY: ${{ inputs.only }}
+          VERSION: ${{ inputs.version }}
+          BUDGET: ${{ inputs.budget_minutes }}
+          SHARD: ${{ matrix.shard }}/${{ inputs.shards }}
+        run: |
+          set -o pipefail
+          extra=""; [ -n "$ONLY" ] && extra="--only $ONLY"
+          if [ "${{ matrix.libc }}" = gnu ]; then
+            P4_PRUNE=1 python3 -I "$EXP/p4/p4.py" run --lane "$LANE" --plan "$EXP/p4/plan.json" --version "$VERSION" \
+              --target "$TARGET" --out "$EXP/p4out" --shard "$SHARD" --budget-minutes "$BUDGET" $extra 2>&1 | tee "$EXP/logs/p4-$LANE.log"
+          else
+            docker run --rm --shm-size=2g -e EXP=/exp -v "$EXP:/exp" node:24-alpine /bin/sh /exp/p4/musl-run.sh "$(id -u)" -- \
+              --lane "$LANE" --plan /exp/p4/plan.json --version "$VERSION" --target "$TARGET" --out /exp/p4out \
+              --shard "$SHARD" --budget-minutes "$BUDGET" $extra 2>&1 | tee "$EXP/logs/p4-$LANE.log"
+          fi
+      - name: pack
+        if: always()
+        run: |
+          sudo chown -R "$(id -u)" "$EXP" || true
+          df -h "$HOME" > "$EXP/logs/df-end.txt"
+          tar -C "$EXP" -czf "p4-${{ matrix.target }}-${{ matrix.shard }}.tgz" p4out logs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4-${{ matrix.target }}-${{ matrix.shard }}
+          path: p4-${{ matrix.target }}-${{ matrix.shard }}.tgz

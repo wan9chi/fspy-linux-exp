@@ -1,0 +1,6003 @@
+{
+ "cases": [
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": "frontend",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp build",
+    "pre": [],
+    "source": "script:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "2aa623a7090421cdc7f1b43fbd54bb17ecc61557",
+   "cost": 9.5,
+   "idx": 0,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "zyyyyynnn/Prelude",
+   "stars": 5,
+   "u_wall": 0.92
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "test:package-readiness"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-test-package-readiness",
+    "kind": "test",
+    "line": "vp run --no-cache test:package-readiness",
+    "pre": [],
+    "source": "ci:ci.yml:package-readiness",
+    "task": "test:package-readiness"
+   },
+   "category": "caching",
+   "commit": "1a3ec26e193d4fcaaeb9f8c9e689574ccfbfe9bf",
+   "cost": 12.3,
+   "idx": 1,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "release-drafter/release-drafter",
+   "stars": 3957,
+   "u_wall": 2.69
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "@confect/*",
+     "--filter",
+     "confect-test-types",
+     "--filter",
+     "confect-local-backend",
+     "typecheck:inexact"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-typecheck-inexact",
+    "kind": "typecheck",
+    "line": "tsrs -b tsconfig.packages.json && vp run --filter \"@confect/*\" --filter confect-test-types --filter confect-local-backend typecheck:inexact",
+    "pre": [],
+    "source": "pkg:typecheck:inexact",
+    "task": "typecheck:inexact"
+   },
+   "category": "caching",
+   "commit": "a801a0676a03ae8c228820b8ddd0ee9ac87c5355",
+   "cost": 14.3,
+   "idx": 2,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "rjdellecese/confect",
+   "stars": 389,
+   "u_wall": 2.03
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--recursive",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run --recursive build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "0544365e46965d3633fc34d62ffa89932aaba0ad",
+   "cost": 14.6,
+   "idx": 3,
+   "pm": "yarn-berry",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "ocaml/setup-ocaml",
+   "stars": 227,
+   "u_wall": 1.74
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:app"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build-app",
+    "kind": "build",
+    "line": "pnpm vp run build:app",
+    "pre": [],
+    "source": "ci:deploy.yml:deploy",
+    "task": "build:app"
+   },
+   "category": "caching",
+   "commit": "668bded1bdee7c153355a77a4b98ccfea2c01fde",
+   "cost": 15.7,
+   "idx": 4,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "Ngineer101/turbodiff",
+   "stars": 18,
+   "u_wall": 2.24
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-v",
+     "cdn:build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-cdn-build",
+    "kind": "build",
+    "line": "vp run -v cdn:build && vp run -v npm:build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "cdn:build"
+   },
+   "category": "caching",
+   "commit": "9672fcf9dcd6100b74ca863e8691bb7bfc019dc6",
+   "cost": 16.0,
+   "idx": 5,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "braintree/braintree-web",
+   "stars": 458,
+   "u_wall": 1.99
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "@pdfme/*",
+     "lint"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-lint",
+    "kind": "lint",
+    "line": "./node_modules/.bin/vp run --filter '@pdfme/*' lint",
+    "pre": [],
+    "source": "ci:test.yml:pdfme-core",
+    "task": "lint"
+   },
+   "category": "caching",
+   "commit": "edb3663dbe075321551772627735e729d6d46d72",
+   "cost": 16.7,
+   "idx": 6,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "pdfme/pdfme",
+   "stars": 5097,
+   "u_wall": 0.44
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:lib"
+    ],
+    "cwd": ".",
+    "env": {
+     "FORCE_JAVASCRIPT_ACTIONS_TO_NODE24": "true"
+    },
+    "id": "c1-build-lib",
+    "kind": "build",
+    "line": "vp run build:lib",
+    "pre": [],
+    "source": "ci:snapshot.yml:snapshot",
+    "task": "build:lib"
+   },
+   "category": "caching",
+   "commit": "6b2b2ba86e6b15adb7d5c88a785adba1f050cac5",
+   "cost": 17.9,
+   "idx": 7,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "wobsoriano/trpc-nuxt",
+   "stars": 779,
+   "u_wall": 1.95
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "lint:format"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-lint-format",
+    "kind": "lint",
+    "line": "vp run lint:format && vp run lint:lint && vp run lint:tsc && vp run lint:i18n",
+    "pre": [],
+    "source": "pkg:lint",
+    "task": "lint:format"
+   },
+   "category": "caching",
+   "commit": "e206e7201863beb95ef9886fedcece8a5388ac70",
+   "cost": 18.4,
+   "idx": 8,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "evcc-io/evcc",
+   "stars": 7664,
+   "u_wall": 3.01
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@videojs/spf#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-videojs-spf-build",
+    "kind": "build",
+    "line": "pnpm exec vp run @videojs/spf#build",
+    "pre": [],
+    "source": "ci:ci.yml:spf-reference",
+    "task": "@videojs/spf#build"
+   },
+   "category": "caching",
+   "commit": "c41f3e58ec1110ccb9405cc3de90ea259083210f",
+   "cost": 21.4,
+   "idx": 9,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "videojs/video.js",
+   "stars": 40261,
+   "u_wall": 4.75
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "mobx-keystone#build-docs"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-mobx-keystone-build-docs",
+    "kind": "build",
+    "line": "vp run mobx-keystone#build-docs",
+    "pre": [],
+    "source": "pkg:lib:build-docs",
+    "task": "mobx-keystone#build-docs"
+   },
+   "category": "caching",
+   "commit": "df94614d0adcd39b9d77a66e91f0fcea28fa9dbe",
+   "cost": 24.9,
+   "idx": 10,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "xaviergonz/mobx-keystone",
+   "stars": 629,
+   "u_wall": 3.07
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "@zod-compiler/benchmarks",
+     "startup:unplugin"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-startup-unplugin",
+    "kind": "build",
+    "line": "vp pack && vp run --filter @zod-compiler/benchmarks startup:unplugin",
+    "pre": [],
+    "source": "pkg:startup:unplugin",
+    "task": "startup:unplugin"
+   },
+   "category": "caching",
+   "commit": "523bad3bae98ded8cd84fe89022769f4ee0b968f",
+   "cost": 25.0,
+   "idx": 11,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "gajus/zod-compiler",
+   "stars": 823,
+   "u_wall": 2.07
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run build",
+    "pre": [],
+    "source": "ci:benchmarks.yml:benchmark",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "eb205cb37567659050200a8f3822e7b0aac72c19",
+   "cost": 35.1,
+   "idx": 12,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "cloudflare/vinext",
+   "stars": 9414,
+   "u_wall": 3.91
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "examples:check-bundles"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-examples-check-bundles",
+    "kind": "build",
+    "line": "node tools/example.ts check-bundles",
+    "pre": [],
+    "source": "script:examples:check-bundles",
+    "task": "examples:check-bundles"
+   },
+   "category": "caching",
+   "commit": "61cac81b53334b314e4a4daf04486b9cee9b65c2",
+   "cost": 35.8,
+   "idx": 13,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "cloudflare/sandbox-sdk",
+   "stars": 1172,
+   "u_wall": 10.45
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:all"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build-all",
+    "kind": "build",
+    "line": "vp run build:all",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build:all"
+   },
+   "category": "caching",
+   "commit": "26b22ecf9d4c487008c0a677773bbafa7db60a78",
+   "cost": 36.7,
+   "idx": 14,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "hehehai/x-hiring",
+   "stars": 458,
+   "u_wall": 6.64
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "asm-editor-monorepo#build:examples"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-asm-editor-monorepo-build-exam",
+    "kind": "build",
+    "line": "pnpm exec vp run asm-editor-monorepo#build:examples",
+    "pre": [],
+    "source": "ci:ci.yml:test",
+    "task": "asm-editor-monorepo#build:examples"
+   },
+   "category": "caching",
+   "commit": "8c8f649b9157736673487cf551aae9a507bcbb9b",
+   "cost": 43.8,
+   "idx": 15,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "Specy/asm-editor",
+   "stars": 408,
+   "u_wall": 3.82
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c5-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "4c94d68d9ba00b01053250393fd0eb2e1342f50d",
+   "cost": 44.3,
+   "idx": 16,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "paperboytm/spool",
+   "stars": 593,
+   "u_wall": 11.35
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:app"
+    ],
+    "cwd": "packages/gatekeeper-context",
+    "env": {},
+    "id": "c2-build-app",
+    "kind": "build",
+    "line": "pnpm run typecheck:app && vp run --cache build:app && tsc",
+    "pre": [],
+    "source": "subpkg:packages/gatekeeper-context:build",
+    "task": "build:app"
+   },
+   "category": "caching",
+   "commit": "d1c2c5b94b0985a22250a68f1049d28b028ef7e0",
+   "cost": 45.2,
+   "idx": 17,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "cloudflare/cloudflare-os",
+   "stars": 11880,
+   "u_wall": 11.17
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "check"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-check",
+    "kind": "lint",
+    "line": "check",
+    "pre": [],
+    "source": "config:vite.config.ts",
+    "task": "check"
+   },
+   "category": "caching",
+   "commit": "43cf0d1fa5d272984e249820916a0cf95c0ad343",
+   "cost": 49.4,
+   "idx": 18,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "WatsonC-hub/sensor_admin",
+   "stars": 1,
+   "u_wall": 10.22
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:docs"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build-docs",
+    "kind": "build",
+    "line": "vp run build:all && vp run build:docs",
+    "pre": [
+     {
+      "cmd": "vp run --no-cache build:all",
+      "cwd": "."
+     }
+    ],
+    "source": "ci:deploy.yml:build",
+    "task": "build:docs"
+   },
+   "category": "caching",
+   "commit": "2e7cacabb82eda2335fef74c7b4ea15c97be0c31",
+   "cost": 52.0,
+   "idx": 19,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "nkzw-tech/fate",
+   "stars": 1205,
+   "u_wall": 14.38
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "ready"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-ready",
+    "kind": "other",
+    "line": "vp run ready",
+    "pre": [],
+    "source": "ci:preview.yml:build",
+    "task": "ready"
+   },
+   "category": "caching",
+   "commit": "11fcd28054b5ad09f5b7f6254c5ea6b0e7fc0609",
+   "cost": 57.6,
+   "idx": 20,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "wobsoriano/lexical-vue",
+   "stars": 362,
+   "u_wall": 16.28
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "typecheck"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-typecheck",
+    "kind": "typecheck",
+    "line": "vp run typecheck",
+    "pre": [],
+    "source": "ci:pr-ci.yml:build",
+    "task": "typecheck"
+   },
+   "category": "caching",
+   "commit": "4155c2a00e9033e5904bce2c081274de935fffd9",
+   "cost": 75.5,
+   "idx": 21,
+   "pm": "yarn-berry",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "Tencent/cherry-markdown",
+   "stars": 4937,
+   "u_wall": 9.01
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build:task"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build-task",
+    "kind": "build",
+    "line": "vp run -r build:task",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build:task"
+   },
+   "category": "caching",
+   "commit": "eee5648ebd33769c091dad20813ce51a05495b6a",
+   "cost": 80.1,
+   "idx": 22,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "chenxin-yan/crust",
+   "stars": 417,
+   "u_wall": 24.38
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "knip:check"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-knip-check",
+    "kind": "lint",
+    "line": "vp run knip:check",
+    "pre": [],
+    "source": "ci:ci.yml:lint",
+    "task": "knip:check"
+   },
+   "category": "caching",
+   "commit": "7d13649477b8700a1842f553dd275f12e57017c2",
+   "cost": 82.9,
+   "idx": 23,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "pingdotgg/t3code",
+   "stars": 81651,
+   "u_wall": 22.05
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "e46680d28a00be1173922ad065ca69243e30ab31",
+   "cost": 89.2,
+   "idx": 24,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "usekaneo/kaneo",
+   "stars": 9914,
+   "u_wall": 23.83
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-test",
+    "kind": "test",
+    "line": "turbo test",
+    "pre": [],
+    "source": "script:test",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "94b5f2ffc81fd998ac806c4ae87d8c38c1533b87",
+   "cost": 98.9,
+   "idx": 25,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "sigle/sigle",
+   "stars": 489,
+   "u_wall": 27.48
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "test:compat"
+    ],
+    "cwd": ".",
+    "env": {
+     "FORCE_JAVASCRIPT_ACTIONS_TO_NODE24": "true"
+    },
+    "id": "c3-test-compat",
+    "kind": "test",
+    "line": "vp run test:compat",
+    "pre": [],
+    "source": "ci:ci.yml:test",
+    "task": "test:compat"
+   },
+   "category": "caching",
+   "commit": "8fb49f8dd6f84ac031c3b2e39da539b445273b86",
+   "cost": 104.3,
+   "idx": 26,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "wobsoriano/vitest-canvas-mock",
+   "stars": 70,
+   "u_wall": 33.31
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--fail-if-no-match",
+     "--filter",
+     "vuerd-vscode",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "pnpm exec vp run --fail-if-no-match --filter vuerd-vscode build",
+    "pre": [],
+    "source": "ci:ci.yml:vscode-extension-e2e",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "5ac4bef4c0348cef46ca424637a234aedd33a412",
+   "cost": 105.2,
+   "idx": 27,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "dineug/erd-editor",
+   "stars": 1759,
+   "u_wall": 30.51
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "typecheck"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-typecheck",
+    "kind": "typecheck",
+    "line": "vpr typecheck",
+    "pre": [],
+    "source": "ci:ci.yml:build",
+    "task": "typecheck"
+   },
+   "category": "caching",
+   "commit": "78307bfdaf80d776ebf17d32509fd63c18c730ba",
+   "cost": 159.1,
+   "idx": 28,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "raylee-ai/lancer",
+   "stars": 378,
+   "u_wall": 42.64
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {
+     "NODE_VERSION": "24",
+     "VP_GIT_HOOKS": "0"
+    },
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run build && vp run build:demos",
+    "pre": [],
+    "source": "ci:build.yml:build-packages",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "018ab5478ccc7f3120486d0f94f3268732f5311b",
+   "cost": 177.3,
+   "idx": 29,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "ueberdosis/tiptap",
+   "stars": 39150,
+   "u_wall": 58.22
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build:site"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c5-build-site",
+    "kind": "build",
+    "line": "vp run -r build:site",
+    "pre": [],
+    "source": "pkg:build:site",
+    "task": "build:site"
+   },
+   "category": "caching",
+   "commit": "8b3c94ec557ee8997348481cfb38082d334ff14f",
+   "cost": 248.6,
+   "idx": 30,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "TypeCellOS/BlockNote",
+   "stars": 10412,
+   "u_wall": 78.72
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:docs"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build-docs",
+    "kind": "build",
+    "line": "vp run build:docs",
+    "pre": [],
+    "source": "ci:docs-pr.yml:build",
+    "task": "build:docs"
+   },
+   "category": "caching",
+   "commit": "2217abe5963665947dcdb4836148bee6a7d6f4d8",
+   "cost": 291.3,
+   "idx": 31,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "cloudflare/kumo",
+   "stars": 4265,
+   "u_wall": 94.72
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "e2e:web:build"
+    ],
+    "cwd": "e2e",
+    "env": {
+     "E2E_FORCE_WEB_BUILD": "1"
+    },
+    "id": "c6-e2e-web-build",
+    "kind": "build",
+    "line": "vp run e2e:web:build",
+    "pre": [
+     {
+      "cmd": "node --test '.github/actions/wait-e2e-web-build/*.test.cjs'",
+      "cwd": "."
+     }
+    ],
+    "source": "ci:web-e2e.yml:core-build",
+    "task": "e2e:web:build"
+   },
+   "category": "caching",
+   "commit": "b2cfc31292a179801a02e89d97397d610da62e35",
+   "cost": 613.0,
+   "idx": 32,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": true,
+   "repo": "langgenius/dify",
+   "stars": 162006,
+   "u_wall": 199.92
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp check && vp run -r check && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "0b57263fd1b25986ffcdede0cb143e1435abc06b",
+   "cost": 3.9,
+   "idx": 33,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "spinualexandru/sourceshot",
+   "stars": 1,
+   "u_wall": 0.97
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-test",
+    "kind": "test",
+    "line": "vp check && vp run -r test && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "fff8210c6569375186346b72ba4ae857d66d3748",
+   "cost": 4.1,
+   "idx": 34,
+   "pm": "bun",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "MrHacker26/viteplus-playground",
+   "stars": 0,
+   "u_wall": 1.12
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "prisma:generate"
+    ],
+    "cwd": "apps/api",
+    "env": {},
+    "id": "c1-prisma-generate",
+    "kind": "other",
+    "line": "vp run prisma:generate",
+    "pre": [],
+    "source": "ci:ci.yml:ci",
+    "task": "prisma:generate"
+   },
+   "category": "caching",
+   "commit": "59d82a7358db17b4c86d84194095e5ce7c3dd877",
+   "cost": 4.7,
+   "idx": 35,
+   "pm": "bun",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "TituxMetal/FORK-ardoise",
+   "stars": 0,
+   "u_wall": 1.02
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-test",
+    "kind": "test",
+    "line": "vp check && vp run -r test && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "e502e8f93335b8572a3b05c69e1855b74625718a",
+   "cost": 4.9,
+   "idx": 36,
+   "pm": "bun",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "Quackzoer/nix-homelab-tui-manager",
+   "stars": 0,
+   "u_wall": 1.42
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "vp check && vp run -r test && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "816c1d708d07c46a7ae27647a5612dcbd5a64e2e",
+   "cost": 7.5,
+   "idx": 37,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "ScobarDen/family-hub",
+   "stars": 0,
+   "u_wall": 1.52
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "ci:node.js.yml:test",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "11df4dc1d20531e9640ce5cfb076309117162cad",
+   "cost": 8.1,
+   "idx": 38,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "pradel/esbuild-node-externals",
+   "stars": 80,
+   "u_wall": 1.52
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-test",
+    "kind": "test",
+    "line": "vp run -r test",
+    "pre": [
+     {
+      "cmd": "vp run --no-cache -r generate",
+      "cwd": "."
+     },
+     {
+      "cmd": "vp run --no-cache -r build",
+      "cwd": "."
+     }
+    ],
+    "source": "ci:ci.yaml:vite",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "75844321de5b2fe84ff1e3d3cfb7be3f4f21c0eb",
+   "cost": 8.6,
+   "idx": 39,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "scatool/cli",
+   "stars": 1,
+   "u_wall": 2.07
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "ci"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c5-ci",
+    "kind": "other",
+    "line": "FULL_CI=$(date +%s) && pnpm run rm && pnpm run up && vp run ci && echo \"\n\u2705 Full CI takes $(($(date +%s) - FULL_CI))s\n\"",
+    "pre": [],
+    "source": "pkg:ci:admin",
+    "task": "ci"
+   },
+   "category": "caching",
+   "commit": "1ad6e15f1444926c3b8c6dc5339578dd2ea090cc",
+   "cost": 9.0,
+   "idx": 40,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "chlbri/new-package",
+   "stars": 1,
+   "u_wall": 1.58
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@qntx/wallet-chains#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-qntx-wallet-chains-build",
+    "kind": "build",
+    "line": "bunx vp run @qntx/wallet-chains#build && bunx vp run @qntx/wallet-engine#build",
+    "pre": [],
+    "source": "ci:ci.yml:bitcoin-e2e",
+    "task": "@qntx/wallet-chains#build"
+   },
+   "category": "caching",
+   "commit": "f9f6a00fda6f612c2edf1aa5603c55583d2c92f4",
+   "cost": 9.3,
+   "idx": 41,
+   "pm": "bun",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "qntx/wallet",
+   "stars": 1,
+   "u_wall": 1.57
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "check"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-check",
+    "kind": "lint",
+    "line": "check",
+    "pre": [],
+    "source": "config:vite.config.ts",
+    "task": "check"
+   },
+   "category": "caching",
+   "commit": "0c865054f2cae71567742bea7c4e057bf326ffc8",
+   "cost": 9.5,
+   "idx": 42,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "conao3/cloudflare-agents-sample",
+   "stars": 0,
+   "u_wall": 1.92
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "application#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-application-build",
+    "kind": "build",
+    "line": "npx vp run application#build",
+    "pre": [
+     {
+      "cmd": "vp run --no-cache 'library#build'",
+      "cwd": "."
+     }
+    ],
+    "source": "ci:ci.yaml:test",
+    "task": "application#build"
+   },
+   "category": "caching",
+   "commit": "887c0dd60503a357d766f7db5837c6937d19e3db",
+   "cost": 10.2,
+   "idx": 43,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "lcweden/loudness-worklet",
+   "stars": 14,
+   "u_wall": 2.24
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "frontend#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-frontend-build",
+    "kind": "build",
+    "line": "npx vp run frontend#build",
+    "pre": [],
+    "source": "ci:collect.yml:deploy",
+    "task": "frontend#build"
+   },
+   "category": "caching",
+   "commit": "f2565cc7dc0262646aa5b2e04bc6a46f35cd8516",
+   "cost": 10.5,
+   "idx": 44,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "diegoavalon/pulse",
+   "stars": 0,
+   "u_wall": 2.32
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "!@inksane/playground",
+     "--filter",
+     "!@inksane/docs",
+     "--filter",
+     "@inksane/*",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run --filter \"!@inksane/playground\" --filter \"!@inksane/docs\" --filter \"@inksane/*\" build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "4d27b97e537dd0413e60a14ee825074969e52cbc",
+   "cost": 11.4,
+   "idx": 45,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "bdbch/inksane",
+   "stars": 2,
+   "u_wall": 1.82
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp check && vp run -r test && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "3b22aa5a387f6b734fce72a089cd75bbf9b1ada3",
+   "cost": 11.4,
+   "idx": 46,
+   "pm": "bun",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "hvnxdr/food-deliveries",
+   "stars": 0,
+   "u_wall": 3.53
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-test",
+    "kind": "test",
+    "line": "sherif && typos && vp check && vp run -r test && vp run -r build && vp exec fallow",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "495e6d7b966fa90b7a7c8feacd1bde4e09fe5d79",
+   "cost": 11.7,
+   "idx": 47,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "ferntheplant/baseline",
+   "stars": 0,
+   "u_wall": 2.58
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c6-build",
+    "kind": "build",
+    "line": "vp run check:ci && vp run typecheck:node && vp run dead-code && vp run test:coverage && vp run test:tooling && vp run test:release && vp run build",
+    "pre": [],
+    "source": "pkg:validate",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "f8690f0886ea0b22e5627a6c9886b9a7d54bc4c8",
+   "cost": 12.3,
+   "idx": 48,
+   "pm": "bun",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "everton-dgn/boilerplate_solidjs",
+   "stars": 0,
+   "u_wall": 3.77
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:plugin"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build-plugin",
+    "kind": "build",
+    "line": "vp run build:plugin",
+    "pre": [
+     {
+      "cmd": "vp run --no-cache build:wasm",
+      "cwd": "."
+     },
+     {
+      "cmd": "vp run --no-cache build:lib",
+      "cwd": "."
+     }
+    ],
+    "source": "ci:release.yml:npm-packages",
+    "task": "build:plugin"
+   },
+   "category": "caching",
+   "commit": "5b0c94f241435f5879999190eb9f508b5e723b94",
+   "cost": 12.8,
+   "idx": 49,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "SegaraRai/lingui-for",
+   "stars": 7,
+   "u_wall": 2.12
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "a947021842b1cf39e1693e6d7dd3fb88af55b3da",
+   "cost": 12.9,
+   "idx": 50,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "builtbystef/better-screenshots",
+   "stars": 0,
+   "u_wall": 2.07
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@klinking/squircle#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-klinking-squircle-build",
+    "kind": "build",
+    "line": "vp run @klinking/squircle#build",
+    "pre": [],
+    "source": "ci:release.yml:release",
+    "task": "@klinking/squircle#build"
+   },
+   "category": "caching",
+   "commit": "fb7b23f1828ebe6f3caf4e4db271e912b7cb1d2c",
+   "cost": 12.9,
+   "idx": 51,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "klink-ing/squircle",
+   "stars": 12,
+   "u_wall": 2.1
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "!silkpulse",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run --filter '!silkpulse' build && pnpm run copy:assets",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "442284843f51b3550d0bec21802bbe3ec5974ff4",
+   "cost": 13.1,
+   "idx": 52,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "2234839/silkpulse",
+   "stars": 253,
+   "u_wall": 1.54
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-test",
+    "kind": "test",
+    "line": "vp check && vp run -r test && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "03acad4af170b5006cbbfc4724ad99d9f4d7cadc",
+   "cost": 13.3,
+   "idx": 53,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Vaalley/pokemouille",
+   "stars": 2,
+   "u_wall": 2.47
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "!cloudflare-os-starter",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-test",
+    "kind": "test",
+    "line": "node --test 'scripts/**/*.test.ts' && vp run --filter '!cloudflare-os-starter' --cache test",
+    "pre": [],
+    "source": "pkg:test",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "7478a241b84c054d1aadb39493a9944f8752c05f",
+   "cost": 13.3,
+   "idx": 54,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "cloudflare/cloudflare-os-workshop",
+   "stars": 6,
+   "u_wall": 1.73
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "nuxt-layerscope#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-nuxt-layerscope-build",
+    "kind": "build",
+    "line": "vp run nuxt-layerscope#build",
+    "pre": [],
+    "source": "ci:bench.yml:bench",
+    "task": "nuxt-layerscope#build"
+   },
+   "category": "caching",
+   "commit": "7f94b68f0d016cf61dadec1a31df38a5473c074b",
+   "cost": 13.4,
+   "idx": 55,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "hamedniroomand/nuxt-layerscope",
+   "stars": 4,
+   "u_wall": 2.31
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "check"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-check",
+    "kind": "lint",
+    "line": "check",
+    "pre": [],
+    "source": "config:vite.config.ts",
+    "task": "check"
+   },
+   "category": "caching",
+   "commit": "1508039d57b1be1bd87ddf0526ec06dba54fee9a",
+   "cost": 13.4,
+   "idx": 56,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "taskylizard/kanikou",
+   "stars": 11,
+   "u_wall": 2.68
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-F",
+     "web...",
+     "-F",
+     "desktop",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "vp run -F web... -F desktop build",
+    "pre": [],
+    "source": "ci:release.yml:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "1995b1a4433991519c21d055d3ed6b47888c5ddb",
+   "cost": 13.6,
+   "idx": 57,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "noxaur/finite",
+   "stars": 1,
+   "u_wall": 1.97
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-F",
+     "typestyles",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp run -F typestyles build",
+    "pre": [],
+    "source": "ci:ci.yml:benchmark",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "b314900deb6f2874fa3901a5044744d5a4be10fd",
+   "cost": 13.8,
+   "idx": 58,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "phthalo-dev/typestyles",
+   "stars": 6,
+   "u_wall": 1.67
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-t",
+     "@capuchoo/cli#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-capuchoo-cli-build",
+    "kind": "build",
+    "line": "vp run -t @capuchoo/cli#build",
+    "pre": [],
+    "source": "ci:deploy-app.yml:deploy",
+    "task": "@capuchoo/cli#build"
+   },
+   "category": "caching",
+   "commit": "a26c97410cc47cbc2a6a4611d86dab3f61738fa9",
+   "cost": 14.0,
+   "idx": 59,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "aybinv7/capuchoo",
+   "stars": 1,
+   "u_wall": 1.89
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "pack"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-pack",
+    "kind": "build",
+    "line": "vp run pack",
+    "pre": [],
+    "source": "ci:tests.yml:main",
+    "task": "pack"
+   },
+   "category": "caching",
+   "commit": "8458a5aa5a7f1901ed761004c5b7ecf141189cbd",
+   "cost": 14.1,
+   "idx": 60,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "fossamagna/react-router-amplify",
+   "stars": 19,
+   "u_wall": 1.22
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@pix/desktop#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-pix-desktop-build",
+    "kind": "build",
+    "line": "vp run --no-cache @pix/desktop#build",
+    "pre": [],
+    "source": "pkg:build:desktop",
+    "task": "@pix/desktop#build"
+   },
+   "category": "caching",
+   "commit": "da01b3e12d2ed17705e1909c4f80a5daae80ddc3",
+   "cost": 14.2,
+   "idx": 61,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "num-scope/pix",
+   "stars": 82,
+   "u_wall": 1.95
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "preparePublish"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-preparePublish",
+    "kind": "other",
+    "line": "vp run preparePublish",
+    "pre": [],
+    "source": "ci:publish.yml:publish",
+    "task": "preparePublish"
+   },
+   "category": "caching",
+   "commit": "9b7e016ac2cff589e2b9a1779f161ae1c14682b7",
+   "cost": 14.3,
+   "idx": 62,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "silen-z/fiveway",
+   "stars": 3,
+   "u_wall": 1.92
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "@unworklet/core",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run --filter @unworklet/core build",
+    "pre": [
+     {
+      "cmd": "vp run --no-cache --filter @unworklet/unplugin build",
+      "cwd": "."
+     }
+    ],
+    "source": "ci:soak.yml:soak",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "eaaa0b2db3b97d5de604203ff5eed8d923d61937",
+   "cost": 14.5,
+   "idx": 63,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "yuichkun/unworklet",
+   "stars": 11,
+   "u_wall": 1.62
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "web",
+     "--filter",
+     "server",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run --filter web --filter server --cache build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "e957a1a497c842485b94baabfb0bf9f33b0f0e44",
+   "cost": 14.8,
+   "idx": 64,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "alexgaudon/tallyo",
+   "stars": 7,
+   "u_wall": 2.02
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:verify",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "591c2cc8602ad87b85ae7132901d700647aa8ef1",
+   "cost": 15.0,
+   "idx": 65,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "binbianlong/vibe-coding-game",
+   "stars": 0,
+   "u_wall": 3.92
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--recursive",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run --recursive build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "2a5f4425298856783b16b6425e0dbfb08da07e3c",
+   "cost": 15.5,
+   "idx": 66,
+   "pm": "yarn-berry",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "actions-marketplace-validations/ocaml_setup-ocaml",
+   "stars": 0,
+   "u_wall": 2.48
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "27dea2d4533e6c75c46fffee9c25c78c8eb2b10b",
+   "cost": 15.5,
+   "idx": 67,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "beyland-dev/sprue",
+   "stars": 0,
+   "u_wall": 4.38
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "670393f484415952b89a5a364116589f7db4f89e",
+   "cost": 15.7,
+   "idx": 68,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "CoKoii/vite-plus-monorepo",
+   "stars": 0,
+   "u_wall": 3.72
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "vp run build",
+    "pre": [],
+    "source": "ci:ci.yml:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "d90f04257b109bb25e1d475503edbb13c7cd88a6",
+   "cost": 15.7,
+   "idx": 69,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "JunaYa/ddu",
+   "stars": 4,
+   "u_wall": 3.18
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "pnpm vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:check",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "877766a48560a93d83a946acc8b4f38e958a791b",
+   "cost": 16.3,
+   "idx": 70,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "boringContributor/inb.sh",
+   "stars": 1,
+   "u_wall": 2.37
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "cladd-vue#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-cladd-vue-build",
+    "kind": "build",
+    "line": "bunx vp run cladd-vue#build",
+    "pre": [],
+    "source": "ci:release.yml:publish",
+    "task": "cladd-vue#build"
+   },
+   "category": "caching",
+   "commit": "772ad900f071bb6eca30b7c19934c32f51cf9159",
+   "cost": 17.0,
+   "idx": 71,
+   "pm": "bun",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "aybinv7/cladd-vue",
+   "stars": 0,
+   "u_wall": 5.31
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "sherif && typos && vp check && vp run -r test && vp run -r build && vp exec fallow",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "f02bf811686177a6c10ab49164fa03f36f0b9ed0",
+   "cost": 17.9,
+   "idx": 72,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "ferntheplant/fjorndotdev",
+   "stars": 0,
+   "u_wall": 3.42
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:web"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build-web",
+    "kind": "build",
+    "line": "pnpm --filter @slopcop/web build",
+    "pre": [],
+    "source": "script:build:web",
+    "task": "build:web"
+   },
+   "category": "caching",
+   "commit": "48090864b18272182004b44b89ba4a003ffe3281",
+   "cost": 18.4,
+   "idx": 73,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Effect-TS/slopcop",
+   "stars": 34,
+   "u_wall": 1.52
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp check && vp run -r test && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "ee4a68ca06ae2e568835cd38a6acf94bcb8be9ed",
+   "cost": 18.4,
+   "idx": 74,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "akshat-OwO/flaggy",
+   "stars": 0,
+   "u_wall": 4.18
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "c1e08a1536f9302076728bafafa0892106075b97",
+   "cost": 18.4,
+   "idx": 75,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "peter-gy/anywidget-mcp",
+   "stars": 7,
+   "u_wall": 4.19
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@basis/gallery#build"
+    ],
+    "cwd": ".",
+    "env": {
+     "CARGO_TERM_COLOR": "always"
+    },
+    "id": "c6-basis-gallery-build",
+    "kind": "build",
+    "line": "vp run @basis/gallery#build",
+    "pre": [
+     {
+      "cmd": "vp run --no-cache '@basis/ui#build'",
+      "cwd": "."
+     }
+    ],
+    "source": "ci:ci.yml:ui",
+    "task": "@basis/gallery#build"
+   },
+   "category": "caching",
+   "commit": "aaa5977c08efeb9d2765e77b5091b475e25d02d6",
+   "cost": 18.5,
+   "idx": 76,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "jacobragsdale/basis-ui",
+   "stars": 0,
+   "u_wall": 4.93
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "website#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-website-build",
+    "kind": "build",
+    "line": "vp run website#build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "website#build"
+   },
+   "category": "caching",
+   "commit": "aa5266114b3de30164b7874673443a264348d581",
+   "cost": 18.9,
+   "idx": 77,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "besscroft/etf",
+   "stars": 3,
+   "u_wall": 2.87
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@tupl/example-basic#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-tupl-example-basic-build",
+    "kind": "build",
+    "line": "vp run @tupl/example-basic#build",
+    "pre": [],
+    "source": "pkg:example:build",
+    "task": "@tupl/example-basic#build"
+   },
+   "category": "caching",
+   "commit": "516b4b17dd92150581e650c65f0807757ba089ae",
+   "cost": 19.0,
+   "idx": 78,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "AndrewIngram/tupl",
+   "stars": 21,
+   "u_wall": 1.93
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "npx vp run build",
+    "pre": [],
+    "source": "ci:ci.yml:verify",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "5244259d2d4f2610137fa08f0d532dc5e54e74cf",
+   "cost": 19.4,
+   "idx": 79,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "fguitton/vscode-gedcom",
+   "stars": 11,
+   "u_wall": 0.77
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:packages"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c6-build-packages",
+    "kind": "build",
+    "line": "vp check && vp exec tsc -p packages/vite/type-tests/tsconfig.json && vp run test && vp run build:packages && vp exec playwright test",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build:packages"
+   },
+   "category": "caching",
+   "commit": "502eff05d9b629370b51ee03cafceb571562e3c2",
+   "cost": 19.5,
+   "idx": 80,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Zhangdroid/drever",
+   "stars": 3,
+   "u_wall": 3.46
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:js",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "21253afd7bd99d0ad0edf4a10d00bdef4a510973",
+   "cost": 19.8,
+   "idx": 81,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "raisiqueira/taipa",
+   "stars": 3,
+   "u_wall": 4.38
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "app:build"
+    ],
+    "cwd": "ui",
+    "env": {},
+    "id": "c3-app-build",
+    "kind": "build",
+    "line": "vp run app:build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "app:build"
+   },
+   "category": "caching",
+   "commit": "ea3de627753c61b1bc2d2a98384438372bae5ce2",
+   "cost": 20.2,
+   "idx": 82,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "halo-dev/halo",
+   "stars": 40415,
+   "u_wall": 4.88
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp check && vp run -r test && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "c5072d868a1d5bc600d47e3b87ada52646551a0b",
+   "cost": 20.7,
+   "idx": 83,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "gjermundgaraba/clankersuite",
+   "stars": 0,
+   "u_wall": 5.21
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "9c4abc27de252eabed14b1e2f5587bb5187b5d6c",
+   "cost": 21.0,
+   "idx": 84,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "k0chiii/Refine-demo",
+   "stars": 1,
+   "u_wall": 3.77
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:packages"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build-packages",
+    "kind": "build",
+    "line": "vp run build:packages",
+    "pre": [
+     {
+      "cmd": "pnpm --dir packages/sdk exec playwright install chrome",
+      "cwd": "."
+     }
+    ],
+    "source": "ci:ci.yml:check",
+    "task": "build:packages"
+   },
+   "category": "caching",
+   "commit": "2c5c7aa311781be257ed431959640107aa086afc",
+   "cost": 21.0,
+   "idx": 85,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "nightire/ainotation",
+   "stars": 31,
+   "u_wall": 5.33
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "pnpm exec vp run build",
+    "pre": [],
+    "source": "ci:ci.yml:test",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "9c06f9f8c3753f9b66134a05adf3b6528c9bfdf9",
+   "cost": 21.5,
+   "idx": 86,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "tyler-mitchell/type-atlas",
+   "stars": 2,
+   "u_wall": 5.68
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp check && vp run -r test && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "53be4a4a6c1443164fd98c867f2063dc106aef98",
+   "cost": 21.6,
+   "idx": 87,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "hwkd/neditor",
+   "stars": 0,
+   "u_wall": 5.97
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "jsonforms-react-antd-demo",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "vp run --filter jsonforms-react-antd-demo build",
+    "pre": [],
+    "source": "pkg:example:antd:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "38400d98453a840e3f1f5f0a730fd9b83d21e178",
+   "cost": 22.0,
+   "idx": 88,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "kchobantonov/jsonforms-react-renderers",
+   "stars": 2,
+   "u_wall": 3.45
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "test:ci"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-test-ci",
+    "kind": "test",
+    "line": "vp run test:ci",
+    "pre": [],
+    "source": "ci:ci.yaml:ci",
+    "task": "test:ci"
+   },
+   "category": "caching",
+   "commit": "7c3cbbd19b8c83c18549349c22f40f5724ab73b2",
+   "cost": 22.1,
+   "idx": 89,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "mst-mkt/serenity-emoji",
+   "stars": 3,
+   "u_wall": 5.01
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "typecheck"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-typecheck",
+    "kind": "typecheck",
+    "line": "vp run typecheck && vp run typecheck:test",
+    "pre": [],
+    "source": "pkg:check:type",
+    "task": "typecheck"
+   },
+   "category": "caching",
+   "commit": "3d9281d211db62c5746f9fbc5ecd021359a38d54",
+   "cost": 22.2,
+   "idx": 90,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "libondev/pxd",
+   "stars": 20,
+   "u_wall": 4.7
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-F",
+     "./packages/*",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -F './packages/*' build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "3801f7017c11a0b59020107b30e59e2b5330060d",
+   "cost": 22.3,
+   "idx": 91,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "jsnanigans/blac",
+   "stars": 41,
+   "u_wall": 4.58
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-F",
+     "./packages/*",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -F './packages/*' build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "bd4ef0f9e5913c06c40842c2ea15168ddd5074dc",
+   "cost": 22.4,
+   "idx": 92,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "peter-gy/pyobservablejs",
+   "stars": 4,
+   "u_wall": 3.53
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "./packages/*",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run --filter \"./packages/*\" build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "2fac459d52b3f9193464a79aadf06604afe2e27f",
+   "cost": 22.9,
+   "idx": 93,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Fausto95/lucent",
+   "stars": 44,
+   "u_wall": 1.27
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "@marimo-lens/protocol",
+     "--filter",
+     "@marimo-lens/image-capture",
+     "--filter",
+     "@marimo-lens/widget",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "pnpm exec vp run --filter @marimo-lens/protocol --filter @marimo-lens/image-capture --filter @marimo-lens/widget build",
+    "pre": [],
+    "source": "ci:ci.yml:test-js",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "ea55290262d5db50ec457e74c3ac5a7ef8ac35f8",
+   "cost": 23.0,
+   "idx": 94,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "marimo-team/marimo-lens",
+   "stars": 21,
+   "u_wall": 2.02
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "test:root"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-test-root",
+    "kind": "test",
+    "line": "vp run --cache -r test && vp run --cache test:root",
+    "pre": [],
+    "source": "pkg:test",
+    "task": "test:root"
+   },
+   "category": "caching",
+   "commit": "b6b0d71b287a4cc10a09b5c4a4eafe75665c4100",
+   "cost": 23.4,
+   "idx": 95,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "ian-pascoe/pi-extensions",
+   "stars": 12,
+   "u_wall": 6.18
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@botiverse/raft-ui#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-botiverse-raft-ui-build",
+    "kind": "build",
+    "line": "vp run @botiverse/raft-ui#build",
+    "pre": [],
+    "source": "ci:ci.yml:check",
+    "task": "@botiverse/raft-ui#build"
+   },
+   "category": "caching",
+   "commit": "a01ba4a28b40a0185f51adc158de5a3ad4481d84",
+   "cost": 23.6,
+   "idx": 96,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "botiverse/raft-design",
+   "stars": 53,
+   "u_wall": 4.14
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:static"
+    ],
+    "cwd": "website",
+    "env": {},
+    "id": "c5-build-static",
+    "kind": "build",
+    "line": "vp run build:static",
+    "pre": [],
+    "source": "ci:ci-release.yml:deploy-website",
+    "task": "build:static"
+   },
+   "category": "caching",
+   "commit": "fc65dde27c37034dc10299e7ea5c0f32ed15edfc",
+   "cost": 23.8,
+   "idx": 97,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "stefvw93/weft",
+   "stars": 45,
+   "u_wall": 4.6
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "status-page",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "vp run --filter status-page build",
+    "pre": [],
+    "source": "ci:deploy.yml:build-and-deploy",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "b746a858ae96c137ae72ffd80413321b6b6383e7",
+   "cost": 23.9,
+   "idx": 98,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "saminnet/flarewatch",
+   "stars": 18,
+   "u_wall": 4.9
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "pnpm --filter @anideck/web build",
+    "pre": [],
+    "source": "script:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "497b30fa21af590c3b2a07255705cccb08dac387",
+   "cost": 24.4,
+   "idx": 99,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "ches3/anideck",
+   "stars": 0,
+   "u_wall": 2.17
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "turbo run build",
+    "pre": [],
+    "source": "script:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "3ee7ff72df257279d4b0ee5892bf047fada7bc9d",
+   "cost": 25.0,
+   "idx": 100,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "howmanysmall/web-template",
+   "stars": 1,
+   "u_wall": 4.29
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "verifyPure"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-verifyPure",
+    "kind": "other",
+    "line": "pnpm run audit && pnpm peers check --lockfile-only && vp run verifyPure && ./scripts/smoke.sh",
+    "pre": [],
+    "source": "pkg:verify",
+    "task": "verifyPure"
+   },
+   "category": "caching",
+   "commit": "6550e770b5997b96c27e29652c1d2f6b2250e189",
+   "cost": 25.1,
+   "idx": 101,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "uinaf/design",
+   "stars": 1,
+   "u_wall": 6.77
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vpr build",
+    "pre": [],
+    "source": "ci:publish.yml:publish",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "3a1b7289d306acf7af46453429e1d07808006ce0",
+   "cost": 25.6,
+   "idx": 102,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "lilian1315/create-element",
+   "stars": 2,
+   "u_wall": 1.64
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run build",
+    "pre": [],
+    "source": "ci:check.yml:check",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "467abca37cb0763e6da4d3d629788bafd0f19eea",
+   "cost": 26.3,
+   "idx": 103,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "dr1tch/grove",
+   "stars": 1,
+   "u_wall": 2.81
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@solyx/desktop#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-solyx-desktop-build",
+    "kind": "build",
+    "line": "vp run @solyx/desktop#build",
+    "pre": [],
+    "source": "pkg:build:desktop",
+    "task": "@solyx/desktop#build"
+   },
+   "category": "caching",
+   "commit": "6266ecb057a4c518ff1442fc8027daf25b565091",
+   "cost": 26.6,
+   "idx": 104,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Chia1104/solyx",
+   "stars": 2,
+   "u_wall": 4.3
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {
+     "DO_NOT_TRACK": "1"
+    },
+    "id": "c2-test",
+    "kind": "test",
+    "line": "vpr test",
+    "pre": [],
+    "source": "ci:ci.yml:check",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "15e379c99fdd3a92935fe768ac1accf3309b5eb8",
+   "cost": 27.2,
+   "idx": 105,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "VV01T3K/vitask",
+   "stars": 0,
+   "u_wall": 7.47
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "zettel#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-zettel-build",
+    "kind": "build",
+    "line": "pnpm exec vp run zettel#build",
+    "pre": [],
+    "source": "ci:zettel-ci-cd.yml:validate-and-test",
+    "task": "zettel#build"
+   },
+   "category": "caching",
+   "commit": "bcac21d384c4b2a640f94da604d4c6c79884cb0e",
+   "cost": 27.5,
+   "idx": 106,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "adihex/agentx",
+   "stars": 1,
+   "u_wall": 4.27
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@encore/daemon#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-encore-daemon-build",
+    "kind": "build",
+    "line": "vp run @encore/daemon#build",
+    "pre": [],
+    "source": "ci:release.yml:quest",
+    "task": "@encore/daemon#build"
+   },
+   "category": "caching",
+   "commit": "8d052e2a4ae697a357aa8b31b8580af1d7cb7ef6",
+   "cost": 27.9,
+   "idx": 107,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "ScoreSaber/encore",
+   "stars": 10,
+   "u_wall": 4.51
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@fetchlet/web#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-fetchlet-web-build",
+    "kind": "build",
+    "line": "vp run @fetchlet/web#build",
+    "pre": [],
+    "source": "ci:release.yml:pack",
+    "task": "@fetchlet/web#build"
+   },
+   "category": "caching",
+   "commit": "9fd8cbd6c4c78955b889a05b369d890727fa14d9",
+   "cost": 27.9,
+   "idx": 108,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "SegaraRai/fetchlet",
+   "stars": 1,
+   "u_wall": 1.57
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run build",
+    "pre": [],
+    "source": "ci:ci.yml:verify",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "97edb216e43ae22eb799a6756ccd77b74b803086",
+   "cost": 29.0,
+   "idx": 109,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "thedannywahl/cssdoc",
+   "stars": 4,
+   "u_wall": 3.95
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@zeno/desktop#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-zeno-desktop-build",
+    "kind": "build",
+    "line": "vp run --no-cache @zeno/desktop#build",
+    "pre": [],
+    "source": "pkg:build:desktop",
+    "task": "@zeno/desktop#build"
+   },
+   "category": "caching",
+   "commit": "2acb419f099b683aa1544d352419b4277174b6d7",
+   "cost": 29.4,
+   "idx": 110,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "aletheics/zeno",
+   "stars": 88,
+   "u_wall": 2.67
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "web#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-web-build",
+    "kind": "build",
+    "line": "pnpm exec vp run web#build",
+    "pre": [],
+    "source": "ci:ci.yml:linux",
+    "task": "web#build"
+   },
+   "category": "caching",
+   "commit": "15583f637472c5947c9f11397b5917fc0a11d17e",
+   "cost": 29.5,
+   "idx": 111,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "lmarkmann/proofbox",
+   "stars": 2,
+   "u_wall": 2.52
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "89c8e4d24448a36c5b088a3e6e69427a07924dd6",
+   "cost": 29.5,
+   "idx": 112,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "retronew/ui-kit",
+   "stars": 1,
+   "u_wall": 8.07
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "design-build"
+    ],
+    "cwd": "clients/gui",
+    "env": {},
+    "id": "c6-design-build",
+    "kind": "build",
+    "line": "vp run design-build",
+    "pre": [],
+    "source": "subpkg:clients/gui:design:build",
+    "task": "design-build"
+   },
+   "category": "caching",
+   "commit": "d857ab2c0cfe3b951be82cc4eb5ddb11330ab25d",
+   "cost": 29.7,
+   "idx": 113,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "areal-project/AReaL-Harness",
+   "stars": 10,
+   "u_wall": 5.44
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:ci",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "b57de0404dcb2a60792dcb8b085d1b67609bc35b",
+   "cost": 29.7,
+   "idx": 114,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "jamiedavenport/tanstack",
+   "stars": 1,
+   "u_wall": 7.77
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "776c6ee2e97444fc9e1028853db1b47b3c710c10",
+   "cost": 29.9,
+   "idx": 115,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "FDFZers/ffhub-frontend-monorepo",
+   "stars": 0,
+   "u_wall": 9.12
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-test",
+    "kind": "test",
+    "line": "vp run -r build && vp check && vp run -r test",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "1a53a4d08046d0e3b37ea35827c4e39f4d21d57a",
+   "cost": 29.9,
+   "idx": 116,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "jeffnyman/quendor",
+   "stars": 2,
+   "u_wall": 3.71
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp run build",
+    "pre": [],
+    "source": "ci:ci.yml:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "f8c0e2c528b95eaa76bc98cf97405a53b01c2753",
+   "cost": 30.2,
+   "idx": 117,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "is3a-org/site",
+   "stars": 1,
+   "u_wall": 7.82
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "bootstrap"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-bootstrap",
+    "kind": "other",
+    "line": "bootstrap",
+    "pre": [],
+    "source": "config:vite.config.ts",
+    "task": "bootstrap"
+   },
+   "category": "caching",
+   "commit": "ad8f671283fb699e0b301129853e50d72728c4fc",
+   "cost": 30.3,
+   "idx": 118,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "simoncrypta/rwgql",
+   "stars": 1,
+   "u_wall": 4.73
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "b04ab50db0ae2a909b484237060c2b550a42c571",
+   "cost": 30.5,
+   "idx": 119,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "elecdeer/tsuke",
+   "stars": 0,
+   "u_wall": 8.67
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "playground:build"
+    ],
+    "cwd": ".",
+    "env": {
+     "FORCE_JAVASCRIPT_ACTIONS_TO_NODE24": "true",
+     "RUST_TOOLCHAIN": "1.93.0"
+    },
+    "id": "c4-playground-build",
+    "kind": "build",
+    "line": "vp run playground:build",
+    "pre": [],
+    "source": "ci:playground-pages.yml:build",
+    "task": "playground:build"
+   },
+   "category": "caching",
+   "commit": "ed0966deebd0a3401131bd63289553a675be8280",
+   "cost": 31.2,
+   "idx": 120,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "MatesEngineer/fastqr",
+   "stars": 0,
+   "u_wall": 9.68
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run build",
+    "pre": [],
+    "source": "ci:ci.yml:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "b9a1e769bc49832ed1980d456d6487bd37a8ceee",
+   "cost": 31.7,
+   "idx": 121,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "kyu-rong/webview-ts",
+   "stars": 15,
+   "u_wall": 5.92
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:lint",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "ded993a2b3bb697d6614ffbb02e5b2a554088b65",
+   "cost": 31.9,
+   "idx": 122,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "kaitencloud/sdk-js",
+   "stars": 1,
+   "u_wall": 8.38
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:packages"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build-packages",
+    "kind": "build",
+    "line": "vp run build:packages",
+    "pre": [],
+    "source": "ci:ci.yml:check",
+    "task": "build:packages"
+   },
+   "category": "caching",
+   "commit": "eccc22529636b420929726b0bca6eeeca28ea864",
+   "cost": 32.5,
+   "idx": 123,
+   "pm": "bun",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "tdeaks/stopcock",
+   "stars": 1,
+   "u_wall": 10.17
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "accfff3888b0ae10b993a055f0c382f4bceae224",
+   "cost": 34.0,
+   "idx": 124,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "buildlucid/lucid-client",
+   "stars": 1,
+   "u_wall": 7.25
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-test",
+    "kind": "test",
+    "line": "vp run test",
+    "pre": [],
+    "source": "ci:ci.yaml:validate",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "7f843cfe0f1db36cedfd80721dbf48d3232c1725",
+   "cost": 34.8,
+   "idx": 125,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "xcvzmoon/pdfcn-vue",
+   "stars": 7,
+   "u_wall": 4.0
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp run -r build && vp check && vp run -r test && vp run test:images && vp run check:rust && vp run test:rust",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "41193dac2498e3b56c12c9f5829befa02094b160",
+   "cost": 35.0,
+   "idx": 126,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "trident-rm/herkules",
+   "stars": 1,
+   "u_wall": 9.62
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "pnpm exec vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:js",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "912d45d6c1e7270c5c509cf42f421f1c2703cf27",
+   "cost": 35.3,
+   "idx": 127,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "baxyz/folioscope",
+   "stars": 0,
+   "u_wall": 9.93
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "check:build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c6-check-build",
+    "kind": "build",
+    "line": "vp run check:format && vp run check:lint && vp run check:typecheck && vp run check:test && vp run check:build",
+    "pre": [],
+    "source": "pkg:check",
+    "task": "check:build"
+   },
+   "category": "caching",
+   "commit": "7d70721c693a79407fa1f12329715a3d744808af",
+   "cost": 35.6,
+   "idx": 128,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "shenghaoc/localcut",
+   "stars": 1,
+   "u_wall": 6.56
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@cascivo/site#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c6-cascivo-site-build",
+    "kind": "build",
+    "line": "pnpm exec vp run @cascivo/site#build",
+    "pre": [
+     {
+      "cmd": "pnpm --filter @cascivo/site exec playwright install chromium",
+      "cwd": "."
+     }
+    ],
+    "source": "ci:perf.yml:perf",
+    "task": "@cascivo/site#build"
+   },
+   "category": "caching",
+   "commit": "85337616e58afa86b0a64dda0484432d7bd834b6",
+   "cost": 36.9,
+   "idx": 129,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "cascivo/cascivo",
+   "stars": 1,
+   "u_wall": 4.98
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:app"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build-app",
+    "kind": "build",
+    "line": "vp run build:prepare && vp run --cache build:app",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build:app"
+   },
+   "category": "caching",
+   "commit": "2507350f236ca677718311496b6862a952caf3b2",
+   "cost": 37.5,
+   "idx": 130,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "Sdju/projector",
+   "stars": 8,
+   "u_wall": 10.62
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "@nkzw/codiff-web",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c6-build",
+    "kind": "build",
+    "pre": [],
+    "source": "override",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "26649b2c4f5bdb846c05b2e3f564cb08503da27b",
+   "cost": 41.4,
+   "idx": 131,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "nkzw-tech/codiff",
+   "stars": 1485,
+   "u_wall": 6.5
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-test",
+    "kind": "test",
+    "line": "vp check && vp run -r test",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "73e0f2f5d3b72d85a17384638716c4b0490e16aa",
+   "cost": 41.6,
+   "idx": 132,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "dmmulroy/cf-workflow-pool",
+   "stars": 75,
+   "u_wall": 11.39
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp run build",
+    "pre": [],
+    "source": "ci:publish.yml:publish",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "8da612783259cab8f13f3a6330d91a8621f620a4",
+   "cost": 41.9,
+   "idx": 133,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "SegaraRai/fraci",
+   "stars": 6,
+   "u_wall": 8.39
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "remy-auth#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-remy-auth-build",
+    "kind": "build",
+    "line": "vp run remy-auth#build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "remy-auth#build"
+   },
+   "category": "caching",
+   "commit": "e5d3e79306fa2dd61310b03f6ec8d60380711e1b",
+   "cost": 44.9,
+   "idx": 134,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "joeblew999/remy-auth",
+   "stars": 0,
+   "u_wall": 13.42
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "{nuxt_grafserv}...",
+     "--fail-if-no-match",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {
+     "VP_GIT_HOOKS": "0"
+    },
+    "id": "c1-build",
+    "kind": "build",
+    "line": "pnpm exec vp run --filter '{nuxt_grafserv}...' --fail-if-no-match build",
+    "pre": [],
+    "source": "ci:nuxt-grafserv.yml:test",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "2b4de1f55684f6d33f110913ece516c9f357ebaa",
+   "cost": 45.4,
+   "idx": 135,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "agritheory/stonecrop",
+   "stars": 14,
+   "u_wall": 10.43
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-w",
+     "build:root"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build-root",
+    "kind": "build",
+    "line": "vp run --filter \"./packages/*\" build && vp run -w build:root && yarn build:vscode && yarn dbx sync --only tsconfig",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build:root"
+   },
+   "category": "caching",
+   "commit": "c6068a3053b5835501acc060219a9a61ceb95ded",
+   "cost": 48.2,
+   "idx": 136,
+   "pm": "yarn-berry",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "deltabox-studio/toolchain",
+   "stars": 1,
+   "u_wall": 7.03
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:core"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build-core",
+    "kind": "build",
+    "line": "vp run build:core",
+    "pre": [],
+    "source": "ci:ci.yml:test",
+    "task": "build:core"
+   },
+   "category": "caching",
+   "commit": "39812a3849b88898a460474e6490e6e27faccccb",
+   "cost": 49.0,
+   "idx": 137,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "syumai/void-docs-ja-unofficial",
+   "stars": 1,
+   "u_wall": 10.21
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-t",
+     "@marimo-team/mdx-marimo-docs#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-marimo-team-mdx-marimo-docs-b",
+    "kind": "build",
+    "line": "vp run -t @marimo-team/mdx-marimo-docs#build",
+    "pre": [],
+    "source": "ci:pages.yml:build",
+    "task": "@marimo-team/mdx-marimo-docs#build"
+   },
+   "category": "caching",
+   "commit": "18498807f001670da02f3537bb7a4d2baa733ced",
+   "cost": 50.3,
+   "idx": 138,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "marimo-team/mdx-marimo",
+   "stars": 12,
+   "u_wall": 7.25
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vpr build",
+    "pre": [],
+    "source": "ci:ci.yml:lint",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "06e231f03ab7016accadcfbed39bb995c3f92e63",
+   "cost": 50.8,
+   "idx": 139,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "tobynguyen-works/oxim",
+   "stars": 2,
+   "u_wall": 13.87
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "@threadlines/marketing",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run --filter @threadlines/marketing build",
+    "pre": [],
+    "source": "pkg:build:marketing",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "45d293bf356e746e0bc59f3343fcf00a7b99ad4f",
+   "cost": 51.3,
+   "idx": 140,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Threadlines/threadlines",
+   "stars": 50,
+   "u_wall": 1.79
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "./packages/*",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run --filter \"./packages/*\" build && vp run -r type-check",
+    "pre": [],
+    "source": "pkg:type-check",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "86113b2e267e053b8555a0adcb0c0205760c6b30",
+   "cost": 54.8,
+   "idx": 141,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Vulcio/Oneverse",
+   "stars": 1,
+   "u_wall": 6.98
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:storybook"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c6-build-storybook",
+    "kind": "build",
+    "line": "pnpm --filter @autonomy/storybook build-storybook",
+    "pre": [],
+    "source": "script:build:storybook",
+    "task": "build:storybook"
+   },
+   "category": "caching",
+   "commit": "f1522979a36dbfae1c35dc02228ac0e505bcdbae",
+   "cost": 56.5,
+   "idx": 142,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "webrune-tim/The-Autonomy-Protocol",
+   "stars": 2,
+   "u_wall": 10.63
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "check:board-render-version"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c6-check-board-render-version",
+    "kind": "lint",
+    "pre": [],
+    "source": "override",
+    "task": "check:board-render-version"
+   },
+   "category": "caching",
+   "commit": "d78d5dd4e26f9abd2be5637c997a6796c8f857da",
+   "cost": 57.7,
+   "idx": 143,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "boardsesh/boardsesh",
+   "stars": 182,
+   "u_wall": 2.09
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run build",
+    "pre": [],
+    "source": "ci:ci.yml:ci",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "b5f36229ddf8d310d946cece5aaefdecbb431f9e",
+   "cost": 60.7,
+   "idx": 144,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "pradel/stackspulse",
+   "stars": 13,
+   "u_wall": 16.26
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "web#build"
+    ],
+    "cwd": ".",
+    "env": {
+     "E2E_EVENT": "demo-hackathon",
+     "E2E_JUDGE": "judge@e2e.test",
+     "E2E_ORGANIZER": "organizer@e2e.test",
+     "E2E_PARTICIPANT": "participant@e2e.test"
+    },
+    "id": "c3-web-build",
+    "kind": "build",
+    "line": "vp run web#build",
+    "pre": [],
+    "source": "ci:e2e.yml:e2e",
+    "task": "web#build"
+   },
+   "category": "caching",
+   "commit": "0777129977b3ec110ba171365020cb927cd221b5",
+   "cost": 61.3,
+   "idx": 145,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "0xethen/bogey",
+   "stars": 0,
+   "u_wall": 19.07
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "248a3a82b8e6be984749e7bc957a3fcec9884d5a",
+   "cost": 61.4,
+   "idx": 146,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "telemetry-dev/telemetry",
+   "stars": 38,
+   "u_wall": 16.31
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "@houston-app/desktop",
+     "--filter",
+     "@houston-app/cli",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "vp run --filter @houston-app/desktop --filter @houston-app/cli build",
+    "pre": [],
+    "source": "pkg:build:desktop",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "028fea51efc6aa458d815fbe37472e7cd7f39751",
+   "cost": 61.9,
+   "idx": 147,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "theogmiguel/houston",
+   "stars": 10,
+   "u_wall": 17.05
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "3dce425ca2c6f4325f073abe38e42d759d62b3da",
+   "cost": 62.9,
+   "idx": 148,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "braintrustdata/braintrust-sdk-javascript",
+   "stars": 33,
+   "u_wall": 15.27
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:ci",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "48ba381fdbec3409cddf88e848572ef2c2472648",
+   "cost": 63.5,
+   "idx": 149,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "mrpiotr-dev/shortcutter",
+   "stars": 6,
+   "u_wall": 17.84
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "knip:check"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-knip-check",
+    "kind": "lint",
+    "line": "vp run knip:check",
+    "pre": [],
+    "source": "ci:ci.yml:lint",
+    "task": "knip:check"
+   },
+   "category": "caching",
+   "commit": "5f076301e420630638ce37977e4ec04cad498d59",
+   "cost": 66.8,
+   "idx": 150,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Mr-Dark-debug/Moonfold",
+   "stars": 6,
+   "u_wall": 15.47
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "vp check && vp test && vp run --filter site showcase:generate && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "fa710d40c780a81ed6ee6d2f4230d14a08f97066",
+   "cost": 68.2,
+   "idx": 151,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "mangowm/mangowm.github.io",
+   "stars": 21,
+   "u_wall": 20.23
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@cf-twitch/api#test:e2e:local"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-cf-twitch-api-test-e2e-local",
+    "kind": "test",
+    "line": "vp run --no-cache @cf-twitch/api#test:e2e:local",
+    "pre": [],
+    "source": "pkg:test:e2e:local",
+    "task": "@cf-twitch/api#test:e2e:local"
+   },
+   "category": "caching",
+   "commit": "453f60615aed59462979cf0d8ad342a1b75e4fa0",
+   "cost": 69.5,
+   "idx": 152,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "dmmulroy/cf-twitch",
+   "stars": 10,
+   "u_wall": 20.36
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@thisisjuke/skillbench-web#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-thisisjuke-skillbench-web-bui",
+    "kind": "build",
+    "line": "vp run @thisisjuke/skillbench-web#build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "@thisisjuke/skillbench-web#build"
+   },
+   "category": "caching",
+   "commit": "4bc771b2b817c59934e3ecfb6ff78c15129a06d6",
+   "cost": 70.5,
+   "idx": 153,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Thisisjuke/skills-benchmark",
+   "stars": 1,
+   "u_wall": 6.59
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "vp run build",
+    "pre": [],
+    "source": "ci:ci.yml:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "f9053a4022a4c4b70527552015107bd6cb83e8e8",
+   "cost": 71.1,
+   "idx": 154,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "brandhaug/b2b-saas-starter",
+   "stars": 56,
+   "u_wall": 17.99
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "docs#build"
+    ],
+    "cwd": ".",
+    "env": {
+     "NODE_ENV": "production",
+     "PUBLIC_URL": "/docs/"
+    },
+    "id": "c4-docs-build",
+    "kind": "build",
+    "line": "vp run docs#build",
+    "pre": [],
+    "source": "ci:docs.yml:build",
+    "task": "docs#build"
+   },
+   "category": "caching",
+   "commit": "c6feb3b4559a9cfe7a9a2ce5dccc6c7630e90597",
+   "cost": 74.3,
+   "idx": 155,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "AndersCan/mantaq",
+   "stars": 3,
+   "u_wall": 21.17
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build-resources:prepare"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build-resources-prepare",
+    "kind": "build",
+    "line": "vp run build-resources:prepare && tsx scripts/testing/run-tests.ts stress",
+    "pre": [],
+    "source": "pkg:test:stress",
+    "task": "build-resources:prepare"
+   },
+   "category": "caching",
+   "commit": "ee17249cef149243f6cb9178dabf1c3b9c226fbb",
+   "cost": 76.6,
+   "idx": 156,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "junyudev/nodex",
+   "stars": 73,
+   "u_wall": 12.27
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp run build",
+    "pre": [],
+    "source": "ci:ci.yml:contracts-examples",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "abddfce45b3a78974142128ca34d7b9e6efb9c99",
+   "cost": 82.0,
+   "idx": 157,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "vite-hub/vitehub",
+   "stars": 36,
+   "u_wall": 3.56
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "./packages/*",
+     "--filter",
+     "!./packages/ohbug-unplugin",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run --filter './packages/*' --filter '!./packages/ohbug-unplugin' build && pnpm --filter @ohbug/unplugin exec vp pack",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "261f2807cfe94475bc5094a75a5a2e874dafa715",
+   "cost": 83.2,
+   "idx": 158,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "ohbug-org/ohbug",
+   "stars": 245,
+   "u_wall": 13.26
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "716049050d57aa7ac007a2e50864a756a57781e5",
+   "cost": 89.7,
+   "idx": 159,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Moltenship/time",
+   "stars": 2,
+   "u_wall": 27.67
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vpr -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "2dce577f5b11df736f765cc22a3bb2795bb83e06",
+   "cost": 89.7,
+   "idx": 160,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "stefvw93/wych",
+   "stars": 1,
+   "u_wall": 28.02
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "i18n:check"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-i18n-check",
+    "kind": "lint",
+    "line": "pnpm exec vp run i18n:check",
+    "pre": [],
+    "source": "ci:ci.yml:check",
+    "task": "i18n:check"
+   },
+   "category": "caching",
+   "commit": "36529fffddb6a9a056f3089d985428de3a77773d",
+   "cost": 90.4,
+   "idx": 161,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "ZelinZhu-Richard/z9code",
+   "stars": 0,
+   "u_wall": 24.28
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "viewer:build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-viewer-build",
+    "kind": "build",
+    "line": "node scripts/build-viewer.mjs",
+    "pre": [],
+    "source": "script:viewer:build",
+    "task": "viewer:build"
+   },
+   "category": "caching",
+   "commit": "a4b84bcbdea42751840927efcdc0b821f5350119",
+   "cost": 100.5,
+   "idx": 162,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "load-game/gamedev",
+   "stars": 6,
+   "u_wall": 1.67
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "@goat/web",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {
+     "GOAT_HOSTED_APP_URL": "https://staging.app.trygoat.ai",
+     "VITE_HOSTED_APP_URL": "https://staging.app.trygoat.ai",
+     "VITE_HTTP_URL": "",
+     "VITE_WS_URL": ""
+    },
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run --filter @goat/web build",
+    "pre": [],
+    "source": "ci:connect-hosted.yml:staging",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "ef346cef7d764a57c9ad35b2e408eb655c809fda",
+   "cost": 101.1,
+   "idx": 163,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "goat-si/goat",
+   "stars": 172,
+   "u_wall": 19.58
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "test:packages"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-test-packages",
+    "kind": "test",
+    "line": "vp run test:platform && vp run test:packages",
+    "pre": [],
+    "source": "pkg:platform:test",
+    "task": "test:packages"
+   },
+   "category": "caching",
+   "commit": "fc3a2a4cea927773b4b3297e2243245f8e1d466a",
+   "cost": 102.2,
+   "idx": 164,
+   "pm": "bun",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "freecorps/freecorpsNFE",
+   "stars": 0,
+   "u_wall": 33.27
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@pluxel-internal/plugin-market#check-tests"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-pluxel-internal-plugin-market",
+    "kind": "test",
+    "line": "vp run @pluxel-internal/plugin-market#check-tests",
+    "pre": [],
+    "source": "ci:plugin-market-demo.yml:sandbox",
+    "task": "@pluxel-internal/plugin-market#check-tests"
+   },
+   "category": "caching",
+   "commit": "bca0610a58e290cfc985028f515f3047a3828578",
+   "cost": 104.0,
+   "idx": 165,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "PluxelJS/pluxel",
+   "stars": 2,
+   "u_wall": 18.96
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c5-build",
+    "kind": "build",
+    "line": "vp run build",
+    "pre": [],
+    "source": "ci:release.yml:publish",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "b688d63acfb240a71e94986cdd41a52bfc95bc56",
+   "cost": 106.5,
+   "idx": 166,
+   "pm": "yarn-berry",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "discordkit/discordkit",
+   "stars": 29,
+   "u_wall": 13.36
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "knip:check"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-knip-check",
+    "kind": "lint",
+    "line": "vp run knip:check",
+    "pre": [],
+    "source": "ci:ci.yml:lint",
+    "task": "knip:check"
+   },
+   "category": "caching",
+   "commit": "4a03ab116ec28b9cd30911967fda5704a7043778",
+   "cost": 106.8,
+   "idx": 167,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "deathemperor/infinitus",
+   "stars": 7,
+   "u_wall": 22.6
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-test",
+    "kind": "test",
+    "line": "test",
+    "pre": [],
+    "source": "config:vite.config.ts",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "2e64065565034176c920fa9c9d0386acab92d449",
+   "cost": 114.6,
+   "idx": 168,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "x-ryoppippi/nishiki",
+   "stars": 1,
+   "u_wall": 32.17
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build-ui"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build-ui",
+    "kind": "build",
+    "pre": [
+     {
+      "cmd": "pnpm build:libs",
+      "cwd": "."
+     }
+    ],
+    "source": "override",
+    "task": "build-ui"
+   },
+   "category": "caching",
+   "commit": "f941f528efb1a4e58440f1c66854d6a63fc77c2a",
+   "cost": 115.1,
+   "idx": 169,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "soybeanjs/vean-ui",
+   "stars": 232,
+   "u_wall": 33.74
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-test",
+    "kind": "test",
+    "line": "pnpm exec vp run -r test",
+    "pre": [],
+    "source": "ci:ci.yml:ts",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "295e6eaf523c01eefb6f12271e9fd04de67c64f2",
+   "cost": 115.3,
+   "idx": 170,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Muatasim-Aswad/job-tracker",
+   "stars": 38,
+   "u_wall": 36.79
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "check"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-check",
+    "kind": "lint",
+    "line": "vp run check",
+    "pre": [],
+    "source": "ci:check.yml:check",
+    "task": "check"
+   },
+   "category": "caching",
+   "commit": "1427eeb4824c52903227b4f3265ccab4e494bfad",
+   "cost": 116.5,
+   "idx": 171,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Effect-TS/website",
+   "stars": 163,
+   "u_wall": 32.46
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "check"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c5-check",
+    "kind": "lint",
+    "line": "vp run check",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "check"
+   },
+   "category": "caching",
+   "commit": "9810d13bb930144ba92a00bc99401fcb886cb8e7",
+   "cost": 120.0,
+   "idx": 172,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "dmmulroy/overseer",
+   "stars": 247,
+   "u_wall": 31.21
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp check && vp run -r test && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "a7c551ff9e215c9e1cd298468f95ea97f68a3756",
+   "cost": 131.2,
+   "idx": 173,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "tinas/formtree",
+   "stars": 2,
+   "u_wall": 41.74
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "--concurrency-limit",
+     "4",
+     "typecheck"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-typecheck",
+    "kind": "typecheck",
+    "line": "vp run -r --cache --concurrency-limit 4 typecheck",
+    "pre": [],
+    "source": "pkg:typecheck",
+    "task": "typecheck"
+   },
+   "category": "caching",
+   "commit": "78bce193c8285984f97f58ddcf74a9593bb8cf3e",
+   "cost": 137.7,
+   "idx": 174,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "AnnaSuSu/Cadro",
+   "stars": 4,
+   "u_wall": 41.28
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "ci:deploy.yml:deploy",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "460e80d80cb0c7423750a6d9b9fe2bb116f61f10",
+   "cost": 140.3,
+   "idx": 175,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "antdv-next/vue-vapor-component",
+   "stars": 11,
+   "u_wall": 44.32
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-test",
+    "kind": "test",
+    "line": "vp fmt && vp lint && vp run -r test && vp run -r build",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "d2542351567fd32d08203feda92f6d5d8225964a",
+   "cost": 146.7,
+   "idx": 176,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "All-Of-Us-Mods/Moondark",
+   "stars": 2,
+   "u_wall": 1.76
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "./packages/*",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run --filter './packages/*' build && bun install --frozen-lockfile",
+    "pre": [],
+    "source": "pkg:build:packages",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "1963abce0cef1998cda2e9ff43d8fc12c62e1d67",
+   "cost": 147.4,
+   "idx": 177,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "awaiden/dialex",
+   "stars": 1,
+   "u_wall": 1.92
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "d4research",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp run --filter d4research build",
+    "pre": [],
+    "source": "ci:ci.yml:ui_pwa_regressions",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "779a2d6e8ecb3433cc47e713778fd8bc9e641b02",
+   "cost": 148.0,
+   "idx": 178,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "dimaggi-ai/d4research",
+   "stars": 2,
+   "u_wall": 30.47
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "bd794e21bf8e4ea6b7e8bee5063c9dc71690b362",
+   "cost": 149.0,
+   "idx": 179,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "qntx/nostr",
+   "stars": 3,
+   "u_wall": 1.72
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "effect-cf#build"
+    ],
+    "cwd": ".",
+    "env": {
+     "CI": "true",
+     "VP_GIT_HOOKS": "0"
+    },
+    "id": "c4-effect-cf-build",
+    "kind": "build",
+    "line": "vp run effect-cf#build",
+    "pre": [],
+    "source": "ci:bundle-size.yml:compare",
+    "task": "effect-cf#build"
+   },
+   "category": "caching",
+   "commit": "28f1ee52feaba49cfdf220730eb73b5aaca4d265",
+   "cost": 150.1,
+   "idx": 180,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "danieljvdm/effect-cf",
+   "stars": 117,
+   "u_wall": 1.55
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c5-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:verify",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "ef5e0dd133e3f4fce8eb494de4050432a3cccf0e",
+   "cost": 152.2,
+   "idx": 181,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "marimo-team/marimohub",
+   "stars": 162,
+   "u_wall": 47.88
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "sideffect#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-sideffect-build",
+    "kind": "build",
+    "line": "vp run sideffect#build",
+    "pre": [],
+    "source": "pkg:build:sideffect",
+    "task": "sideffect#build"
+   },
+   "category": "caching",
+   "commit": "24d2e93d11d6b8de07c5a15823017850ade82896",
+   "cost": 152.3,
+   "idx": 182,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "eersnington/sideffect",
+   "stars": 7,
+   "u_wall": 2.17
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "studio#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c6-studio-build",
+    "kind": "build",
+    "line": "vp run studio#build && bun run tools/spike/determinism.ts",
+    "pre": [],
+    "source": "pkg:spike",
+    "task": "studio#build"
+   },
+   "category": "caching",
+   "commit": "0bacc28edfeab0662b0ceb50ad4b2fb9af5b3787",
+   "cost": 156.6,
+   "idx": 183,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Michael-Obele/svelte-motion",
+   "stars": 2,
+   "u_wall": 4.65
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-F",
+     "@yielded/agent-example-browser-speed",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {
+     "CI": "true",
+     "VP_GIT_HOOKS": "0"
+    },
+    "id": "c5-test",
+    "kind": "test",
+    "line": "vp run -F @yielded/agent-example-browser-speed test",
+    "pre": [],
+    "source": "ci:deploy-browser-use.yml:deploy",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "925ab0c1e57a4c7747ba390caa1344445291bdf4",
+   "cost": 157.3,
+   "idx": 184,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "yielded-dev/agent",
+   "stars": 182,
+   "u_wall": 4.11
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c5-build",
+    "kind": "build",
+    "line": "vp run build && vp run check && vp run test && vp run release:check",
+    "pre": [],
+    "source": "pkg:ready",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "69ee4c3214e1bc2da9fd007bda2f72c4e0b1c093",
+   "cost": 162.4,
+   "idx": 185,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "yielded-dev/sync",
+   "stars": 48,
+   "u_wall": 6.04
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "bunx vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:checks",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "e99fd6dc8ef5ffa963fee2b47f6e2a1ecc98b515",
+   "cost": 163.9,
+   "idx": 186,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "frontsail-ai/aspicio",
+   "stars": 6,
+   "u_wall": 6.68
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--filter",
+     "./packages/*",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp run --filter './packages/*' build",
+    "pre": [],
+    "source": "ci:ci.yml:quality",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "adb2d2ae67d21a061536ecfd4bf74bbc96d4487e",
+   "cost": 169.2,
+   "idx": 187,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "ueberBrot/monque",
+   "stars": 4,
+   "u_wall": 8.65
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build",
+    "kind": "build",
+    "line": "vp check && vp run -r --cache test && vp run -r --cache build",
+    "pre": [],
+    "source": "pkg:check",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "08e4578dab444a62d5aa602d89eee161246f352c",
+   "cost": 169.3,
+   "idx": 188,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "pondorasti/pondorasti",
+   "stars": 69,
+   "u_wall": 7.3
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "ciBuild"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-ciBuild",
+    "kind": "build",
+    "line": "vp run ciBuild",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "ciBuild"
+   },
+   "category": "caching",
+   "commit": "14150c28ca83832e43588f190481032bd6bd2740",
+   "cost": 177.5,
+   "idx": 189,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "ThinkEx-OSS/thinkex",
+   "stars": 55,
+   "u_wall": 15.82
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--concurrency-limit",
+     "2",
+     "--filter",
+     "@veltra/*",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run --concurrency-limit 2 --filter '@veltra/*' build",
+    "pre": [],
+    "source": "pkg:build:packages",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "e3da186b66e9f79a70dd9d2a5019cab74b047be1",
+   "cost": 177.6,
+   "idx": 190,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "cabinet-fe/ultra-ui",
+   "stars": 6,
+   "u_wall": 11.47
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "docs#build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-docs-build",
+    "kind": "build",
+    "line": "vp run docs#build",
+    "pre": [],
+    "source": "pkg:docs:build",
+    "task": "docs#build"
+   },
+   "category": "caching",
+   "commit": "db91f9f058ddb926caff393807679f71f386835a",
+   "cost": 189.7,
+   "idx": 191,
+   "pm": "npm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "pkc918/mpc-plus",
+   "stars": 31,
+   "u_wall": 10.16
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "vp run --cache -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "e4355b91f0c06c3a60563849d9d690e40a5b7998",
+   "cost": 199.8,
+   "idx": 192,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "851-labs/tokenmaxxing",
+   "stars": 98,
+   "u_wall": 2.96
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:verify",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "206d0b912aa8ed4ceeff65a584f0e3f643f2ff6e",
+   "cost": 214.8,
+   "idx": 193,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "jamiedavenport/stet",
+   "stars": 4,
+   "u_wall": 61.38
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "--fail-if-no-match",
+     "--filter",
+     "@samebase/sure",
+     "--filter",
+     "@samebase/dependent",
+     "--filter",
+     "@samebase/git-editor",
+     "--filter",
+     "@samebase/logo-model",
+     "--filter",
+     "@samebase/sidebars",
+     "--filter",
+     "@samebase/onboarding-video-tools",
+     "--filter",
+     "@samebase/identity-broker",
+     "--filter",
+     "@samebase/identity-broker-effect-example",
+     "--filter",
+     "@samebase/alchemy-convex",
+     "--filter",
+     "@samebase/alchemy-kit",
+     "check"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c4-check",
+    "kind": "lint",
+    "line": "pnpm run check:plugin && vp run --fail-if-no-match --filter @samebase/sure --filter @samebase/dependent --filter @samebase/git-editor --filter @samebase/logo-model --filter @samebase/sidebars --filter @samebase/onboarding-video-tools --filter @samebase/identity-broker --filter @samebase/identity-bro",
+    "pre": [],
+    "source": "pkg:check:packages",
+    "task": "check"
+   },
+   "category": "caching",
+   "commit": "8c8b75aa5ec816179c9a3ea05d17f370a7fc1ff3",
+   "cost": 224.7,
+   "idx": 194,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "samebase/samebase",
+   "stars": 11,
+   "u_wall": 68.22
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@stillwind/native#build:binding"
+    ],
+    "cwd": ".",
+    "env": {
+     "SEGMENT_DOWNLOAD_TIMEOUT_MINS": "2"
+    },
+    "id": "c4-stillwind-native-build-bindin",
+    "kind": "build",
+    "line": "vp run @stillwind/native#build:binding",
+    "pre": [],
+    "source": "ci:release.yml:binaries",
+    "task": "@stillwind/native#build:binding"
+   },
+   "category": "caching",
+   "commit": "e41ecf72e614d49115ced1c1cc325458d6c06728",
+   "cost": 239.3,
+   "idx": 195,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "SegaraRai/stillwind",
+   "stars": 2,
+   "u_wall": 68.0
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "typecheck"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-typecheck",
+    "kind": "typecheck",
+    "line": "vp run --cache typecheck",
+    "pre": [],
+    "source": "pkg:typecheck:fast",
+    "task": "typecheck"
+   },
+   "category": "caching",
+   "commit": "a9542dcb58937409c05a4c9aa6a53876202ec8ee",
+   "cost": 239.7,
+   "idx": 196,
+   "pm": "npm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "mikesandoval10creator/Guardian-Praeventio",
+   "stars": 1,
+   "u_wall": 61.42
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-build",
+    "kind": "build",
+    "line": "yarn run clean && yarn workspaces foreach -Avvp --topological-dev --exclude allure-js exec vp run --cache compile",
+    "pre": [],
+    "source": "script:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "f540754593009169a48c934c5e5b1698c5972440",
+   "cost": 258.8,
+   "idx": 197,
+   "pm": "yarn-berry",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "allure-framework/allure-js",
+   "stars": 283,
+   "u_wall": 32.23
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {
+     "NEXT_PUBLIC_R2_BASE_URL": "https://pub-12dea38316b14a799f73d17465eadeb1.r2.dev"
+    },
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "ci:ci.yml:check",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "4afff2d4b536315d8a4bcabe8e4eaa94a60815b2",
+   "cost": 271.8,
+   "idx": 198,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "Koutaro-Hanabusa/myslides",
+   "stars": 1,
+   "u_wall": 40.54
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "packages:build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-packages-build",
+    "kind": "build",
+    "line": "vp run packages:build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "packages:build"
+   },
+   "category": "caching",
+   "commit": "5d5382cdb6fbbc108e9331657b294031212e6247",
+   "cost": 283.6,
+   "idx": 199,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "onmax/comark-ui",
+   "stars": 43,
+   "u_wall": 88.01
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-build",
+    "kind": "build",
+    "line": "vp run -r build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "build"
+   },
+   "category": "caching",
+   "commit": "37fc3b3db632fe190e8e5311ecb1a1de37fa3bee",
+   "cost": 298.5,
+   "idx": 200,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "patryksztuczka/boberstack",
+   "stars": 2,
+   "u_wall": 94.53
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "@codemirror-treesitter/opendal-wasm-browser#build:wasm"
+    ],
+    "cwd": ".",
+    "env": {
+     "GROVE_APP_ORIGIN": "https://app.grovemd.net",
+     "GROVE_DROPBOX_REDIRECT_URI": "https://app.grovemd.net/",
+     "GROVE_PAGES_CNAME": "grove-6te.pages.dev",
+     "GROVE_PAGES_DOMAINS": "grovemd.net,app.grovemd.net",
+     "GROVE_PAGES_PROJECT": "grove",
+     "GROVE_RELAY_ORIGIN": "https://relay.grovemd.net",
+     "GROVE_ROOT_ORIGIN": "https://grovemd.net",
+     "GROVE_ZONE_NAME": "grovemd.net"
+    },
+    "id": "c1-codemirror-treesitter-opendal",
+    "kind": "build",
+    "line": "vp run @codemirror-treesitter/opendal-wasm-browser#build:wasm",
+    "pre": [],
+    "source": "ci:local-md-workspace.yml:validate",
+    "task": "@codemirror-treesitter/opendal-wasm-browser#build:wasm"
+   },
+   "category": "caching",
+   "commit": "a0d9d2dcf09649cadd75229c43a81311bab4e686",
+   "cost": 305.5,
+   "idx": 201,
+   "pm": "bun",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "Eric-Song-Nop/codemirror-treesitter",
+   "stars": 15,
+   "u_wall": 100.57
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:lsp"
+    ],
+    "cwd": ".",
+    "env": {
+     "CARGO_TERM_COLOR": "always",
+     "OX_CONTENT_VP_PACKAGE_BUILD_CONCURRENCY": "12"
+    },
+    "id": "c5-build-lsp",
+    "kind": "build",
+    "line": "vp run build:lsp",
+    "pre": [],
+    "source": "ci:ci.yml:vscode-test",
+    "task": "build:lsp"
+   },
+   "category": "caching",
+   "commit": "f89c1062844f611bf0e0c5dc7edb6d4cd2f37119",
+   "cost": 329.1,
+   "idx": 202,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "ubugeeei-prod/ox-content",
+   "stars": 260,
+   "u_wall": 104.94
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c6-test",
+    "kind": "test",
+    "line": "vp run -r test",
+    "pre": [],
+    "source": "pkg:test",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "ccb20c85d70cf4029752276dd1b996ab91a11433",
+   "cost": 353.3,
+   "idx": 203,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "K-Mistele/stegosaurus",
+   "stars": 1,
+   "u_wall": 115.02
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "pack"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-pack",
+    "kind": "build",
+    "line": "vp run pack",
+    "pre": [],
+    "source": "ci:ci-typescript.yml:check",
+    "task": "pack"
+   },
+   "category": "caching",
+   "commit": "4f8e1c0052271255ab065dde557ff93cb5987b7d",
+   "cost": 359.7,
+   "idx": 204,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "wildflowerhealthio/Wildflower",
+   "stars": 1,
+   "u_wall": 117.17
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-v",
+     "--log",
+     "labeled",
+     "-F",
+     "{packages/*}",
+     "-F",
+     "!sandbox",
+     "vp:build"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c1-vp-build",
+    "kind": "build",
+    "line": "rimraf -g 'packages/*/dist' && vp run -v --log labeled -F '{packages/*}' -F '!sandbox' vp:build",
+    "pre": [],
+    "source": "pkg:build",
+    "task": "vp:build"
+   },
+   "category": "caching",
+   "commit": "9b1c39b818f60686f027eaa4511f1f08a18f5278",
+   "cost": 380.4,
+   "idx": 205,
+   "pm": "yarn-berry",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "allure-framework/allure3",
+   "stars": 471,
+   "u_wall": 105.13
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "build:rust"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c2-build-rust",
+    "kind": "build",
+    "line": "cargo build --workspace --all-features",
+    "pre": [],
+    "source": "script:build:rust",
+    "task": "build:rust"
+   },
+   "category": "caching",
+   "commit": "c0f2a1f192cd818f6910ac347847c44b8be431c5",
+   "cost": 409.8,
+   "idx": 206,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "ubugeeei-prod/oxlint-plugins",
+   "stars": 14,
+   "u_wall": 99.48
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-w",
+     "check"
+    ],
+    "cwd": ".",
+    "env": {
+     "GOFLAGS": "-trimpath",
+     "GOPROXY": "https://proxy.golang.org|direct",
+     "GOTRACEBACK": "all",
+     "KENN_FORGE_CI_WORKERS": "2"
+    },
+    "id": "c1-check",
+    "kind": "lint",
+    "line": "./node_modules/.bin/vp run -w check",
+    "pre": [],
+    "source": "ci:ci.yml:lint",
+    "task": "check"
+   },
+   "category": "caching",
+   "commit": "c5d336c859205325985b2e4bae861aaa7d30bdf4",
+   "cost": 563.8,
+   "idx": 207,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "kenn-io/forge",
+   "stars": 201,
+   "u_wall": 140.58
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "test"
+    ],
+    "cwd": ".",
+    "env": {
+     "VITE_TASK_CACHE_LIMIT_KB": "20480"
+    },
+    "id": "c1-test",
+    "kind": "test",
+    "line": "vp run test",
+    "pre": [],
+    "source": "ci:ci.yml:test",
+    "task": "test"
+   },
+   "category": "caching",
+   "commit": "b182dd63b5a6d347a9c23eba52e2d254e4558260",
+   "cost": 654.2,
+   "idx": 208,
+   "pm": "pnpm",
+   "r1_env": "gha",
+   "r1_p4": false,
+   "repo": "KOU050223/animeishi",
+   "stars": 0,
+   "u_wall": 212.73
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "test:all"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c6-test-all",
+    "kind": "test",
+    "line": "vp run test:all",
+    "pre": [
+     {
+      "cmd": "vp run --no-cache '@capubridge/cdp-protocol#build'",
+      "cwd": "."
+     }
+    ],
+    "source": "ci:desktop-build.yml:quality",
+    "task": "test:all"
+   },
+   "category": "caching",
+   "commit": "c07410707b4677a4e3f6c1c9abefcdb41508fc1a",
+   "cost": 674.4,
+   "idx": 209,
+   "pm": "pnpm",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "aybinv7/capubridge",
+   "stars": 12,
+   "u_wall": 216.71
+  },
+  {
+   "case": {
+    "args": [
+     "run",
+     "--no-cache",
+     "-r",
+     "--concurrency-limit",
+     "4",
+     "type-check"
+    ],
+    "cwd": ".",
+    "env": {},
+    "id": "c3-type-check",
+    "kind": "typecheck",
+    "line": "vp run -r --concurrency-limit 4 type-check",
+    "pre": [],
+    "source": "pkg:type-check",
+    "task": "type-check"
+   },
+   "category": "caching",
+   "commit": "5d0695945d1e8d426f818df9c09e0dbcb8c9c0b9",
+   "cost": 996.5,
+   "idx": 210,
+   "pm": "bun",
+   "r1_env": "vm",
+   "r1_p4": false,
+   "repo": "tedix-hq/tedix",
+   "stars": 47,
+   "u_wall": 281.4
+  }
+ ],
+ "excluded": {
+  "ubugeeei-prod/vize": "17 GB clone (round 1 disk incidents)"
+ },
+ "made": "2026-12-12T17:28:41Z",
+ "missing": []
+}

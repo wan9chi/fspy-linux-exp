@@ -1,0 +1,10 @@
+{
+ "cases": [
+  {"id": "c1-typecheck", "task": "typecheck", "args": ["run", "--no-cache", "typecheck"], "cwd": ".", "pre": [], "env": {}},
+  {"id": "c2-check-public-api-openapi", "task": "check:public-api-openapi", "args": ["run", "--no-cache", "check:public-api-openapi"], "cwd": ".", "pre": [], "env": {}},
+  {"id": "c3-check-docs", "task": "check:docs", "args": ["run", "--no-cache", "check:docs"], "cwd": ".", "pre": [], "env": {}},
+  {"id": "c4-check-i18n", "task": "check:i18n", "args": ["run", "--no-cache", "check:i18n"], "cwd": ".", "pre": [], "env": {}},
+  {"id": "c5-check-velvet-tokens", "task": "check:velvet-tokens", "args": ["run", "--no-cache", "check:velvet-tokens"], "cwd": ".", "pre": [], "env": {}},
+  {"id": "c6-check-board-render-version", "task": "check:board-render-version", "args": ["run", "--no-cache", "check:board-render-version"], "cwd": ".", "pre": [], "env": {}}
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "env": {
+  "EXP_TOOLS": "$TOOLS",
+  "PATH": "$TOOLS/yarn-berry-run:$PATH"
+ },
+ "pre_install": [
+  "test -x \"$EXP_TOOLS/yarn-berry-run/run\" || ( set -e; mkdir -p \"$EXP_TOOLS/yarn-berry-run\"; t=$(mktemp \"$EXP_TOOLS/yarn-berry-run/.run.XXXXXX\"); printf '#!/bin/sh\\n# Yarn 2+ puts a `run` wrapper (yarn run) on PATH for scripts; vp runs commands directly.\\nexec yarn run \"$@\"\\n' > \"$t\"; chmod 755 \"$t\"; mv -f \"$t\" \"$EXP_TOOLS/yarn-berry-run/run\" )"
+ ]
+}
