@@ -20,10 +20,13 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault("EXP_RESULTS", os.path.join(os.environ.get("EXP") or os.path.expanduser("~/exp"), "timing", "results"))
 import lane  # noqa: E402
-from common import BIN, EXP, OFFICIAL_RESULTS, RUN_TIMEOUT, base_env, read_json, slug, write_json  # noqa: E402
+from common import BIN, EXP, OFFICIAL_RESULTS, RUN_TIMEOUT, base_env, parse_cli_summary, read_json, slug, write_json  # noqa: E402
 
 TDIR = os.path.join(EXP, "timing")
 ORDERS = [["untracked", "new", "main"], ["new", "main", "untracked"], ["main", "untracked", "new"]]
+# Run tags must be unique per lane process: reap() SIGKILLs every process carrying the tag, and two lanes with the
+# same tag (e.g. both on r0-new) killed each other's runs in the first P3 pass.
+TAG_PREFIX = f"tm{os.getpid()}"
 
 
 def select(cases_csv, out, n=60):
@@ -88,12 +91,26 @@ def run_one(mode, case, work, env, cpus, case_dir, tag):
     argv = ["taskset", "-c", cpus, "timeout", "-k", "10", str(RUN_TIMEOUT)] + wrapper + [vp] + case["args"]
     t0 = time.monotonic()
     with open(os.path.join(case_dir, f"{tag}.out"), "wb") as fo, open(os.path.join(case_dir, f"{tag}.err"), "wb") as fe:
-        rc = subprocess.run(argv, cwd=cwd, env=dict(env, **case.get("env", {}), EXP_RUN_TAG=f"tm-{tag}"),
+        rc = subprocess.run(argv, cwd=cwd, env=dict(env, **case.get("env", {}), EXP_RUN_TAG=f"{TAG_PREFIX}-{tag}"),
                             stdout=fo, stderr=fe, stdin=subprocess.DEVNULL, start_new_session=True).returncode
     wall = time.monotonic() - t0
     from common import reap
-    reap(f"tm-{tag}")
-    return {"mode": mode, "rc": rc, "wall": round(wall, 3)}
+    reap(f"{TAG_PREFIX}-{tag}")
+    return {"mode": mode, "rc": rc, "wall": round(wall, 3), "child_rc": child_rc(mode, rc, os.path.join(case_dir, f"{tag}.err"))}
+
+
+def child_rc(mode, rc, err_path):
+    """The task's own exit status: fspy-cli exits 0 and reports the child's status on its last stderr line."""
+    if mode == "untracked" or rc != 0:
+        return rc
+    try:
+        with open(err_path, "rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - 4096))
+            tail = f.read().decode("utf-8", "replace")
+    except OSError:
+        return None
+    return parse_cli_summary(tail)[1]
 
 
 def run(a):
@@ -128,6 +145,8 @@ def run(a):
             if not case:
                 continue
             cdir = os.path.join(out_dir, case["id"])
+            if os.path.exists(os.path.join(cdir, "timing.json")):
+                continue
             os.makedirs(cdir, exist_ok=True)
             penv = dict(env, **case.get("env", {}))
             for p in case.get("pre", []):
@@ -154,28 +173,44 @@ def geomean(xs):
 
 def report(plan_path, tdir):
     rows = []
+    skipped = []
     for sl in sorted(os.listdir(os.path.join(tdir, "runs"))):
         d = os.path.join(tdir, "runs", sl)
+        if not os.path.isdir(d):
+            continue
         for cid in sorted(os.listdir(d)):
+            if not os.path.isdir(os.path.join(d, cid)):  # per-repo `done` marker
+                continue
             t = read_json(os.path.join(d, cid, "timing.json"))
             if not t:
                 continue
-            w = {m: [x["wall"] for x in t["runs"] if x["mode"] == m and "round" in x] for m in ("untracked", "new", "main")}
-            rcs = {x["rc"] for x in t["runs"]}
-            if not all(w.values()):
+            # A round is usable when no run was killed and the task's exit status is the same in all three modes.
+            rounds = {}
+            for x in t["runs"]:
+                if "round" in x:
+                    crc = x["child_rc"] if "child_rc" in x else child_rc(x["mode"], x["rc"], os.path.join(d, cid, f"r{x['round']}-{x['mode']}.err"))
+                    rounds.setdefault(x["round"], {})[x["mode"]] = (x["wall"], x["rc"], crc)
+            good = [r for r in rounds.values() if len(r) == 3 and all(v[1] != -9 for v in r.values()) and len({v[2] for v in r.values()}) == 1]
+            if len(good) < 3:
+                skipped.append({"repo": t["repo"], "case": cid, "rounds": len(rounds), "usable": len(good)})
                 continue
-            mu, mn, mm = (statistics.median(w[m]) for m in ("untracked", "new", "main"))
-            rows.append({"repo": t["repo"], "case": cid, "pm": t.get("pm"), "rounds": len(w["new"]), "u": mu, "n": mn, "m": mm,
-                         "n_u": mn / mu, "m_u": mm / mu, "n_m": mn / mm, "rcs": sorted(rcs)})
+            mu, mn, mm = (statistics.median(r[m][0] for r in good) for m in ("untracked", "new", "main"))
+            rows.append({"repo": t["repo"], "case": cid, "pm": t.get("pm"), "rounds": len(good), "u": mu, "n": mn, "m": mm,
+                         "n_u": mn / mu, "m_u": mm / mu, "n_m": mn / mm, "task_rc": good[0]["untracked"][2]})
     def p90(xs):
         xs = sorted(xs)
         return xs[min(len(xs) - 1, int(math.ceil(0.9 * len(xs))) - 1)] if xs else float("nan")
     summ = {k: {"geomean": geomean([r[k] for r in rows]), "p90": p90([r[k] for r in rows]), "max": max((r[k] for r in rows), default=None)}
             for k in ("n_u", "m_u", "n_m")}
-    write_json(os.path.join(tdir, "report.json"), {"rows": rows, "summary": summ, "n": len(rows)})
-    print(json.dumps(summ, indent=1))
+    ok = [r for r in rows if r["task_rc"] == 0]
+    summ_ok = {k: {"geomean": geomean([r[k] for r in ok]), "max": max((r[k] for r in ok), default=None)} for k in ("n_u", "m_u", "n_m")}
+    write_json(os.path.join(tdir, "report.json"), {"rows": rows, "summary": summ, "n": len(rows), "summary_task_ok": summ_ok,
+                                                   "n_task_ok": len(ok), "skipped": skipped})
+    print(json.dumps({"n": len(rows), "summary": summ, "n_task_ok": len(ok), "summary_task_ok": summ_ok}, indent=1))
     for r in sorted(rows, key=lambda r: -r["n_m"])[:10]:
-        print(f"{r['n_m']:.3f} n/m  {r['n_u']:.3f} n/u  {r['m_u']:.3f} m/u  u={r['u']:.1f}s  {r['repo']} {r['case']} rcs={r['rcs']}")
+        print(f"{r['n_m']:.3f} n/m  {r['n_u']:.3f} n/u  {r['m_u']:.3f} m/u  u={r['u']:.1f}s  {r['repo']} {r['case']} rounds={r['rounds']} task_rc={r['task_rc']}")
+    for x in skipped:
+        print(f"skipped (fewer than 3 usable rounds): {x['repo']} {x['case']} usable={x['usable']}/{x['rounds']}")
 
 
 def main():
