@@ -16,6 +16,9 @@ on:
       shards:
         description: shards per target (each job runs lanes_per_libc shards of each libc)
         default: "6"
+      job_list:
+        description: run only these job indexes (comma list; empty = all)
+        default: ""
       lanes_per_libc:
         description: concurrent shards per libc in one job
         default: "2"
@@ -41,16 +44,19 @@ jobs:
           ARCHS: ${{ inputs.archs }}
           SHARDS: ${{ inputs.shards }}
           PER: ${{ inputs.lanes_per_libc }}
+          JOBS: ${{ inputs.job_list }}
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json, os
           runner = {"x64": "ubuntu-24.04", "arm64": "ubuntu-24.04-arm"}
           n, per = int(os.environ["SHARDS"]), int(os.environ["PER"])
+          want = {int(x) for x in os.environ["JOBS"].split(",") if x.strip()}
           inc = []
           for arch in [x.strip() for x in os.environ["ARCHS"].split(",") if x.strip()]:
               for j, start in enumerate(range(1, n + 1, per), 1):
                   shards = ",".join(str(s) for s in range(start, min(n, start + per - 1) + 1))
-                  inc.append({"arch": arch, "runner": runner[arch], "job": j, "shards": shards})
+                  if not want or j in want:
+                      inc.append({"arch": arch, "runner": runner[arch], "job": j, "shards": shards})
           print("include=" + json.dumps(inc))
           PY
   run:
