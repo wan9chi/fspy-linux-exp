@@ -17,4 +17,6 @@ case $E in
     sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq > /dev/null 2>&1
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gdb libgc-dev binutils gcc > /dev/null 2>&1; echo "apt rc=$?"
     W=$W R=$R bash $R/b9/run.sh ;;
+  bare-rt)
+    W=$W R=$R bash $R/b9/rt.sh ;;
 esac

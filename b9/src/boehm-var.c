@@ -25,12 +25,25 @@ size_t stk_sz[NT];
 static __thread int my_id = -1;
 static long n_alt, n_stack, n_other;
 static uintptr_t ex_other;
+static long n_other_id[NT + 1];
+static long n_other_r[4], n_r[4];
+static __thread int my_r;
+static long q_h_onstack, q_h_enabled, q_pre_enabled, q_n;
 static void h(int s) {
   (void)s; handled++;
-  char probe; uintptr_t sp = (uintptr_t)&probe; int id = my_id;
+  char probe; uintptr_t sp = (uintptr_t)&probe; int id = my_id; int ri = my_r & 3;
+  __atomic_fetch_add(&n_r[ri], 1, __ATOMIC_RELAXED);
   if (id >= 0 && alts[id] && sp > (uintptr_t)alts[id] && sp <= (uintptr_t)alts[id] + SZ) __atomic_fetch_add(&n_alt, 1, __ATOMIC_RELAXED);
   else if (id >= 0 && sp > (uintptr_t)stk_lo[id] && sp <= (uintptr_t)stk_lo[id] + stk_sz[id]) __atomic_fetch_add(&n_stack, 1, __ATOMIC_RELAXED);
-  else { __atomic_fetch_add(&n_other, 1, __ATOMIC_RELAXED); ex_other = sp; }
+  else { __atomic_fetch_add(&n_other, 1, __ATOMIC_RELAXED); __atomic_fetch_add(&n_other_id[id >= 0 ? id : NT], 1, __ATOMIC_RELAXED); __atomic_fetch_add(&n_other_r[ri], 1, __ATOMIC_RELAXED); ex_other = sp; }
+#ifdef QUERY
+  /* what the program reads back from inside the handler (fspy: a handler on the runtime's stack sees that stack, SS_ONSTACK) */
+  stack_t q;
+  if (!sigaltstack(NULL, &q)) {
+    if (q.ss_flags & SS_ONSTACK) __atomic_fetch_add(&q_h_onstack, 1, __ATOMIC_RELAXED);
+    if (!(q.ss_flags & SS_DISABLE)) __atomic_fetch_add(&q_h_enabled, 1, __ATOMIC_RELAXED);
+  }
+#endif
 }
 static void *work(void *arg) {
   long id = (long)arg, sum = 0;
@@ -51,7 +64,15 @@ static void *work(void *arg) {
     for (long i = 0; i < 2000; i++) { struct node *n = GC_MALLOC(sizeof *n); n->next = head; n->v = i ^ id; head = n; }
     for (struct node *n = head; n; n = n->next) sum += n->v;
 #ifndef NOSIG
-    if (r % 50 == 0) raise(SIGUSR1);
+    if (r % 50 == 0) {
+      my_r = r / 50;
+#ifdef QUERY
+      /* the program's view right before raise(): is any stack recorded as enabled? */
+      stack_t q; if (!sigaltstack(NULL, &q) && !(q.ss_flags & SS_DISABLE)) __atomic_fetch_add(&q_pre_enabled, 1, __ATOMIC_RELAXED);
+      __atomic_fetch_add(&q_n, 1, __ATOMIC_RELAXED);
+#endif
+      raise(SIGUSR1);
+    }
 #endif
   }
   return (void *)sum;
@@ -70,5 +91,12 @@ int main(void) {
   GC_gcollect();
   printf("checksum=%ld collections_nonzero=%d handled=%d\n", total, GC_get_gc_no() > 0, (int)handled);
   printf("hsp alt=%ld stack=%ld other=%ld ex_other=%#lx\n", n_alt, n_stack, n_other, (unsigned long)ex_other);
+  printf("other_by_thread");
+  for (int i = 0; i <= NT; i++) printf(" %ld", n_other_id[i]);
+  printf("\n");
+  printf("other_by_raise %ld/%ld %ld/%ld %ld/%ld %ld/%ld\n", n_other_r[0], n_r[0], n_other_r[1], n_r[1], n_other_r[2], n_r[2], n_other_r[3], n_r[3]);
+#ifdef QUERY
+  printf("query n=%ld pre_enabled=%ld h_enabled=%ld h_onstack=%ld\n", q_n, q_pre_enabled, q_h_enabled, q_h_onstack);
+#endif
   return 0;
 }
