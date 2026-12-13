@@ -1,0 +1,106 @@
+name: integ-new3
+# Round 2 NEW3 re-check of the `vp run` integration checks (ROUND-2.md A12, A8, §4.5, B7 at vp level) plus an
+# unwritable TMPDIR and a smoke cache run on a real template. Slot mapping (as the round's harness): checks.sh slot
+# "new2" = NEW3 preview, slot "main" = NEW2 preview; F2 = fspy-cli NEW3, F1 = fspy-cli NEW2. Scripts: integ/, integ3/.
+on:
+  workflow_dispatch:
+    inputs:
+      checks:
+        description: integ/checks.sh checks on glibc runners
+        default: a12 a8 seccomp race nested paths b7
+      extra:
+        description: integ3/extra.sh checks on glibc runners
+        default: unwritable smoke
+      musl_checks:
+        description: checks.sh checks in node:24-alpine (x64); empty skips the musl job
+        default: a12 a8 seccomp race b7
+      musl_extra:
+        description: extra.sh checks in node:24-alpine
+        default: smoke
+      racen:
+        description: race iterations (8 vp runs each)
+        default: "300"
+      b7n:
+        description: B7 iterations per variant and build
+        default: "500"
+permissions:
+  contents: read
+env:
+  PREV: 0.0.0-commit.92f0572ae9505054e5f2c79122dcc8cf4b00108b
+  PREVREF: 0.0.0-commit.30d9196d72264e125a9e0c0f9ae45c9e80fc9f09
+  BRIDGE: https://registry-bridge.viteplus.dev
+  BUILDS: new3:fb9b87d83d2c9b07dfba21b544e47ce1a172a232 new2:03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a
+jobs:
+  gnu:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/fspy-bin
+          key: gatea-fspy-cli-v1-${{ runner.arch }}-fb9b87d8-03fbfbff-e6699521-1e28c757
+          restore-keys: gateb-fspy-cli-v2-${{ runner.arch }}-
+      - name: build fspy-cli (missing builds only)
+        run: bash gateb/build-fspy.sh ~/fspy-bin $BUILDS
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: install
+        run: |
+          set -eu
+          npm install -g pnpm@12
+          sh integ/install.sh ~/integ/vp-new3 "$PREV" "$BRIDGE"
+          sh integ/install.sh ~/integ/vp-new2 "$PREVREF" "$BRIDGE"
+      - name: checks
+        run: |
+          set -u
+          name=gha-$(uname -m)-gnu
+          sudo mkdir -p /mnt/nx
+          sudo mount -t tmpfs -o noexec,size=64m,uid=$(id -u),gid=$(id -g),mode=0700 tmpfs /mnt/nx
+          export VPN=$HOME/integ/vp-new3/node_modules/.bin/vp VPM=$HOME/integ/vp-new2/node_modules/.bin/vp
+          export W=$HOME/integ/w T=$HOME/integ/tmp OUT=$HOME/out/$name NX=/mnt/nx B7N=${{ inputs.b7n }} RACEN=${{ inputs.racen }}
+          export F2=$HOME/fspy-bin/fspy-cli-new3 F1=$HOME/fspy-bin/fspy-cli-new2
+          mkdir -p "$OUT"
+          { uname -a; lscpu | head -20; nproc; ldd --version | head -1; node --version; "$VPN" --version | head -1; "$VPM" --version | head -1
+            ls ~/integ/vp-new3/node_modules/.pnpm | grep vite-plus-linux; ls ~/integ/vp-new2/node_modules/.pnpm | grep vite-plus-linux
+            findmnt -no TARGET,FSTYPE,OPTIONS /mnt/nx; cat /sys/kernel/security/lsm; echo; cat ~/fspy-bin/BUILDS-all.txt; sha256sum ~/fspy-bin/fspy-cli-new3 ~/fspy-bin/fspy-cli-new2; } > "$OUT/env.txt" 2>&1
+          cat "$OUT/env.txt"
+          bash integ/checks.sh ${{ inputs.checks }} 2>&1 | tee "$OUT/run.log" | grep -E '^(RESULT|NOTE|==)' | cut -c1-600
+          bash integ3/extra.sh ${{ inputs.extra }} 2>&1 | tee "$OUT/run-extra.log" | grep -E '^(RESULT|NOTE|==)' | cut -c1-900
+          tar czf "$HOME/out/$name-race-logs.tgz" -C "$OUT/logs" $(cd "$OUT/logs" && ls | grep '^race-') 2>/dev/null && (cd "$OUT/logs" && ls | grep '^race-' | xargs rm -f)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ runner.arch }}-gnu
+          path: ~/out
+  musl:
+    if: inputs.musl_checks != '' || inputs.musl_extra != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: checks in node:24-alpine
+        run: |
+          set -u
+          docker pull -q node:24-alpine
+          mkdir -p "$RUNNER_TEMP/out"
+          docker image inspect node:24-alpine --format '{{json .RepoDigests}}' | tee "$RUNNER_TEMP/out/image-digest.txt"
+          docker run --rm --tmpfs /tmp/nx:noexec -e B7N=${{ inputs.b7n }} -e RACEN=${{ inputs.racen }} -e PREV -e PREVREF -e BRIDGE \
+            -v "$PWD:/repo:ro" -v "$RUNNER_TEMP/out:/out" node:24-alpine \
+            sh /repo/integ3/musl-run.sh gha-x86_64-musl "${{ inputs.musl_checks }}" "${{ inputs.musl_extra }}" 2>&1 | tee "$RUNNER_TEMP/out/run.log" | grep -E '^(RESULT|NOTE|==)' | cut -c1-900
+          sudo tar czf "$RUNNER_TEMP/out/race-logs.tgz" -C "$RUNNER_TEMP/out/gha-x86_64-musl/logs" . 2>/dev/null || true
+          sudo find "$RUNNER_TEMP/out/gha-x86_64-musl/logs" -name 'race-*' -delete || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-x64-musl
+          path: ${{ runner.temp }}/out
