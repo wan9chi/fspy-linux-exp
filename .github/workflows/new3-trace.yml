@@ -1,0 +1,88 @@
+name: new3-trace
+# NEW3 re-check oracle: prepare one repo with the harness2 lane.py (exp2 builds=new3 binaries: new1 = NEW2,
+# new2 = NEW3), run the case's earlier cases untracked, then new3/trace.py's plan (some runs under strace).
+# Repo code is untrusted: no token is persisted and runs use a minimal environment.
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        default: ubuntu-24.04
+        type: choice
+        options: [ubuntu-24.04, ubuntu-24.04-arm]
+      queue:
+        default: harness2/queues/new3-x86.jsonl
+      slug:
+        required: true
+      case:
+        required: true
+      plan:
+        description: comma list of MODE[:s]
+        required: true
+      regex:
+        required: true
+permissions:
+  contents: read
+env:
+  NEW2: 03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a
+  NEW1: e6699521c2086da746873920fa4ae76314a8cd18
+  MAIN: 1e28c75721325705e335429105bed172d667b0cb
+  NEW3: fb9b87d83d2c9b07dfba21b544e47ce1a172a232
+jobs:
+  trace:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/exp/bin
+          key: fspy-cli-r2-${{ runner.arch }}-${{ env.NEW2 }}-${{ env.NEW1 }}-${{ env.MAIN }}-${{ hashFiles('harness2/setup-machine.sh') }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/exp/bin3
+          key: fspy-cli-new3-${{ runner.arch }}-${{ env.NEW3 }}
+          fail-on-cache-miss: true
+      - name: setup
+        run: |
+          set -eu
+          mv ~/exp/bin ~/exp/bin-r2
+          mkdir -p ~/exp/bin ~/exp/harness ~/exp/logs ~/exp/results
+          cp ~/exp/bin-r2/fspy-cli-main ~/exp/bin/fspy-cli-main
+          cp ~/exp/bin-r2/fspy-cli-new2 ~/exp/bin/fspy-cli-new1
+          cp ~/exp/bin3/fspy-cli-new3 ~/exp/bin/fspy-cli-new2
+          chmod +x ~/exp/bin/fspy-cli-*
+          sha256sum ~/exp/bin/fspy-cli-*
+          cp -r harness2/. ~/exp/harness/
+          bash ~/exp/harness/verify-copy.sh ~/exp/harness
+          SKIP_BUILD=1 bash ~/exp/harness/setup-machine.sh gha
+          command -v strace
+          cp "${{ inputs.queue }}" ~/exp/queue.jsonl
+          case "$(uname -m)" in x86_64) envn=x86;; *) envn=arm;; esac
+          echo "{\"env\": \"$envn\", \"arch\": \"$(uname -m)\", \"lanes\": {}, \"min_free_gb\": 8, \"prune_below_gb\": 12}" > ~/exp/machine.json
+      - name: trace
+        env:
+          SL: ${{ inputs.slug }}
+          C: ${{ inputs.case }}
+          PLAN: ${{ inputs.plan }}
+          RX: ${{ inputs.regex }}
+        run: |
+          set -u
+          export EXP=$HOME/exp
+          python3 -I ~/exp/harness/lane.py prep "$SL" --lane t1 > ~/exp/logs/prep.json 2>&1 || true
+          for c in $(python3 -I -c 'import json,sys
+          cs=[c["id"] for c in json.load(open(sys.argv[1]))["cases"]]
+          print(" ".join(cs[:cs.index(sys.argv[2])]))' ~/exp/results/$SL/repo.json "$C"); do
+            python3 -I ~/exp/harness/lane.py case "$SL" "$c" --lane t1 --cpus 0-1 --modes pre,untracked > ~/exp/logs/earlier-$c.json 2>&1 || true
+          done
+          python3 -I new3/trace.py "$SL" "$C" "$PLAN" "$RX" | tee ~/exp/logs/trace.jsonl
+      - if: always()
+        run: tar -C ~/exp -czf trace.tgz trace logs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trace
+          path: trace.tgz
