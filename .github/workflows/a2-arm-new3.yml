@@ -1,0 +1,49 @@
+name: a2-arm-new3
+# Round 2 NEW3 re-check, Gate A item A2 on aarch64 Linux: the fspy suites (debug, with ignored tests), the ELF loader
+# tests in release and the vt_bin e2e suite with ignored tests, at a pinned vite-task commit.
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: vite-task commit
+        default: fb9b87d83d2c9b07dfba21b544e47ce1a172a232
+permissions:
+  contents: read
+jobs:
+  a2:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: voidzero-dev/vite-task
+          ref: ${{ inputs.sha }}
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: tools
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          rustup show active-toolchain || rustup toolchain install
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm --filter vite-task-tools rebuild --pending
+          pnpm --filter vite-task-tools exec playwright install-deps chromium firefox
+      - name: A2
+        run: |
+          mkdir -p ~/out
+          { uname -a; lscpu | grep -E 'Model name|^CPU\(s\)'; ldd --version | head -1; node --version; pnpm --version; rustc -V; git rev-parse HEAD; } > ~/out/machine.txt 2>&1
+          P="-p fspy -p fspy_elf_loader -p fspy_elf_loader_tests -p fspy_preload_linux -p fspy_nostd -p fspy_nostd_alloc -p fspy_shared -p fspy_shared_unix -p fspy_shm -p fspy_exec -p fspy_client_unix -p fspy_e2e"
+          cargo test $P --no-run 2>&1 | tail -3
+          cargo test $P --no-fail-fast -- --include-ignored > ~/out/a2-fspy.log 2>&1; echo "FSPY-EXIT $?" | tee -a ~/out/exits.txt
+          cargo test --release -p fspy_elf_loader_tests --no-fail-fast -- --include-ignored > ~/out/a2-elf-release.log 2>&1; echo "ELFREL-EXIT $?" | tee -a ~/out/exits.txt
+          cargo test -p vt_bin --test e2e_snapshots --no-run 2>&1 | tail -3
+          cargo test -p vt_bin --test e2e_snapshots --no-fail-fast -- --include-ignored > ~/out/a2-e2e.log 2>&1; echo "E2E-EXIT $?" | tee -a ~/out/exits.txt
+          grep -hE "^test result|FAILED|panicked" ~/out/a2-*.log | sort | uniq -c | head -60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a2-arm
+          path: ~/out
