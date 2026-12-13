@@ -54,6 +54,13 @@ case $J in
     docker image inspect --format '{{index .RepoDigests 0}}' node:22-alpine >> $W/out/runner.txt 2>/dev/null
     ( cd $W/exp && tar -czf $W/out/exp-results.tgz --exclude='*.csv' cases.jsonl results logs )
     ;;
+  e3-repro|e1-repro)
+    start ctr $IMG
+    B="new2:$S2 new1:$S1"; M="untracked new1 new2"; [ $J = e3-repro ] && { B="$B main:$MAIN"; M="untracked main new1 new2"; }
+    x -e BUILDS="$B" ctr bash /scripts/build-in.sh | tail -6
+    cp $W/bin/BUILDS.txt $W/out/ || { echo "BUILD FAILED"; exit 1; }
+    x -e B=/w/bin -e MODES="$M" -e N=${REPRO_N:-300} -e P=${REPRO_P:-30} ctr bash /scripts/repro-in.sh
+    ;;
 esac
 sudo chown -R "$(id -u)" $W/out 2>/dev/null
 echo JOB-DONE
