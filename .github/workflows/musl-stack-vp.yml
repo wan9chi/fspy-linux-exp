@@ -1,0 +1,42 @@
+name: musl-stack-vp
+# Round 2 NEW3 re-check: B8 through the preview `vp` (linux-arm64-musl) in node:24-alpine on ubuntu-24.04-arm.
+# spawnstk popen/realfa from a thread as `vp run` tasks + cached `oxlint --type-aware` task. Script: musl-stack/vp-in.sh.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: runs per case
+        default: "20"
+permissions:
+  contents: read
+jobs:
+  vp:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: new3
+            prev: 0.0.0-commit.92f0572ae9505054e5f2c79122dcc8cf4b00108b
+          - name: new2
+            prev: 0.0.0-commit.30d9196d72264e125a9e0c0f9ae45c9e80fc9f09
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: preview vp in node:24-alpine
+        env:
+          N: ${{ inputs.n }}
+          PREV: ${{ matrix.prev }}
+          BRIDGE: https://registry-bridge.viteplus.dev
+          NAME: aarch64-vp-${{ matrix.name }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          docker run --rm -e PREV -e BRIDGE -v "$PWD/musl-stack:/ms:ro" -v "$PWD/integ:/integ:ro" -v "$RUNNER_TEMP/out:/out" \
+            node:24-alpine sh /ms/vp-in.sh "$NAME" "$N" 2>&1 | tee "$RUNNER_TEMP/out/run.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vp-${{ matrix.name }}
+          path: ${{ runner.temp }}/out
