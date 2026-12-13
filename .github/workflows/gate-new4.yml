@@ -1,0 +1,98 @@
+name: gate-new4
+# Round 2 NEW4 re-check (5a449ad8): R1 quick Gate A re-checks on x86-64 (A8, A11, A12, A9) and R3 Gate B §4.1 on
+# x86-64 and arm64 (gateb probes, small program alternate stacks, Boehm GC registered/noalt, Go/cgo/HotSpot).
+# Runner side: gate4/job.sh. Harness slots: new1 = NEW3 (fb9b87d8), new2 = NEW4.
+on:
+  workflow_dispatch:
+    inputs:
+      runners:
+        description: JSON list of runner labels
+        default: '["ubuntu-24.04", "ubuntu-24.04-arm"]'
+      parts:
+        description: space-separated parts (gateb smallalt boehm rt gatea; gatea runs on x86-64 only)
+        default: smallalt boehm rt gatea gateb
+      only:
+        description: gateb probe list
+        default: rust-overflow-*,go-preempt,esbuild-bundle,tsgo-typecheck,asan-*,altstack-*,fork500,blocksig-*,nested-autodisarm,boehm-gc-altstack,dotnet-hello,sig-*,ident-*
+      n9:
+        description: Boehm runs per mode
+        default: "300"
+      max_parallel:
+        description: concurrent jobs
+        default: "1"
+permissions:
+  contents: read
+env:
+  BUILDS: >-
+    new4:5a449ad8a2005510ae672eedb297c40a2f83d732
+    new3:fb9b87d83d2c9b07dfba21b544e47ce1a172a232
+    main:1e28c75721325705e335429105bed172d667b0cb
+jobs:
+  gate:
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.max_parallel) }}
+      matrix:
+        runner: ${{ fromJSON(inputs.runners) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: ~/fspy-bin
+          key: gate4-fspy-cli-v1-${{ runner.arch }}-5a449ad8-fb9b87d8-1e28c757
+          restore-keys: gateb-fspy-cli-v2-${{ runner.arch }}-
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: tools
+        run: |
+          set -euo pipefail
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gcc strace gdb libgc-dev psmisc musl-tools procps bc file acl binutils >/dev/null
+          case "$(uname -m)" in x86_64) GA=amd64;; aarch64) GA=arm64;; esac
+          curl -fsSL 'https://go.dev/dl/?mode=json' -o /tmp/go.json
+          read -r GF GS < <(python3 -I -c 'import json,sys; r=[f for f in json.load(open(sys.argv[1]))[0]["files"] if f["os"]=="linux" and f["arch"]==sys.argv[2] and f["kind"]=="archive"][0]; print(r["filename"], r["sha256"])' /tmp/go.json "$GA")
+          curl -fsSL "https://go.dev/dl/$GF" -o /tmp/go.tgz
+          echo "$GS  /tmp/go.tgz" | sha256sum -c -
+          mkdir -p ~/tools && tar -C ~/tools -xzf /tmp/go.tgz
+          echo "$HOME/tools/go/bin" >> "$GITHUB_PATH"
+          curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
+          bash /tmp/dotnet-install.sh --channel LTS --install-dir ~/dotnet > /tmp/dotnet-install.log 2>&1 || tail -20 /tmp/dotnet-install.log
+          echo "GATEB_DOTNET=$HOME/dotnet/dotnet" >> "$GITHUB_ENV"
+          echo "DOTNET_CLI_TELEMETRY_OPTOUT=1" >> "$GITHUB_ENV"
+          echo "DOTNET_NOLOGO=1" >> "$GITHUB_ENV"
+          mkdir -p ~/tools/shims
+          corepack enable --install-directory ~/tools/shims pnpm yarn
+          echo "$HOME/tools/shims" >> "$GITHUB_PATH"
+          echo "COREPACK_ENABLE_DOWNLOAD_PROMPT=0" >> "$GITHUB_ENV"
+          npx -y playwright@1.63.0 install --with-deps chromium > /tmp/pw.log 2>&1 || tail -20 /tmp/pw.log
+          echo "GATEB_CHROMIUM=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)" >> "$GITHUB_ENV"
+          if ! command -v rustc >/dev/null; then
+            [ -x ~/.cargo/bin/rustc ] || curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
+      - name: job
+        env:
+          PARTS: ${{ inputs.parts }}
+          ONLY: ${{ inputs.only }}
+          N9: ${{ inputs.n9 }}
+          IS_X64: ${{ runner.arch == 'X64' }}
+        run: |
+          [ "$IS_X64" = true ] || PARTS=$(echo " $PARTS " | sed 's/ gatea / /')
+          export PARTS
+          bash gate4/job.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate4-${{ runner.arch }}
+          path: ~/out
