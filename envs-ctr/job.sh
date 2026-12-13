@@ -16,6 +16,7 @@ start() {  # name image
     -v $W:/w -v $HOME/croot:/root -v $R/envs-ctr:/scripts:ro -v $W/probes:/probes -v $R/harness2:/h/harness:ro \
     $2 tail -f /dev/null > /dev/null
   docker exec $1 sh /scripts/setup-in.sh | tail -12
+  [ -n "${ULIM:-}" ] && docker exec $1 mkdir -p /tmp/cores   # core_pattern dir, resolved in the container's mount ns
 }
 x() { docker exec "$@"; }
 { echo "job $J image $IMG"; docker image inspect --format '{{index .RepoDigests 0}}' $IMG 2>/dev/null || true
