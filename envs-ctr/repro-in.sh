@@ -3,6 +3,7 @@
 # missing out.txt). env: B (bin dir), MODES (space list), N (direct boehm runs per mode), P (probe-suite loops)
 export PATH=/root/.cargo/bin:/w/tools/shims-v24:/w/tools/node-v24/bin:$PATH RUSTUP_TOOLCHAIN=$(cat $B/TOOLCHAIN)
 O=/w/out/repro; mkdir -p $O /w/rp/tmp; export TMPDIR=/w/rp/tmp
+ulimit -c unlimited; mkdir -p /tmp/cores /w/out/repro/cores   # host core_pattern = /tmp/cores/core.%e.%p.%t (job.sh)
 gcc -O1 -g -o /w/rp/boehm /probes/src/c/boehm.c -lpthread -lgc || { echo "boehm build failed"; exit 1; }
 for m in $MODES; do
   : > $O/boehm-$m.txt
@@ -11,6 +12,9 @@ for m in $MODES; do
     else $B/fspy-cli-$m -o /dev/null /w/rp/boehm > /w/rp/o.txt 2>&1; rc=$?; fi
     echo "rc=$rc $(grep -o 'checksum=[0-9]*' /w/rp/o.txt; grep -o 'signal: [0-9]* (SIG[A-Z]*)' /w/rp/o.txt)" >> $O/boehm-$m.txt
   done
+  for c in /tmp/cores/core.*; do [ -f "$c" ] || continue
+    gdb -batch -ex "info proc mappings" -ex "thread apply all bt" -ex "info registers" -ex "x/8i \$pc" /w/rp/boehm "$c" > /w/out/repro/cores/$(basename $c)-$m.gdb.txt 2>&1
+    gzip -c "$c" > /w/out/repro/cores/$(basename $c)-$m.gz; rm -f "$c"; done
   echo "boehm direct $m: $(sort $O/boehm-$m.txt | uniq -c | tr '\n' ';')" | tee -a $O/summary.txt
 done
 ms=$(echo $MODES | tr ' ' ,)

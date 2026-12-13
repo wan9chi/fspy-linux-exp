@@ -55,6 +55,7 @@ case $J in
     ( cd $W/exp && tar -czf $W/out/exp-results.tgz --exclude='*.csv' cases.jsonl results logs )
     ;;
   e3-repro|e1-repro)
+    sudo sysctl -w kernel.core_pattern=/tmp/cores/core.%e.%p.%t   # resolved in the crashing task's mount namespace
     start ctr $IMG
     B="new2:$S2 new1:$S1"; M="untracked new1 new2"; [ $J = e3-repro ] && { B="$B main:$MAIN"; M="untracked main new1 new2"; }
     x -e BUILDS="$B" ctr bash /scripts/build-in.sh | tail -6
