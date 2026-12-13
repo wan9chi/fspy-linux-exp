@@ -1,0 +1,73 @@
+name: musl-stack-new3
+# Round 2 NEW3 re-check (vite-task fb9b87d8 vs NEW2 03fbfbff). B8: SIGSYS frame vs musl posix_spawn child stack
+# (spawnstk popen/realfa from a thread, oxlint envp, stack-lend cost) in node:24-alpine on arm64 and x86-64.
+# B7: ETXTBSY on the first traced spawn while other threads spawn (glibc host, x86-64). Scripts: musl-stack/.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: runs per spawnstk/oxlint case
+        default: "20"
+      b7n:
+        description: B7 iterations per build
+        default: "300"
+permissions:
+  contents: read
+env:
+  NEW3: fb9b87d83d2c9b07dfba21b544e47ce1a172a232
+  NEW2: 03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a
+jobs:
+  b8-arm64-musl:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: build and run in node:24-alpine
+        env:
+          N: ${{ inputs.n }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          docker run --rm -v "$PWD/musl-stack:/ms:ro" -v "$RUNNER_TEMP/out:/out" node:24-alpine sh /ms/ci3-in.sh \
+            aarch64 "$N" new3-release=$NEW3:release new3-debug=$NEW3:debug new2-release=$NEW2:release 2>&1 | tee "$RUNNER_TEMP/out/run.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: new3-b8-arm64
+          path: ${{ runner.temp }}/out
+  b8-x64-musl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: build and run in node:24-alpine
+        env:
+          N: ${{ inputs.n }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          docker run --rm -v "$PWD/musl-stack:/ms:ro" -v "$RUNNER_TEMP/out:/out" node:24-alpine sh /ms/ci3-in.sh \
+            x86_64 "$N" new3-release=$NEW3:release new2-release=$NEW2:release 2>&1 | tee "$RUNNER_TEMP/out/run.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: new3-b8-x64
+          path: ${{ runner.temp }}/out
+  b7-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: B7 etxtbsy, NEW3 vs NEW2
+        env:
+          B7N: ${{ inputs.b7n }}
+        run: bash musl-stack/b7-ci.sh "$RUNNER_TEMP/out" "$B7N" 4 new3=$NEW3 new2=$NEW2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: new3-b7-x64
+          path: ${{ runner.temp }}/out

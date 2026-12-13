@@ -11,6 +11,9 @@
  *                                         sp at the trap; parent reports the deepest byte touched
  *   spawnstk realfa main|thread N        as "real", with an (empty) file-actions object and attr NULL, like popen
  *   spawnstk popen main|thread N         N x popen("echo ran") (musl: posix_spawn with &fa, attr NULL)
+ *   spawnstk lend N                      cost of a lent alternate stack: N threads block every signal and idle;
+ *                                         maps count / VmRSS / VmSize before, while blocked, after unblock, after
+ *                                         join, and after a second wave of N threads (reuse)
  *   spawnstk check NARGS NENV             exit 0 iff argv has NARGS extra args and env has MSTK_0..MSTK_{NENV-1}
  *
  * "thread" runs the spawn in a pthread that never calls sigaltstack (like a libuv/rayon/tokio thread in
@@ -167,6 +170,46 @@ static void copy_once(size_t size) {
 }
 static void *copy_thread(void *p) { copy_once(*(size_t *)p); return 0; }
 
+/* ---------- lend cost ---------- */
+static pthread_mutex_t lm = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t lc = PTHREAD_COND_INITIALIZER;
+static int l_blocked, l_unblocked, l_phase;
+static void lend_wait(int phase) { while (l_phase < phase) pthread_cond_wait(&lc, &lm); }
+static void *lend_thread(void *p) {
+  (void)p;
+  sigset_t all, old; sigfillset(&all);
+  pthread_sigmask(SIG_BLOCK, &all, &old);
+  pthread_mutex_lock(&lm); l_blocked++; pthread_cond_broadcast(&lc); lend_wait(1); pthread_mutex_unlock(&lm);
+  pthread_sigmask(SIG_SETMASK, &old, 0);
+  pthread_mutex_lock(&lm); l_unblocked++; pthread_cond_broadcast(&lc); lend_wait(2); pthread_mutex_unlock(&lm);
+  return 0;
+}
+static void lend_report(const char *what) {
+  char line[256]; long rss = -1, vsz = -1; int maps = 0;
+  FILE *f = fopen("/proc/self/status", "r");
+  while (f && fgets(line, sizeof line, f)) {
+    if (!strncmp(line, "VmRSS:", 6)) rss = atol(line + 6);
+    if (!strncmp(line, "VmSize:", 7)) vsz = atol(line + 7);
+  }
+  if (f) fclose(f);
+  f = fopen("/proc/self/maps", "r");
+  while (f && fgets(line, sizeof line, f)) if (strchr(line, '\n')) maps++;
+  if (f) fclose(f);
+  printf("lend %-14s maps=%d rss_kb=%ld vsz_kb=%ld\n", what, maps, rss, vsz);
+}
+static void lend_wave(int n, int report) {
+  pthread_t *t = calloc(n, sizeof *t);
+  l_blocked = l_unblocked = l_phase = 0;
+  for (int i = 0; i < n; i++) pthread_create(&t[i], 0, lend_thread, 0);
+  pthread_mutex_lock(&lm); while (l_blocked < n) pthread_cond_wait(&lc, &lm); pthread_mutex_unlock(&lm);
+  if (report) lend_report("blocked");
+  pthread_mutex_lock(&lm); l_phase = 1; pthread_cond_broadcast(&lc); while (l_unblocked < n) pthread_cond_wait(&lc, &lm); pthread_mutex_unlock(&lm);
+  if (report) lend_report("unblocked");
+  pthread_mutex_lock(&lm); l_phase = 2; pthread_cond_broadcast(&lc); pthread_mutex_unlock(&lm);
+  for (int i = 0; i < n; i++) pthread_join(t[i], 0);
+  free(t);
+}
+
 int main(int argc, char **argv) {
   if (argc >= 4 && !strcmp(argv[1], "check")) {
     int na = atoi(argv[2]), ne = atoi(argv[3]);
@@ -185,6 +228,15 @@ int main(int argc, char **argv) {
            getauxval(AT_HWCAP), getauxval(AT_HWCAP2), (int)MINSIGSTKSZ, (int)SIGSTKSZ);
     stack_t ss; sigaltstack(0, &ss);
     printf("main-thread altstack flags=%d size=%zu\n", ss.ss_flags, (size_t)ss.ss_size);
+    return 0;
+  }
+  if (argc >= 3 && !strcmp(argv[1], "lend")) {
+    int n = atoi(argv[2]);
+    lend_report("before");
+    lend_wave(n, 1);
+    lend_report("joined");
+    lend_wave(n, 0);
+    lend_report("second-wave");
     return 0;
   }
   if (argc < 4) { fprintf(stderr, "usage: see source\n"); return 2; }
