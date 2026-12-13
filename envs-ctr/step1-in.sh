@@ -1,6 +1,7 @@
 #!/bin/bash
 # INSIDE the container: fspy* tests at NEW2 (as CI's musl job on Alpine: RUSTFLAGS -crt-static, one test thread).
 set -u
+[ -f /w/SKIP_STEP1 ] && { echo "step1 skipped (/w/SKIP_STEP1)"; exit 0; }
 SHA=${SHA:?}; L=/w/out/step1; mkdir -p $L
 export PATH=/root/.cargo/bin:$PATH CARGO_TARGET_DIR=/w/target-s1 TMPDIR=/w/tmp RUST_TEST_THREADS=1 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 if [ -f /etc/alpine-release ]; then export RUSTFLAGS="-D warnings -C target-feature=-crt-static"; else export RUSTFLAGS="-D warnings"; fi
