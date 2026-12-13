@@ -177,10 +177,12 @@ static int l_blocked, l_unblocked, l_phase;
 static void lend_wait(int phase) { while (l_phase < phase) pthread_cond_wait(&lc, &lm); }
 static void *lend_thread(void *p) {
   (void)p;
-  sigset_t all, old; sigfillset(&all);
-  pthread_sigmask(SIG_BLOCK, &all, &old);
+  /* every bit, as musl's posix_spawn, glibc's pthread_create and Go's runtime block (sigfillset leaves out
+     libc-internal signals) */
+  unsigned long all = ~0UL, old = 0;
+  syscall(SYS_rt_sigprocmask, SIG_BLOCK, &all, &old, 8);
   pthread_mutex_lock(&lm); l_blocked++; pthread_cond_broadcast(&lc); lend_wait(1); pthread_mutex_unlock(&lm);
-  pthread_sigmask(SIG_SETMASK, &old, 0);
+  syscall(SYS_rt_sigprocmask, SIG_SETMASK, &old, 0, 8);
   pthread_mutex_lock(&lm); l_unblocked++; pthread_cond_broadcast(&lc); lend_wait(2); pthread_mutex_unlock(&lm);
   return 0;
 }
