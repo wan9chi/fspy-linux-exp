@@ -9,7 +9,7 @@ on:
         description: JSON list of runner labels
         default: '["ubuntu-24.04", "ubuntu-24.04-arm"]'
       parts:
-        description: space-separated parts (gateb smallalt boehm rt gatea; gatea runs on x86-64 only)
+        description: space-separated parts (gateb smallalt boehm rt gatea b6chk; gatea runs on x86-64 only)
         default: smallalt boehm rt gatea gateb
       only:
         description: gateb probe list

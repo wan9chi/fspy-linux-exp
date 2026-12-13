@@ -46,6 +46,20 @@ if has gatea; then
   unset MODES
   for f in $O/gatea/*.txt; do echo "== $f"; tail -n 30 "$f" | cut -c1-250; done
 fi
+if has b6chk; then
+  # altstack-churn / altstack-race64 as in gateb, and variants where every thread disables its stack before unmapping
+  # it (no Wasmtime-style "unmapped while registered" thread): separates the B6 pattern from the rest of the probe.
+  K=$HOME/b6chk; mkdir -p $K $O/b6chk; S=$R/gateb/src/c; export TMPDIR=$K/tmp; mkdir -p $TMPDIR
+  sed 's/if (i & 1) { stack_t d/if (1) { stack_t d/' $S/altstack-churn.c > $K/churn-alldisable.c
+  sed 's/if (last && (id % 4 == 0)) {/if (0) {/' $S/altstack-race.c > $K/race-alldisable.c
+  for p in altstack-churn altstack-race; do gcc -O2 -pthread -I$S -o $K/$p $S/$p.c; done
+  for p in churn-alldisable race-alldisable; do gcc -O2 -pthread -I$S -o $K/$p $K/$p.c; done
+  for p in altstack-churn churn-alldisable altstack-race race-alldisable; do for i in 1 2 3; do for m in untracked new4 new3; do
+    if [ $m = untracked ]; then o=$($K/$p 2>&1; echo "rc=$?"); else o=$($BIN/fspy-cli-$m -o /dev/null $K/$p 2>&1); fi
+    echo "[$p][$m][$i] $(echo "$o" | tr '\n' ' ' | cut -c1-240)" | tee -a $O/b6chk/b6chk.txt
+  done; done; done
+  unset TMPDIR
+fi
 if has gateb; then
   export GATEB_BIN=$SLOT GATEB_WORK=$HOME/gb GATEB_OUT=$O/gateb MODES=untracked,main,new1,new2 ONLY="$ONLY" PERPR=none
   bash $R/gateb/ci-gha.sh > $O/gateb.log 2>&1
