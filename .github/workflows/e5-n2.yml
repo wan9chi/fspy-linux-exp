@@ -1,0 +1,70 @@
+name: e5-n2
+# Round 2 E5 follow-up: Gate A A1 (B6 C repro) and A4 (Jest + next/jest + SWC wasm plugin) on ubuntu-24.04-arm
+# (Neoverse N2, SVE2). Script: gateb/e5/a1a4.sh. fspy-cli NEW2/NEW1 from the gateb-x86 cache, else built here.
+on:
+  workflow_dispatch:
+    inputs:
+      n2runs:
+        description: NEW2 runs for A4
+        default: "10"
+permissions:
+  contents: read
+env:
+  BUILDS: >-
+    new2:03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a
+    new1:e6699521c2086da746873920fa4ae76314a8cd18
+    main:1e28c75721325705e335429105bed172d667b0cb
+    pr13:500351f348a326082b20af5b694011121e4a1b91
+    pr14:872cb6203712ed0672a300f7ce390a7fe1ad3b45
+    pr15:a19441adc13c5a55c67ca02aab58a67cac227e40
+jobs:
+  e5:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: ~/fspy-bin
+          key: gateb-fspy-cli-v1-${{ runner.arch }}-03fbfbff-e6699521-1e28c757-500351f3-872cb620-a19441ad
+      - name: build fspy-cli (cache miss only)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          command -v rustup >/dev/null || { curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none; }
+          export PATH="$HOME/.cargo/bin:$PATH" CARGO_TARGET_DIR="$HOME/fspy-target"
+          mkdir -p ~/fspy-bin
+          git init -q ~/src
+          for pair in $BUILDS; do
+            name=${pair%%:*}; sha=${pair#*:}
+            git -C ~/src fetch -q --depth 1 https://github.com/voidzero-dev/vite-task.git "$sha"
+            git -C ~/src checkout -q -f FETCH_HEAD
+            git -C ~/src clean -qfdx
+            ( cd ~/src
+              rustup show active-toolchain > /dev/null 2>&1 || rustup toolchain install
+              rustup target add "$(uname -m)-unknown-linux-musl"
+              cargo build -q --release -p fspy --example cli
+              cp "$CARGO_TARGET_DIR/release/examples/cli" ~/fspy-bin/fspy-cli-$name
+              echo "$name $sha $(uname -m) $(sha256sum ~/fspy-bin/fspy-cli-$name | cut -c1-16)" | tee -a ~/fspy-bin/BUILDS-all.txt )
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: A1 + A4
+        env:
+          N2RUNS: ${{ inputs.n2runs }}
+        run: |
+          chmod +x ~/fspy-bin/fspy-cli-*
+          export F="$HOME/fspy-bin" OUT="$HOME/out/e5-$(uname -m)" W="$HOME/e5w"
+          mkdir -p "$OUT"
+          { uname -a; lscpu | grep -E 'Model name|Flags'; LD_SHOW_AUXV=1 /bin/true | grep MINSIGSTKSZ; ldd --version | head -1; node --version; cat ~/fspy-bin/BUILDS-all.txt; } > "$OUT/machine.txt" 2>&1
+          cat "$OUT/machine.txt"
+          bash gateb/e5/a1a4.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e5-n2
+          path: ~/out
