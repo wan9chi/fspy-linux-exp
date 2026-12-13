@@ -1,13 +1,13 @@
 #!/bin/bash
 # Runner side (GitHub-hosted ubuntu-24.04 / ubuntu-24.04-arm): one envs-ctr job.
 # usage: job.sh e1-main|e3-main|e1-cases|e3-cases|e1-bs|e3-bs
-# NEW3 phase: slot new2 = NEW3 (build under test), slot new1 = NEW2 (reference); step 1 runs at NEW3.
+# NEW4 phase: slot new2 = NEW4 (build under test), slot new1 = NEW3 (reference); step 1 runs at NEW4.
 # Everything under test runs inside a stock Docker container with Docker's default seccomp profile (no --privileged,
 # no --security-opt). /w is the job's work dir; results land in /w/out (uploaded by the workflow).
 set -u
 J=$1; R=$GITHUB_WORKSPACE; W=$HOME/w; mkdir -p $W/out $HOME/croot
-NEW3=fb9b87d83d2c9b07dfba21b544e47ce1a172a232 NEW2=03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a MAIN=1e28c75721325705e335429105bed172d667b0cb
-S2=$NEW3 S1=$NEW2   # slot new2, slot new1
+NEW4=5a449ad8a2005510ae672eedb297c40a2f83d732 NEW3=fb9b87d83d2c9b07dfba21b544e47ce1a172a232 MAIN=1e28c75721325705e335429105bed172d667b0cb
+S2=$NEW4 S1=$NEW3   # slot new2, slot new1
 ARCH=$(uname -m); case $ARCH in aarch64) Q=vm.jsonl;; *) Q=x86.jsonl;; esac
 cp -r $R/gateb $W/probes   # the suite writes nothing into its dir, but keep the checkout pristine
 case $J in e1-*) IMG=node:24-alpine;; e3-*) IMG=node:24-bookworm;; esac
