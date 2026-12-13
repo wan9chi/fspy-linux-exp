@@ -11,6 +11,9 @@ on:
       guests:
         description: JSON list of guests
         default: '["rocky8", "u2204"]'
+      buildset:
+        description: "slot SHAs, e.g. NEW2=<sha> NEW1=<sha> (empty = round 2's NEW2/NEW1/main)"
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -29,7 +32,11 @@ jobs:
         env:
           STAGES: ${{ inputs.stages }}
           GUEST: ${{ matrix.guest }}
-        run: bash envs/kvm-run.sh "$GUEST" $STAGES
+          BUILDSET: ${{ inputs.buildset }}
+        run: |
+          for kv in $BUILDSET; do case $kv in NEW2=[0-9a-f]*|NEW1=[0-9a-f]*|MAIN=[0-9a-f]*) echo "$kv" >> envs/buildset.env;; *) echo "bad $kv"; exit 2;; esac; done
+          cat envs/buildset.env 2>/dev/null || true
+          bash envs/kvm-run.sh "$GUEST" $STAGES
       - uses: actions/upload-artifact@v4
         if: always()
         with:

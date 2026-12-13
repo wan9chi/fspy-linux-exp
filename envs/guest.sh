@@ -6,6 +6,8 @@ set -u
 NEW2=03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a
 NEW1=e6699521c2086da746873920fa4ae76314a8cd18
 MAIN=1e28c75721325705e335429105bed172d667b0cb
+# NEW3 re-check: envs/buildset.env (written by the workflow) can repoint the slots, e.g. new2 = NEW3, new1 = NEW2
+[ -f $HOME/envs/buildset.env ] && . $HOME/envs/buildset.env
 E=$HOME/envs; O=$HOME/out; T=$HOME/r2; mkdir -p $O $T/tools $T/bin $T/tmp $T/src
 export TMPDIR=$T/tmp
 . /etc/os-release
@@ -84,6 +86,7 @@ tests)
   pnpm install --frozen-lockfile > $O/pnpm-install.log 2>&1; echo "pnpm install rc=$?"
   pnpm --filter vite-task-tools rebuild --pending >> $O/pnpm-install.log 2>&1; echo "rebuild rc=$?"
   cargo test $pk --no-fail-fast -- --ignored > $O/tests-ignored.log 2>&1; echo "ignored rc=$?"
+  cargo test -p vt_materialized_artifact --no-fail-fast > $O/tests-vma.log 2>&1; echo "vt_materialized_artifact rc=$?"
   for f in $O/tests-*.log; do echo "## $f"; grep -E '^test result:|Running ' $f | awk '/Running/{r=$2} /^test result/{print r": "$0}' | grep -v ' 0 passed; 0 failed; [0-9]* ignored'; grep -E '^test .* FAILED$' $f; done
   ;;
 step2)
