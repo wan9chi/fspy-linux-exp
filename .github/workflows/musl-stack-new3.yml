@@ -11,6 +11,9 @@ on:
       b7n:
         description: B7 iterations per build
         default: "300"
+      jobs:
+        description: jobs to run (b8-arm64 b8-x64 b7)
+        default: "b8-arm64 b8-x64 b7"
 permissions:
   contents: read
 env:
@@ -18,6 +21,7 @@ env:
   NEW2: 03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a
 jobs:
   b8-arm64-musl:
+    if: contains(inputs.jobs, 'b8-arm64')
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     steps:
@@ -37,6 +41,7 @@ jobs:
           name: new3-b8-arm64
           path: ${{ runner.temp }}/out
   b8-x64-musl:
+    if: contains(inputs.jobs, 'b8-x64')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -56,6 +61,7 @@ jobs:
           name: new3-b8-x64
           path: ${{ runner.temp }}/out
   b7-x64:
+    if: contains(inputs.jobs, 'b7')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
