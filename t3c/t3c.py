@@ -252,9 +252,9 @@ def main():
             1 for l in open(o1, errors="replace").read().splitlines() if "tracking incomplete" in l.lower())
     json.dump(rec, open(os.path.join(out, "record.json"), "w"), indent=1)
     for n in ("run2", "run3", "run4"):
-        p = os.path.join(out, f"{n}.txt")
-        if os.path.getsize(p) > 20_000_000:
-            subprocess.run(["gzip", "-f", p])
+        for p in (os.path.join(out, f"{n}.txt"), os.path.join(out, f"{n}.summary.json")):
+            if os.path.exists(p) and os.path.getsize(p) > 20_000_000:
+                subprocess.run(["gzip", "-f", p])
     log("done")
     return 0
 
