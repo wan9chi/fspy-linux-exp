@@ -74,7 +74,7 @@ jobs:
           cat "$OUT/env.txt"
           bash integ/checks.sh ${{ inputs.checks }} 2>&1 | tee "$OUT/run.log" | grep -E '^(RESULT|NOTE|==)' | cut -c1-600
           bash integ3/extra.sh ${{ inputs.extra }} 2>&1 | tee "$OUT/run-extra.log" | grep -E '^(RESULT|NOTE|==)' | cut -c1-900
-          tar czf "$HOME/out/$name-race-logs.tgz" -C "$OUT/logs" $(cd "$OUT/logs" && ls | grep '^race-') 2>/dev/null && (cd "$OUT/logs" && ls | grep '^race-' | xargs rm -f)
+          (cd "$OUT/logs" && ls | grep '^race-' > ../race-files.txt; [ -s ../race-files.txt ] && tar czf "$HOME/out/$name-race-logs.tgz" -T ../race-files.txt && xargs rm -f < ../race-files.txt) || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
