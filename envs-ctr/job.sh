@@ -1,10 +1,14 @@
 #!/bin/bash
-# Runner side (GitHub-hosted ubuntu-24.04): one envs-ctr job. usage: job.sh e1-main|e3-main|e1-cases|e3-cases
+# Runner side (GitHub-hosted ubuntu-24.04 / ubuntu-24.04-arm): one envs-ctr job.
+# usage: job.sh e1-main|e3-main|e1-cases|e3-cases|e1-bs|e3-bs
+# NEW3 phase: slot new2 = NEW3 (build under test), slot new1 = NEW2 (reference); step 1 runs at NEW3.
 # Everything under test runs inside a stock Docker container with Docker's default seccomp profile (no --privileged,
 # no --security-opt). /w is the job's work dir; results land in /w/out (uploaded by the workflow).
 set -u
 J=$1; R=$GITHUB_WORKSPACE; W=$HOME/w; mkdir -p $W/out $HOME/croot
-NEW2=03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a NEW1=e6699521c2086da746873920fa4ae76314a8cd18 MAIN=1e28c75721325705e335429105bed172d667b0cb
+NEW3=fb9b87d83d2c9b07dfba21b544e47ce1a172a232 NEW2=03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a MAIN=1e28c75721325705e335429105bed172d667b0cb
+S2=$NEW3 S1=$NEW2   # slot new2, slot new1
+ARCH=$(uname -m); case $ARCH in aarch64) Q=vm.jsonl;; *) Q=x86.jsonl;; esac
 cp -r $R/gateb $W/probes   # the suite writes nothing into its dir, but keep the checkout pristine
 case $J in e1-*) IMG=node:24-alpine;; e3-*) IMG=node:24-bookworm;; esac
 start() {  # name image
@@ -23,27 +27,30 @@ cat $W/out/runner.txt
 case $J in
   e1-main|e3-main)
     start ctr $IMG
-    if [ $J = e1-main ]; then B="new2:$NEW2 new1:$NEW1"; M="untracked new1 new2"; MR="untracked:2 new1:2 new2:5"
-    else B="new2:$NEW2 new1:$NEW1 main:$MAIN"; M="untracked main new1 new2"; MR="untracked:2 main:2 new1:2 new2:5"
+    if [ $J = e1-main ]; then B="new2:$S2 new1:$S1"; M="untracked new1 new2"; MR="untracked:2 new1:2 new2:5"
+    else B="new2:$S2 new1:$S1 main:$MAIN"; M="untracked main new1 new2"; MR="untracked:2 main:2 new1:2 new2:5"
       x ctr bash /scripts/chromium-in.sh; fi
     x -e BUILDS="$B" ctr bash /scripts/build-in.sh | tail -8
     cp $W/bin/BUILDS.txt $W/out/ || { echo "BUILD FAILED"; exit 1; }
     echo "::group::step 2"; x -e MODES="$M" -e B=/w/bin -e WK=/w/step2 -e SRC=/scripts/src ctr bash /scripts/step2.sh > $W/out/step2.log 2>&1; tail -3 $W/out/step2.log; echo "::endgroup::"
     echo "::group::A4"; x -e B=/w/bin -e D=/w/a4/jest16 -e MODES_RUNS="$MR" ctr bash /scripts/a4-jest.sh > $W/out/a4.log 2>&1; cat $W/out/a4.log | tail -12; echo "::endgroup::"
     echo "::group::probes"; x -e MODES="$(echo $M | tr ' ' ,)" -e B=/w/bin -e OUT=/w/out/probes -e WORKD=/w/gb -e EXTRA= ctr bash /scripts/probes-in.sh; echo "::endgroup::"
-    echo "::group::step 1"; x -e SHA=$NEW2 ctr bash /scripts/step1-in.sh; echo "::endgroup::"
+    echo "::group::step 1"; x -e SHA=$S2 ctr bash /scripts/step1-in.sh; echo "::endgroup::"
     ;;
-  e1-cases|e3-cases)
+  e1-cases|e3-cases|e1-bs|e3-bs)
     start ctr $IMG
-    if [ $J = e1-cases ]; then B="new2:$NEW2 new1:$NEW1"; MODES=untracked,new1,new2; ST=Michael-Obele/svelte-motion,discordkit/discordkit,paperboytm/spool
-    else B="new2:$NEW2 new1:$NEW1 main:$MAIN"; MODES=untracked,main,new1,new2; ST=; x ctr bash /scripts/chromium-in.sh; fi
+    case $J in e1-cases) P=plan-e1.json;; e3-cases) P=plan-e3-n3.json;; *) P=plan-bs.json;; esac
+    if [ ${J%-*} = e1 ]; then B="new2:$S2 new1:$S1"; MODES=untracked,new1,new2; ST=Michael-Obele/svelte-motion,discordkit/discordkit,paperboytm/spool; [ $J = e1-bs ] && ST=
+    else B="new2:$S2 new1:$S1 main:$MAIN"; MODES=untracked,main,new1,new2; ST=; [ $J = e3-cases ] && x ctr bash /scripts/chromium-in.sh; fi
     x -e BUILDS="$B" ctr bash /scripts/build-in.sh | tail -6
     cp $W/bin/BUILDS.txt $W/out/ || { echo "BUILD FAILED"; exit 1; }
     sudo rm -rf $W/target $W/src
-    E=${J%-cases}
-    x -e ENVN=$E-x86 -e MODES=$MODES -e N=24 -e PLAN=/scripts/plan-$E.json -e QUEUE=/h/harness/queues/x86.jsonl -e STRACE_REPOS=$ST ctr sh /scripts/cases-in.sh 2>&1 | tee $W/out/cases-n24.log | grep -E '^\{"repo"|^free|CASES-DONE|Traceback' | cut -c1-400
-    if [ $J = e1-cases ]; then docker rm -f ctr > /dev/null; start ctr22 node:22-alpine; C=ctr22; else C=ctr; fi
-    x -e ENVN=$E-x86 -e MODES=$MODES -e N=22 -e PLAN=/scripts/plan-$E.json -e QUEUE=/h/harness/queues/x86.jsonl -e STRACE_REPOS=$ST $C sh /scripts/cases-in.sh 2>&1 | tee $W/out/cases-n22.log | grep -E '^\{"repo"|^free|CASES-DONE|Traceback' | cut -c1-400
+    E=${J%-*}
+    grep -q '"node": 24' $R/envs-ctr/$P && x -e ENVN=$E-$ARCH -e MODES=$MODES -e N=24 -e PLAN=/scripts/$P -e QUEUE=/h/harness/queues/$Q -e STRACE_REPOS=$ST ctr sh /scripts/cases-in.sh 2>&1 | tee $W/out/cases-n24.log | grep -E '^\{"repo"|^free|CASES-DONE|Traceback' | cut -c1-400
+    grep -q '"node": 22' $R/envs-ctr/$P || N22=no
+    if [ ${N22:-} = no ]; then :
+    elif [ $E = e1 ]; then docker rm -f ctr > /dev/null; start ctr22 node:22-alpine; C=ctr22; else C=ctr; fi
+    [ ${N22:-} = no ] || x -e ENVN=$E-$ARCH -e MODES=$MODES -e N=22 -e PLAN=/scripts/$P -e QUEUE=/h/harness/queues/$Q -e STRACE_REPOS=$ST $C sh /scripts/cases-in.sh 2>&1 | tee $W/out/cases-n22.log | grep -E '^\{"repo"|^free|CASES-DONE|Traceback' | cut -c1-400
     docker image inspect --format '{{index .RepoDigests 0}}' node:22-alpine >> $W/out/runner.txt 2>/dev/null
     ( cd $W/exp && tar -czf $W/out/exp-results.tgz --exclude='*.csv' cases.jsonl results logs )
     ;;

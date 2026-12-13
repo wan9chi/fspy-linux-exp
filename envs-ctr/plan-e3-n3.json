@@ -1,0 +1,75 @@
+[
+ {
+  "repo": "ueberdosis/tiptap",
+  "target": "c1-build",
+  "priors": [],
+  "node": 24
+ },
+ {
+  "repo": "cloudflare/kumo",
+  "target": "c3-build-kumo",
+  "priors": [
+   "c1-build-docs"
+  ],
+  "node": 24
+ },
+ {
+  "repo": "dineug/erd-editor",
+  "target": "c1-build",
+  "priors": [],
+  "node": 22
+ },
+ {
+  "repo": "pingdotgg/t3code",
+  "target": "c4-typecheck",
+  "priors": [
+   "c1-ensure-electron",
+   "c3-generate"
+  ],
+  "node": 24
+ },
+ {
+  "repo": "TypeCellOS/BlockNote",
+  "target": "c3-test",
+  "priors": [
+   "c1-build"
+  ],
+  "node": 24
+ },
+ {
+  "repo": "wobsoriano/vitest-canvas-mock",
+  "target": "c2-test-ci",
+  "priors": [],
+  "node": 24
+ },
+ {
+  "repo": "stefvw93/weft",
+  "target": "c4-test-browser",
+  "priors": [],
+  "node": 24
+ },
+ {
+  "repo": "langgenius/dify",
+  "target": "c4-lint-tss",
+  "priors": [
+   "c2-gen-doc-paths"
+  ],
+  "node": 24
+ },
+ {
+  "repo": "gajus/zod-compiler",
+  "target": "c1-ci",
+  "priors": [],
+  "node": 24
+ },
+ {
+  "repo": "videojs/video.js",
+  "target": "c4-videojs-sandbox-setup",
+  "priors": [
+   "c1-videojs-e2e-prepare-player",
+   "c2-videojs-spf-build",
+   "c3-videojs-skins-generate"
+  ],
+  "node": 24
+ }
+]
