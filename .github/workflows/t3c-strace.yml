@@ -1,0 +1,52 @@
+name: t3c-strace
+# Independent oracle for t3c: run single t3code test files with plain `vp test run` (no `vp run`, so no fspy) under
+# strace, and report whether given source files are opened, stat'ed or never touched.
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        default: arm64
+      tests:
+        description: comma list of test files (repo-relative)
+      files:
+        description: comma list of source files to look for in the trace
+      version:
+        default: 0.0.0-commit.30d9196d72264e125a9e0c0f9ae45c9e80fc9f09
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ${{ inputs.arch == 'x64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
+    timeout-minutes: 90
+    env:
+      WORK: /home/runner/t3code
+      OUT: /home/runner/t3c-out/strace
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libsecret-1-dev pkg-config python3-yaml strace
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - run: |
+          npm install -g pnpm@12.14.0
+          git config --global user.name p4; git config --global user.email p4@example.invalid
+          mkdir -p "$OUT"
+      - run: python3 -I t3c/t3c.py --prep-only --work "$WORK" --out "$OUT" --version "${{ inputs.version }}" --lane x --shared-file x x
+      - run: |
+          cd "$WORK"
+          node apps/server/node_modules/playwright-core/cli.js install --only-shell chromium > "$OUT/chromium.log" 2>&1
+      - name: strace
+        env:
+          TESTS: ${{ inputs.tests }}
+          FILES: ${{ inputs.files }}
+        run: python3 -I t3c/strace_check.py "$WORK" "$OUT" "$TESTS" "$FILES"
+      - if: always()
+        run: tar -C /home/runner -czf t3c-strace.tgz t3c-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t3c-strace-${{ inputs.arch }}
+          path: t3c-strace.tgz
