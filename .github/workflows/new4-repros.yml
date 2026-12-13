@@ -1,0 +1,105 @@
+name: new4-repros
+# Round 2 NEW4 re-check (vite-task 5a449ad8 vs NEW3 fb9b87d8), agent new4-repros. R2: B6 reach (A1 C repro, A4 Jest
+# and next build with an SWC wasm plugin, A3 boardsesh c1-typecheck). R4: crash repro matrix (B7 ETXTBSY first launch,
+# B8 musl posix_spawn child stack, B9/B10 Boehm altstack variants). Scripts: new4r/ (+ gatea/, musl-stack/, b9/ read-only).
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: JSON list of items, KIND-ARCH with KIND in b6 a3 b7 b8 b9 and ARCH in x86 arm
+        default: '["a3-x86", "a3-arm", "b6-x86", "b6-arm", "b8-arm", "b8-x86", "b9-x86", "b9-arm", "b7-x86", "b7-arm"]'
+      max_parallel:
+        default: "2"
+      smoke:
+        description: non-empty = b6 runs A1 only (2 runs)
+        default: ""
+      n:
+        description: runs per mode for B7 / B8 / B9
+        default: "300"
+permissions:
+  contents: read
+env:
+  NEW4: 5a449ad8a2005510ae672eedb297c40a2f83d732
+  NEW3: fb9b87d83d2c9b07dfba21b544e47ce1a172a232
+  NEW2: 03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a
+  MAIN: 1e28c75721325705e335429105bed172d667b0cb
+jobs:
+  item:
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.max_parallel) }}
+      matrix:
+        item: ${{ fromJSON(inputs.items) }}
+    runs-on: ${{ endsWith(matrix.item, '-arm') && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: machine
+        run: |
+          mkdir -p ~/out
+          { uname -a; lscpu | grep -E 'Model name|^CPU\(s\)|Architecture'; free -g | head -2; df -h ~ | tail -1
+            LD_SHOW_AUXV=1 /bin/true | grep MINSIGSTKSZ; ldd --version | head -1; } > ~/out/machine.txt 2>&1; cat ~/out/machine.txt
+      - uses: actions/cache@v4
+        if: startsWith(matrix.item, 'b6') || startsWith(matrix.item, 'a3')
+        with:
+          path: ~/fspy-bin
+          key: new4r-fspy-cli-v1-${{ runner.arch }}-5a449ad8-fb9b87d8-1e28c757
+      - name: build fspy-cli (glibc, missing builds only)
+        if: startsWith(matrix.item, 'b6') || startsWith(matrix.item, 'a3')
+        run: |
+          bash gateb/build-fspy.sh ~/fspy-bin new4:$NEW4 new3:$NEW3 main:$MAIN
+          cat ~/fspy-bin/BUILDS-all.txt; sha256sum ~/fspy-bin/fspy-cli-* | tee -a ~/out/machine.txt
+      - uses: actions/setup-node@v4
+        if: startsWith(matrix.item, 'b6')
+        with:
+          node-version: 24
+      - name: tools and core handler
+        if: startsWith(matrix.item, 'b6') || startsWith(matrix.item, 'a3')
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gcc gdb bc file psmisc procps >/dev/null
+          sudo install -m 755 new4r/corelog.sh /usr/local/bin/corelog.sh
+          sudo mkdir -p /tmp/cores && sudo chmod 1777 /tmp/cores
+          echo '|/usr/local/bin/corelog.sh %e %P %I %s' | sudo tee /proc/sys/kernel/core_pattern
+      - name: b6 (A1, A4)
+        if: startsWith(matrix.item, 'b6')
+        env:
+          SMOKE: ${{ inputs.smoke }}
+        run: |
+          export GATEA_BIN=$HOME/fspy-bin GATEA_WORK=$HOME/gA OUTD=$HOME/out/b6
+          mkdir -p $OUTD; node --version >> ~/out/machine.txt
+          bash new4r/b6.sh > $OUTD/b6.log 2>&1; echo "rc=$?"
+          tail -n 30 $OUTD/b6.log | cut -c1-300; cat $OUTD/summary.txt
+      - name: a3 (boardsesh c1-typecheck; new2 = NEW4, new1 = NEW3)
+        if: startsWith(matrix.item, 'a3')
+        run: |
+          export GATEA_BIN=$HOME/fspy-bin REPO_ROOT=$PWD OUT=$HOME/out/a3
+          ulimit -c unlimited
+          bash new4r/a3.sh new2_1,untracked_1,new1_1,new2_2,main_1,new1_2,new2_3,new1_3 > ~/out/a3.txt 2>&1; echo "rc=$?"
+          tail -n 60 ~/out/a3.txt | cut -c1-300
+      - name: b7 (ETXTBSY first launch; NEW2 = positive control)
+        if: startsWith(matrix.item, 'b7')
+        run: bash new4r/b7.sh ~/out/b7 ${{ inputs.n }} 4 new4=$NEW4 new3=$NEW3 new2=$NEW2
+      - name: b8 (musl posix_spawn child, node:24-alpine)
+        if: startsWith(matrix.item, 'b8')
+        run: |
+          docker run --rm -v "$PWD:/r:ro" -v "$HOME/out:/out" node:24-alpine sh /r/new4r/b8-in.sh \
+            b8-$(uname -m) ${{ inputs.n }} new4=$NEW4:release new3=$NEW3:release main=$MAIN:release 2>&1 | tee ~/out/b8.log
+          sudo chown -R "$(id -u)" ~/out
+      - name: b9 (Boehm registered altstack / noalt, node:24-bookworm container as round 2)
+        if: startsWith(matrix.item, 'b9')
+        env:
+          N: ${{ inputs.n }}
+        run: |
+          export BUILDS="new4:$NEW4 new3:$NEW3 main:$MAIN" KEEP=2
+          export PLAN="orig:untracked:$N orig:new4:$N orig:new3:$N orig:main:$N sp:untracked:$N sp:new4:$N sp:new3:$N noalt:untracked:$N noalt:new4:$N noalt:new3:$N noalt:main:$N"
+          bash b9/job.sh ctr 2>&1 | tail -40
+          mkdir -p ~/out/b9 && cp -r ~/w/out/. ~/out/b9/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: new4r-${{ matrix.item }}
+          path: ~/out
