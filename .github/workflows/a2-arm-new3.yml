@@ -26,7 +26,8 @@ jobs:
       - name: tools
         run: |
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          rustup show active-toolchain || rustup toolchain install
+          rustup toolchain install
+          rustup target add aarch64-unknown-none-softfloat x86_64-unknown-none aarch64-unknown-linux-musl
           corepack enable
           pnpm install --frozen-lockfile
           pnpm --filter vite-task-tools rebuild --pending
