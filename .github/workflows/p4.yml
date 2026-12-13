@@ -28,6 +28,9 @@ on:
       only:
         description: comma list of repos (empty = the whole plan)
         default: ""
+      plan:
+        description: plan file in p4/
+        default: plan.json
       version:
         description: preview vite-plus version
         default: 0.0.0-commit.30d9196d72264e125a9e0c0f9ae45c9e80fc9f09
@@ -98,6 +101,7 @@ jobs:
         env:
           ONLY: ${{ inputs.only }}
           VERSION: ${{ inputs.version }}
+          PLAN: ${{ inputs.plan }}
           BUDGET: ${{ inputs.budget_minutes }}
           N: ${{ inputs.shards }}
           SHARDS: ${{ matrix.shards }}
@@ -108,7 +112,7 @@ jobs:
           pids=""
           case ",$LIBCS," in *,gnu,*)
             for s in $(echo "$SHARDS" | tr , ' '); do
-              P4_PRUNE=1 python3 -I "$EXP/p4/p4.py" run --lane "p$s" --plan "$EXP/p4/plan.json" --version "$VERSION" \
+              P4_PRUNE=1 python3 -I "$EXP/p4/p4.py" run --lane "p$s" --plan "$EXP/p4/$PLAN" --version "$VERSION" \
                 --target "linux-$ARCH-gnu" --out "$EXP/p4out/linux-$ARCH-gnu-$s" --shard "$s/$N" --budget-minutes "$BUDGET" $extra \
                 > "$EXP/logs/p4-gnu-p$s.log" 2>&1 &
               pids="$pids $!"
@@ -117,7 +121,7 @@ jobs:
           case ",$LIBCS," in *,musl,*)
             docker run --rm --shm-size=2g -e EXP=/exp -e P4_SHARDS="$SHARDS" -e P4_NSHARDS="$N" -e P4_TARGET="linux-$ARCH-musl" \
               -v "$EXPM:/exp" node:24-alpine /bin/sh /exp/p4/musl-run.sh "$(id -u)" -- \
-              --plan /exp/p4/plan.json --version "$VERSION" --target "linux-$ARCH-musl" --budget-minutes "$BUDGET" $extra \
+              --plan "/exp/p4/$PLAN" --version "$VERSION" --target "linux-$ARCH-musl" --budget-minutes "$BUDGET" $extra \
               > "$EXPM/logs/docker.log" 2>&1 &
             pids="$pids $!";;
           esac

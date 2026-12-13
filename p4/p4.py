@@ -632,7 +632,7 @@ def run(a):
                 done.add(json.loads(l)["repo"])
     mine = plan["cases"]
     # repos a target already has a usable result for (from earlier runs): p4/done.json {"<target>": [repo, ...]}
-    skip = set((read_json(os.path.join(HERE, "done.json"), {}) or {}).get(a.target, []))
+    skip = set((read_json(os.path.join(HERE, "done.json"), {}) or {}).get(a.target, [])) if plan.get("use_done", True) else set()
     mine = [c for c in mine if c["repo"] not in skip]
     if a.shard:
         i, n = (int(x) for x in a.shard.split("/"))
