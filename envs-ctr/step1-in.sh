@@ -28,23 +28,16 @@ pnpm install --frozen-lockfile --ignore-scripts > $L/pnpm-install.log 2>&1; echo
 pnpm --filter vite-task-tools rebuild bun > $L/pnpm-rebuild.log 2>&1; echo "rebuild bun rc=$?"
 cargo test $pk --no-fail-fast -- --ignored > $L/test-ignored.log 2>&1; echo "ignored rc=$? $(date -u +%T)"
 if [ -f /etc/alpine-release ]; then
-  # debug-build NULL envp check (round 2 finding envs-ctr-musl-debug-envp): oxlint --type-aware execs tsgolint through
-  # posix_spawn; count execve(tsgolint, ..., NULL) over 10 runs per build
-  cargo build -q -p fspy --example cli && cp $CARGO_TARGET_DIR/debug/examples/cli /w/tmp/cli-dbg
-  cargo build -q --release -p fspy --example cli && cp $CARGO_TARGET_DIR/release/examples/cli /w/tmp/cli-rel
-  d=/w/tmp/oxchk; rm -rf $d; mkdir -p $d; cd $d
-  printf "\nimport type { Foo } from './types';\ndeclare const _foo: Foo;\n" > index.ts
-  O=$S/packages/tools/node_modules/.bin/oxlint
-  for w in untracked /w/tmp/cli-dbg /w/tmp/cli-rel; do
-    nul=0; ok=0
-    for i in 1 2 3 4 5 6 7 8 9 10; do
-      if [ $w = untracked ]; then strace -f -qq -s 40 -e trace=execve -e signal=none -o /w/tmp/ox.strace $O --type-aware >/dev/null 2>&1
-      else strace -f -qq -s 40 -e trace=execve -e signal=none -o /w/tmp/ox.strace $w -o /dev/null $O --type-aware >/dev/null 2>&1; fi
-      if grep -q 'execve("[^"]*tsgolint", \[.*\], NULL' /w/tmp/ox.strace; then nul=$((nul+1)); elif grep -q 'execve("[^"]*tsgolint"' /w/tmp/ox.strace; then ok=$((ok+1)); fi
-    done
-    echo "oxlint envp check $w: tsgolint envp NULL $nul/10, populated $ok/10" | tee -a $L/oxlint-envp.txt
-  done
-  cd $S
+  # debug-build NULL envp check (round 2 finding envs-ctr-musl-debug-envp): repeat the debug `oxlint_type_aware` test
+  # 10 times at $SHA and, if CTRL_SHA is set, at that build too (same container, same node_modules)
+  rep() { p=0; for i in 1 2 3 4 5 6 7 8 9 10; do
+      cargo test -p fspy --test oxlint -- --ignored --exact oxlint_type_aware >> $L/oxlint-rep-$1.log 2>&1 && p=$((p+1)); done
+    echo "oxlint_type_aware (debug) at $1: $p/10 pass" | tee -a $L/oxlint-rep.txt; }
+  rep $SHA
+  if [ -n "${CTRL_SHA:-}" ]; then
+    git -C $S fetch -q --depth 1 https://github.com/voidzero-dev/vite-task.git "$CTRL_SHA" && git -C $S checkout -q -f FETCH_HEAD && rep $CTRL_SHA
+    git -C $S checkout -q -f $SHA
+  fi
 fi
 for f in test test-release-fspy test-elf test-release test-ignored; do
   echo "## $f: $(grep -E '^test result:' $L/$f.log | awk '{p+=$4; f+=$6; i+=$8} END {print p" passed, "f" failed, "i" ignored"}')"

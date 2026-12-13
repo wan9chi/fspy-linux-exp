@@ -35,7 +35,7 @@ case $J in
     echo "::group::step 2"; x -e MODES="$M" -e B=/w/bin -e WK=/w/step2 -e SRC=/scripts/src ctr bash /scripts/step2.sh > $W/out/step2.log 2>&1; tail -3 $W/out/step2.log; echo "::endgroup::"
     echo "::group::A4"; x -e B=/w/bin -e D=/w/a4/jest16 -e MODES_RUNS="$MR" ctr bash /scripts/a4-jest.sh > $W/out/a4.log 2>&1; cat $W/out/a4.log | tail -12; echo "::endgroup::"
     echo "::group::probes"; x -e MODES="$(echo $M | tr ' ' ,)" -e B=/w/bin -e OUT=/w/out/probes -e WORKD=/w/gb -e EXTRA= ctr bash /scripts/probes-in.sh; echo "::endgroup::"
-    echo "::group::step 1"; x -e SHA=$S2 ctr bash /scripts/step1-in.sh; echo "::endgroup::"
+    echo "::group::step 1"; x -e SHA=$S2 -e CTRL_SHA=$([ $ARCH = aarch64 ] && echo $S1) ctr bash /scripts/step1-in.sh; echo "::endgroup::"
     ;;
   e1-cases|e3-cases|e1-bs|e3-bs)
     start ctr $IMG
