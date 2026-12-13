@@ -30,12 +30,13 @@ for spec in "$@"; do
   cd /work
 done
 cd /work
+ulimit -c 0   # crashing children otherwise dump core and take ~6 s each (first arm attempt)
 for w in untracked $builds; do
   W=; [ $w = untracked ] || W="/work/bin/$w -o /dev/null"
   for th in main thread; do
     echo "$w $($W $S copy $th 16384 2>/dev/null | grep '^copy')" | tee -a "$O/spawnstk.txt"
     for mode in popen realfa; do
-      t0=$(date +%s); r=$($W $S $mode $th $N 2>"$O/err-$w-$mode-$th.txt" | grep -E '^(popen|realfa) ')
+      t0=$(date +%s); r=$(timeout 1200 $W $S $mode $th $N 2>"$O/err-$w-$mode-$th.txt" | grep -E '^(popen|realfa) ')
       echo "$w $r $(( $(date +%s) - t0 ))s" | tee -a "$O/spawnstk.txt"
     done
   done
