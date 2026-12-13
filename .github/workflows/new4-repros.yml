@@ -86,6 +86,8 @@ jobs:
       - name: b8 (musl posix_spawn child, node:24-alpine)
         if: startsWith(matrix.item, 'b8')
         run: |
+          cat /proc/sys/kernel/core_pattern >> ~/out/machine.txt
+          echo core | sudo tee /proc/sys/kernel/core_pattern   # a pipe pattern ignores RLIMIT_CORE 0; a file pattern honours it
           docker run --rm -v "$PWD:/r:ro" -v "$HOME/out:/out" node:24-alpine sh /r/new4r/b8-in.sh \
             b8-$(uname -m) ${{ inputs.n }} new4=$NEW4:release new3=$NEW3:release main=$MAIN:release 2>&1 | tee ~/out/b8.log
           sudo chown -R "$(id -u)" ~/out
