@@ -59,6 +59,8 @@ if has b6chk; then
     echo "[$p][$m][$i] $(echo "$o" | tr '\n' ' ' | cut -c1-240)" | tee -a $O/b6chk/b6chk.txt
   done; done; done
   unset TMPDIR
+  bash $R/gate4/rustalt.sh $HOME/rustalt "new4=$BIN/fspy-cli-new4 new3=$BIN/fspy-cli-new3 main=$BIN/fspy-cli-main" > $O/b6chk/rustalt.txt 2>&1
+  cat $O/b6chk/rustalt.txt
 fi
 if has gateb; then
   export GATEB_BIN=$SLOT GATEB_WORK=$HOME/gb GATEB_OUT=$O/gateb MODES=untracked,main,new1,new2 ONLY="$ONLY" PERPR=none
