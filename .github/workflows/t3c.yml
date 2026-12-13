@@ -1,0 +1,111 @@
+name: t3c
+# Round 2 P4 extension: t3code's cached test tasks (`pnpm test:cached`, scripts/lib/cached-tests.ts) with the preview
+# vite-plus build, local task cache only (no remote cache URL, no credentials). Four runs per lane: cold, unchanged,
+# one test file edited, one shared source file edited. Repo code is untrusted: no token is persisted, no secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      archs:
+        description: comma list of x64, arm64
+        default: x64,arm64
+      server_shards:
+        description: apps/server shards (vitest sequencer, as in t3code's CI)
+        default: "4"
+      packages_lane:
+        description: also run every test under packages/ as one lane
+        default: "true"
+      shared_file:
+        description: source file edited before run 4
+        default: packages/shared/src/usageMerge.ts
+      version:
+        description: preview vite-plus version
+        default: 0.0.0-commit.30d9196d72264e125a9e0c0f9ae45c9e80fc9f09
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-24.04
+    outputs:
+      include: ${{ steps.m.outputs.include }}
+    steps:
+      - id: m
+        env:
+          ARCHS: ${{ inputs.archs }}
+          N: ${{ inputs.server_shards }}
+          PKG: ${{ inputs.packages_lane }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          runner = {"x64": "ubuntu-24.04", "arm64": "ubuntu-24.04-arm"}
+          n = int(os.environ["N"])
+          inc = []
+          for arch in [x.strip() for x in os.environ["ARCHS"].split(",") if x.strip()]:
+              for i in range(1, n + 1):
+                  inc.append({"arch": arch, "runner": runner[arch], "lane": f"server-{i}",
+                              "args": f"--shard {i}/{n} --uncached apps/server/integration/transferBudgetV2.integration.test.ts apps/server"})
+              if os.environ["PKG"] == "true":
+                  inc.append({"arch": arch, "runner": runner[arch], "lane": "packages", "args": "packages"})
+          print("include=" + json.dumps(inc))
+          PY
+  run:
+    needs: matrix
+    name: ${{ matrix.arch }} ${{ matrix.lane }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.matrix.outputs.include) }}
+    env:
+      WORK: /home/runner/t3code
+      OUT: /home/runner/t3c-out/${{ matrix.arch }}-${{ matrix.lane }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: system packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libsecret-1-dev pkg-config python3-yaml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - name: tools
+        run: |
+          npm install -g pnpm@12.14.0
+          git config --global user.name p4
+          git config --global user.email p4@example.invalid
+          git config --global init.defaultBranch main
+          mkdir -p "$OUT"
+          { uname -a; lscpu | head -20; nproc; free -g; df -h "$HOME"; node --version; pnpm --version; } > "$OUT/host.txt" 2>&1
+      - name: clone and preview install
+        run: python3 -I t3c/t3c.py --prep-only --work "$WORK" --out "$OUT" --version "$VERSION" --lane x --shared-file x x
+      - name: chromium (as t3code's CI)
+        run: |
+          cd "$WORK"
+          node apps/server/node_modules/playwright-core/cli.js install --only-shell chromium > "$OUT/chromium.log" 2>&1
+          browser=$(find "$HOME/.cache/ms-playwright" -name chrome-headless-shell -type f -print -quit)
+          if ldd "$browser" | grep '=> not found'; then
+            node apps/server/node_modules/playwright-core/cli.js install-deps chromium >> "$OUT/chromium.log" 2>&1
+          fi
+      - name: runs
+        timeout-minutes: 300
+        env:
+          ARGS: ${{ matrix.args }}
+          SHARED: ${{ inputs.shared_file }}
+        run: |
+          # shellcheck disable=SC2086
+          python3 -I t3c/t3c.py --skip-install --work "$WORK" --out "$OUT" --version "$VERSION" \
+            --lane "${{ matrix.arch }}-${{ matrix.lane }}" --shared-file "$SHARED" --concurrency 4 $ARGS
+      - name: pack
+        if: always()
+        run: |
+          df -h "$HOME" > "$OUT/df-end.txt" || true
+          tar -C /home/runner -czf "t3c-${{ matrix.arch }}-${{ matrix.lane }}.tgz" t3c-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t3c-${{ matrix.arch }}-${{ matrix.lane }}
+          path: t3c-${{ matrix.arch }}-${{ matrix.lane }}.tgz
