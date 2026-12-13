@@ -1,6 +1,7 @@
 #!/bin/bash
 # harness-case.sh SLUG CASE MODES : round 2's harness2 (lane.py prep + case) for one corpus case (A3 boardsesh, A7 palot).
 # Binaries per the NEW3 re-check mapping: fspy-cli-new1 = NEW2, fspy-cli-new2 = NEW3, fspy-cli-main = main.
+# Options go before the subcommand: Python 3.12 argparse leaves `rest` empty when they sit between `cmd` and the positionals.
 # Env: GATEA_BIN (holds fspy-cli-new3/new2/main), REPO_ROOT (checkout of this repo), OUT.
 set -u
 SL=$1; CASE=$2; MODES=$3
@@ -19,10 +20,10 @@ echo '{"env": "x86", "arch": "x86_64", "lanes": {}, "min_free_gb": 8, "prune_bel
 umask 022
 mkdir -p /tmp/opencode && chmod 755 /tmp/opencode
 echo "prep start $(date -u +%T)"
-python3 -I $EXP/harness/lane.py prep --lane gA "$SL" > "$OUT/prep.log" 2>&1; echo "prep rc=$? $(date -u +%T)"
+python3 -I $EXP/harness/lane.py --lane gA prep "$SL" > "$OUT/prep.log" 2>&1; echo "prep rc=$? $(date -u +%T)"
 tail -5 "$OUT/prep.log" | cut -c1-300
 echo "case start $(date -u +%T) load=$(cut -d' ' -f1-3 /proc/loadavg) mem=$(free -g | awk '/Mem/{print $7}')G avail"
-python3 -I $EXP/harness/lane.py case --lane gA --cpus 0-3 "$SL" "$CASE" --modes "$MODES" > "$OUT/case.log" 2>&1
+python3 -I $EXP/harness/lane.py --lane gA --cpus 0-3 --modes "$MODES" case "$SL" "$CASE" > "$OUT/case.log" 2>&1
 echo "case rc=$? $(date -u +%T)"
 D=$EXP/results/$SL/$CASE
 python3 -I "$(dirname "$0")/runs-summary.py" $D/runs.json $D
