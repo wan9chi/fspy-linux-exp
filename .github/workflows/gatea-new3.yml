@@ -1,0 +1,81 @@
+name: gatea-new3
+# Round 2 NEW3 re-check: Gate A items on GitHub-hosted runners (x86-64; E5 = A1/A4 on ubuntu-24.04-arm).
+# Scripts: gatea/ (GitHub Actions port of the codespace Gate A scripts). Builds: new3 (fb9b87d8), new2, new1, main.
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: JSON list of items (small = A1 A8 A11 A12 A9; a4; a3 = boardsesh; a7 = palot; e5 = arm A1/A4)
+        default: '["small", "a4", "a3", "a7", "e5"]'
+      max_parallel:
+        description: concurrent jobs
+        default: "2"
+      smoke:
+        description: non-empty = the small item runs only A1 (workflow smoke test)
+        default: ""
+permissions:
+  contents: read
+env:
+  BUILDS: >-
+    new3:fb9b87d83d2c9b07dfba21b544e47ce1a172a232
+    new2:03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a
+    new1:e6699521c2086da746873920fa4ae76314a8cd18
+    main:1e28c75721325705e335429105bed172d667b0cb
+jobs:
+  item:
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.max_parallel) }}
+      matrix:
+        item: ${{ fromJSON(inputs.items) }}
+    runs-on: ${{ matrix.item == 'e5' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: ~/fspy-bin
+          key: gatea-fspy-cli-v1-${{ runner.arch }}-fb9b87d8-03fbfbff-e6699521-1e28c757
+          restore-keys: gateb-fspy-cli-v2-${{ runner.arch }}-
+      - name: build fspy-cli (missing builds only)
+        run: bash gateb/build-fspy.sh ~/fspy-bin $BUILDS
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: tools
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq gcc strace bc file psmisc procps acl >/dev/null
+      - name: run ${{ matrix.item }}
+        env:
+          ITEM: ${{ matrix.item }}
+          SMOKE: ${{ inputs.smoke }}
+        run: |
+          set -u
+          export GATEA_BIN=$HOME/fspy-bin GATEA_WORK=$HOME/gA OUT=$HOME/out/gatea-$ITEM REPO_ROOT=$PWD
+          mkdir -p "$OUT"
+          { uname -a; lscpu | grep -E 'Model name|Flags|^CPU\(s\)'; free -g | head -2; LD_SHOW_AUXV=1 /bin/true | grep MINSIGSTKSZ; ldd --version | head -1; node --version
+            cat ~/fspy-bin/BUILDS-all.txt; sha256sum ~/fspy-bin/fspy-cli-*; } > "$OUT/machine.txt" 2>&1
+          case $ITEM in
+            small)
+              bash gatea/a1.sh 2>&1 | tee "$OUT/a1.txt"
+              if [ -z "$SMOKE" ]; then
+                for s in a8 a11 a12; do bash gatea/$s.sh > "$OUT/$s.txt" 2>&1; done
+                bash gatea/a9-setup.sh > "$OUT/a9-setup.txt" 2>&1
+                bash gatea/a9.sh > "$OUT/a9.txt" 2>&1
+                cp "$GATEA_WORK/a9/pw-install.log" "$OUT/" 2>/dev/null || true
+              fi ;;
+            a4) bash gatea/a4.sh > "$OUT/a4.txt" 2>&1 ;;
+            a3) bash gatea/harness-case.sh boardsesh__boardsesh c1-typecheck new2_1,untracked_1,new2_2,new1_1,new2_3 > "$OUT/a3.txt" 2>&1 ;;
+            a7) bash gatea/harness-case.sh ItsWendell__palot c2-test new2_1,untracked_1,new2_2,new1_1,new2_3 > "$OUT/a7.txt" 2>&1 ;;
+            e5) bash gatea/e5.sh > "$OUT/e5.txt" 2>&1 ;;
+          esac
+          tail -40 "$OUT"/*.txt | cut -c1-300
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gatea-${{ matrix.item }}
+          path: ~/out

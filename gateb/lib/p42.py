@@ -371,8 +371,9 @@ class OddPaths(Probe):
         v, note = judge_keys(self.compare, obs, base)
         if v != "PASS":
             return v, note
-        if mode in ("new2", "pr13", "pr14", "pr15"):
-            ref = (allr.get("new1") or [None])[0]
+        if mode in ("new2", "new3", "pr13", "pr14", "pr15"):
+            # NEW3 re-check: NEW3 is compared with NEW2 when NEW2 ran, else with NEW1
+            ref = ((allr.get("new2") if mode == "new3" else None) or allr.get("new1") or [None])[0]
             if not ref:
                 return "PASS", "no NEW1 run to compare the access set with"
             eq, n = set_cmp(ref, obs)

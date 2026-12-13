@@ -260,6 +260,45 @@ class Fork500(Probe):
                                                   obs.get("child_peak"))
 
 
+class BlockSig(Probe):
+    """NEW3 re-check: threads that block every signal and then trap (#1117 lends them an alternate stack)."""
+    section = "4.1"
+    why = "#1117: a thread blocking every signal is lent a runtime alternate stack when it traps"
+    rule = "exit 0, every thread's trapped open/read worked; peak maps <= untracked x 1.5 + 200 (criterion 10); RSS recorded"
+    timeout = 300
+
+    def __init__(self, n):
+        self.n = n
+        self.name = "blocksig-threads%d" % n
+
+    def prepare(self, ctx):
+        self.bin = ctx.build_c("blocksig-threads", "blocksig-threads.c")
+
+    def run(self, ctx, mode, i, rd):
+        data = os.path.join(rd, "data.txt")
+        with open(data, "w") as f:
+            f.write("blocksig data\n")
+        r = ctx.run([self.bin, str(self.n), data], mode, rd, timeout=self.timeout)
+        d = kv(r.out)
+        num = lambda k: int(d[k]) if k in d else None
+        return {"status": r.status, "threads": d.get("threads"), "ok": d.get("ok"), "maps": num("maps"),
+                "maps_after": num("maps_after"), "rss_kb": num("rss_kb"), "hwm_kb": num("hwm_kb"), "elapsed": r.elapsed,
+                "err_tail": tail(r.err, 300)}
+
+    def judge(self, ctx, mode, obs, base, allr):
+        v, note = judge_keys(("status", "threads", "ok"), obs, base)
+        if v != "PASS":
+            return v, note
+        if not maps_ok(obs["maps"], base["maps"]):
+            return "FAIL", "maps peak %s > untracked %s x 1.5 + 200" % (obs["maps"], base["maps"])
+        return "PASS", "maps %s (untracked %s, bound %d), RSS %s kB (untracked %s)" % (
+            obs["maps"], base["maps"], int(base["maps"] * 1.5 + 200), obs["rss_kb"], base["rss_kb"])
+
+    def brief(self, obs):
+        return "%s ok %s/%s, maps %s after %s, rss %s kB" % (obs.get("status"), obs.get("ok"), obs.get("threads"),
+                                                         obs.get("maps"), obs.get("maps_after"), obs.get("rss_kb"))
+
+
 class D4Simple(SimpleProbe):
     """Output differences with the same exit are D4 (listed limits); crashes or exit changes fail."""
 
@@ -380,4 +419,4 @@ class Dotnet(D4Simple):
 
 
 PROBES = [RustOverflow("main"), RustOverflow("thread"), GoBurn(), Esbuild(), Tsgo(), Asan("clean"), Asan("overflow"),
-          Churn(), Race(), Fork500(), VforkSas(), NestedSas(), Boehm(), Dotnet()]
+          Churn(), Race(), Fork500(), BlockSig(64), BlockSig(512), VforkSas(), NestedSas(), Boehm(), Dotnet()]

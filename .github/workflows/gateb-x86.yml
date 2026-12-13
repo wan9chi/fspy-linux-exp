@@ -33,6 +33,7 @@ env:
     pr13:500351f348a326082b20af5b694011121e4a1b91
     pr14:872cb6203712ed0672a300f7ce390a7fe1ad3b45
     pr15:a19441adc13c5a55c67ca02aab58a67cac227e40
+    new3:fb9b87d83d2c9b07dfba21b544e47ce1a172a232
 jobs:
   # One job per runner (build + probes): the account's concurrent-job slots are shared with the round's sweep.
   gateb:
@@ -50,29 +51,10 @@ jobs:
         id: cache
         with:
           path: ~/fspy-bin
-          key: gateb-fspy-cli-v1-${{ runner.arch }}-03fbfbff-e6699521-1e28c757-500351f3-872cb620-a19441ad
-      - name: build fspy-cli (one shared target dir; each commit fetched at its SHA)
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          command -v rustup >/dev/null || { curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none; }
-          export PATH="$HOME/.cargo/bin:$PATH" CARGO_TARGET_DIR="$HOME/fspy-target"
-          mkdir -p ~/fspy-bin
-          git init -q ~/src
-          for pair in $BUILDS; do
-            name=${pair%%:*}; sha=${pair#*:}
-            git -C ~/src fetch -q --depth 1 https://github.com/voidzero-dev/vite-task.git "$sha"
-            git -C ~/src checkout -q -f FETCH_HEAD
-            git -C ~/src clean -qfdx
-            test "$(git -C ~/src rev-parse HEAD)" = "$sha"
-            ( cd ~/src
-              rustup show active-toolchain > /dev/null 2>&1 || rustup toolchain install   # reads rust-toolchain.toml
-              rustup target add "$(uname -m)-unknown-linux-musl"
-              t0=$(date +%s)
-              cargo build -q --release -p fspy --example cli
-              cp "$CARGO_TARGET_DIR/release/examples/cli" ~/fspy-bin/fspy-cli-$name
-              echo "$name $sha $(uname -m) $(sha256sum ~/fspy-bin/fspy-cli-$name | cut -c1-16) $(rustc --version) built in $(( $(date +%s) - t0 ))s" | tee -a ~/fspy-bin/BUILDS-all.txt )
-          done
+          key: gateb-fspy-cli-v2-${{ runner.arch }}-03fbfbff-e6699521-1e28c757-500351f3-872cb620-a19441ad-fb9b87d8
+          restore-keys: gateb-fspy-cli-v1-${{ runner.arch }}-03fbfbff-e6699521-1e28c757-500351f3-872cb620-a19441ad
+      - name: build fspy-cli (missing builds only; one shared target dir)
+        run: bash gateb/build-fspy.sh ~/fspy-bin $BUILDS
       - uses: actions/setup-node@v4
         with:
           node-version: 24

@@ -58,7 +58,8 @@ print(",".join(sorted(bad)))
 PY
 )
 echo "NEW2 FAIL/ERROR probes: ${failing:-none}" | tee -a "$M"
-list=$(printf '%s\n%s\n' "${PERPR-}" "$failing" | tr ',' '\n' | grep -v '^$' | sort -u | paste -sd, -)
+[ "${PERPR-}" = none ] && failing=""  # NEW3 re-check: no per-PR pass
+list=$(printf '%s\n%s\n' "${PERPR/#none/}" "$failing" | tr ',' '\n' | grep -v '^$' | sort -u | paste -sd, -)
 if [ -n "$list" ]; then
   t0=$(date +%s)
   pa=(--bin-dir "$GATEB_BIN" --work "$GATEB_WORK/work" --cpus "$CPUS" --repeat-failing 3 --only "$list")

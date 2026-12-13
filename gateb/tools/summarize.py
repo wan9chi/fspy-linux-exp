@@ -40,7 +40,7 @@ def cell(rs, p):
 
 
 def result(pr):
-    n2 = pr.get("new2") or pr.get("*") or []
+    n2 = pr.get(modes[-1]) or pr.get("*") or []
     vs = {r["verdict"] for r in n2}
     for v in ("FAIL", "ERROR", "SKIP", "KNOWN", "D4"):
         if v in vs:
@@ -55,7 +55,7 @@ for name in order:
     s = p.section if p else "?"
     if s != sec:
         sec = s
-        print("\n## §%s\n\n| probe | why | %s | NEW2 result |\n|---|---|%s---|" % (s, " | ".join(modes), "---|" * len(modes)))
+        print("\n## §%s\n\n| probe | why | %s | %s result |\n|---|---|%s---|" % (s, " | ".join(modes), modes[-1], "---|" * len(modes)))
     if "*" in pr:
         print("| %s | %s | %s | %s |" % (name, p.why if p else "", (pr["*"][0]["verdict"] + ": " + pr["*"][0].get("note", "")[:200]).replace("|", "\\|") + " |" * (len(modes) - 1), pr["*"][0]["verdict"]))
         continue

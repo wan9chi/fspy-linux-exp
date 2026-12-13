@@ -359,7 +359,7 @@ def read(path, default=None, binary=False):
 
 
 # ---- judging --------------------------------------------------------------------------------------------------
-TRACKED_NEW = ("new1", "new2", "pr13", "pr14", "pr15")
+TRACKED_NEW = ("new1", "new2", "new3", "pr13", "pr14", "pr15")
 
 
 def judge_keys(keys, obs, base):
