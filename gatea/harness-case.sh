@@ -11,7 +11,7 @@ cp "$GATEA_BIN/fspy-cli-new3" $EXP/bin/fspy-cli-new2
 cp "$GATEA_BIN/fspy-cli-new2" $EXP/bin/fspy-cli-new1
 cp "$GATEA_BIN/fspy-cli-main" $EXP/bin/fspy-cli-main
 chmod +x $EXP/bin/fspy-cli-*
-SKIP_BUILD=1 SKIP_PW_DEPS=1 bash $EXP/harness/setup-machine.sh gha > "$OUT/setup.log" 2>&1; echo "setup rc=$?"
+SKIP_BUILD=1 SKIP_PW_DEPS=1 bash $EXP/harness/setup-machine.sh gha > "$OUT/setup.log" 2>&1; echo "setup rc=$?"; tail -5 "$OUT/setup.log"
 repo=$(echo "$SL" | sed 's/__/\//')
 grep -h "\"repo\": \"$repo\"" $EXP/harness/queues/x86.jsonl | grep -v '"variant"' | head -1 > $EXP/queue.jsonl
 cat $EXP/queue.jsonl | cut -c1-200
@@ -29,5 +29,7 @@ python3 -I "$(dirname "$0")/runs-summary.py" $D/runs.json $D
 for f in $D/*.out; do echo "== $(basename $f): $(grep -aE '^ *(Tests|Test Files|[0-9]+ (pass|fail))' $f | tr -s ' ' | tr '\n' ' ' | cut -c1-300)"; grep -a -E 'linux-install-lifecycle|✗|\(fail\)' $f | head -5; done
 grep -l "Segmentation fault" $D/*.err 2>/dev/null
 grep -h "Killed" $D/*.err 2>/dev/null | head
-mkdir -p "$OUT/case"; cp $D/runs.json "$OUT/case/"; for f in $D/*.err $D/*.out; do tail -c 200000 "$f" > "$OUT/case/$(basename $f)"; done
+shopt -s nullglob
+mkdir -p "$OUT/case"; cp $D/runs.json "$OUT/case/" 2>/dev/null; for f in $D/*.err $D/*.out; do tail -c 200000 "$f" > "$OUT/case/$(basename $f)"; done
+tail -30 "$OUT/case.log" | cut -c1-300
 echo "CASE-DONE"

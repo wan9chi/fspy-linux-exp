@@ -73,7 +73,7 @@ jobs:
             a7) bash gatea/harness-case.sh ItsWendell__palot c2-test new2_1,untracked_1,new2_2,new1_1,new2_3 > "$OUT/a7.txt" 2>&1 ;;
             e5) bash gatea/e5.sh > "$OUT/e5.txt" 2>&1 ;;
           esac
-          tail -40 "$OUT"/*.txt | cut -c1-300
+          for f in "$OUT"/*.txt; do echo "== $f"; tail -n 40 "$f" | cut -c1-300; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
