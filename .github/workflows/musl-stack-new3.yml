@@ -11,6 +11,9 @@ on:
       b7n:
         description: B7 iterations per build
         default: "300"
+      armbuilds:
+        description: arm64 builds (label=SHA-var:profile, SHA-var NEW3 or NEW2)
+        default: "new3-release=NEW3:release new3-debug=NEW3:debug new2-release=NEW2:release"
       jobs:
         description: jobs to run (b8-arm64 b8-x64 b7)
         default: "b8-arm64 b8-x64 b7"
@@ -31,10 +34,12 @@ jobs:
       - name: build and run in node:24-alpine
         env:
           N: ${{ inputs.n }}
+          ARMBUILDS: ${{ inputs.armbuilds }}
         run: |
           mkdir -p "$RUNNER_TEMP/out"
+          builds=$(echo "$ARMBUILDS" | sed "s/=NEW3:/=$NEW3:/g; s/=NEW2:/=$NEW2:/g")
           docker run --rm -v "$PWD/musl-stack:/ms:ro" -v "$RUNNER_TEMP/out:/out" node:24-alpine sh /ms/ci3-in.sh \
-            aarch64 "$N" new3-release=$NEW3:release new3-debug=$NEW3:debug new2-release=$NEW2:release 2>&1 | tee "$RUNNER_TEMP/out/run.log"
+            aarch64 "$N" $builds 2>&1 | tee "$RUNNER_TEMP/out/run.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
