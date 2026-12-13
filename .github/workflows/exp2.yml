@@ -1,6 +1,7 @@
 name: exp2
 # Round 2 differential re-sweep (ROUND-2.md §5): modes untracked, main, new1 (NEW1 e6699521), new2 (NEW2 03fbfbff).
 # builds=new3 (NEW3 re-check): new1 = NEW2 03fbfbff, new2 = NEW3 fb9b87d8 (main unchanged); default r2 is unchanged.
+# builds=new4 (NEW4 re-check): new1 = NEW3 fb9b87d8, new2 = NEW4 5a449ad8. run_timeout / repo_budget_secs set EXP_RUN_TIMEOUT / EXP_REPO_BUDGET.
 # The build job compiles the three fspy-cli binaries for the runner's arch; each run job is one lane over one shard of
 # the queue. Repo code is untrusted: no token is persisted and lanes run with a minimal environment.
 on:
@@ -24,10 +25,16 @@ on:
         description: first queue index for this wave
         default: "0"
       builds:
-        description: 'binary slots: r2 (new1=NEW1, new2=NEW2) or new3 (new1=NEW2, new2=NEW3)'
+        description: 'binary slots: r2 (new1=NEW1, new2=NEW2), new3 (new1=NEW2, new2=NEW3) or new4 (new1=NEW3, new2=NEW4)'
         default: r2
         type: choice
-        options: [r2, new3]
+        options: [r2, new3, new4]
+      run_timeout:
+        description: per-mode timeout in seconds (EXP_RUN_TIMEOUT)
+        default: "1200"
+      repo_budget_secs:
+        description: no new case of a repo starts after this many seconds (EXP_REPO_BUDGET)
+        default: "4500"
 permissions:
   contents: read
 env:
@@ -35,6 +42,7 @@ env:
   NEW1: e6699521c2086da746873920fa4ae76314a8cd18
   MAIN: 1e28c75721325705e335429105bed172d667b0cb
   NEW3: fb9b87d83d2c9b07dfba21b544e47ce1a172a232
+  NEW4: 5a449ad8a2005510ae672eedb297c40a2f83d732
 jobs:
   build:
     runs-on: ${{ inputs.runner }}
@@ -57,13 +65,13 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         run: ONLY_BUILD=1 EXP=$HOME/exp bash harness2/setup-machine.sh gha
       - uses: actions/cache@v4
-        if: inputs.builds == 'new3'
+        if: inputs.builds == 'new3' || inputs.builds == 'new4'
         id: cache3
         with:
           path: ~/exp/bin3
           key: fspy-cli-new3-${{ runner.arch }}-${{ env.NEW3 }}
       - name: build fspy-cli new3
-        if: inputs.builds == 'new3' && steps.cache3.outputs.cache-hit != 'true'
+        if: (inputs.builds == 'new3' || inputs.builds == 'new4') && steps.cache3.outputs.cache-hit != 'true'
         run: |
           set -eu
           mkdir -p ~/exp/bin3 ~/exp/src/new3
@@ -78,6 +86,28 @@ jobs:
           rustup target add "$(uname -m)-unknown-linux-musl"
           CARGO_TARGET_DIR="$HOME/exp/target-new3" cargo build --release -p fspy --example cli
           cp "$HOME/exp/target-new3/release/examples/cli" ~/exp/bin3/fspy-cli-new3
+      - uses: actions/cache@v4
+        if: inputs.builds == 'new4'
+        id: cache4
+        with:
+          path: ~/exp/bin4
+          key: fspy-cli-new4-${{ runner.arch }}-${{ env.NEW4 }}
+      - name: build fspy-cli new4
+        if: inputs.builds == 'new4' && steps.cache4.outputs.cache-hit != 'true'
+        run: |
+          set -eu
+          mkdir -p ~/exp/bin4 ~/exp/src/new4
+          cd ~/exp/src/new4
+          git init -q .
+          git fetch -q --depth 1 https://github.com/voidzero-dev/vite-task.git "$NEW4"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$NEW4"
+          command -v rustup >/dev/null || { curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none; }
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rustup show active-toolchain > /dev/null 2>&1 || rustup toolchain install
+          rustup target add "$(uname -m)-unknown-linux-musl"
+          CARGO_TARGET_DIR="$HOME/exp/target-new4" cargo build --release -p fspy --example cli
+          cp "$HOME/exp/target-new4/release/examples/cli" ~/exp/bin4/fspy-cli-new4
       - name: binary slots
         # separate dir: the cached ~/exp/bin keeps the r2 layout
         run: |
@@ -90,6 +120,13 @@ jobs:
             { grep '^main ' ~/exp/bin/BUILDS.txt
               echo "new1 $NEW2 $(uname -m) $(sha256sum ~/exp/bins-out/fspy-cli-new1 | cut -c1-16) (NEW2)"
               echo "new2 $NEW3 $(uname -m) $(sha256sum ~/exp/bins-out/fspy-cli-new2 | cut -c1-16) (NEW3)"; } > ~/exp/bins-out/BUILDS.txt
+          elif [ "${{ inputs.builds }}" = new4 ]; then
+            cp ~/exp/bin/fspy-cli-main ~/exp/bins-out/fspy-cli-main
+            cp ~/exp/bin3/fspy-cli-new3 ~/exp/bins-out/fspy-cli-new1
+            cp ~/exp/bin4/fspy-cli-new4 ~/exp/bins-out/fspy-cli-new2
+            { grep '^main ' ~/exp/bin/BUILDS.txt
+              echo "new1 $NEW3 $(uname -m) $(sha256sum ~/exp/bins-out/fspy-cli-new1 | cut -c1-16) (NEW3)"
+              echo "new2 $NEW4 $(uname -m) $(sha256sum ~/exp/bins-out/fspy-cli-new2 | cut -c1-16) (NEW4)"; } > ~/exp/bins-out/BUILDS.txt
           else
             cp -a ~/exp/bin/. ~/exp/bins-out/
           fi
@@ -139,6 +176,9 @@ jobs:
       - name: lane
         # bounded below the job timeout so the always() pack/upload steps still run
         timeout-minutes: 335
+        env:
+          EXP_RUN_TIMEOUT: ${{ inputs.run_timeout }}
+          EXP_REPO_BUDGET: ${{ inputs.repo_budget_secs }}
         run: |
           python3 -I ~/exp/harness/lane.py run --lane "$LANE" --cpus 0-1 \
             --shard ${{ matrix.shard }}/${{ inputs.shards }} \
