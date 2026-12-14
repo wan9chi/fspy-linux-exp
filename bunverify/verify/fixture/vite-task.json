@@ -1,0 +1,11 @@
+{
+  "tasks": {
+    "read-node": { "command": "node -e \"console.log(require('fs').readFileSync('data.txt', 'utf8').trim())\"", "cache": true },
+    "read-bun": { "command": "bun -e \"console.log(require('fs').readFileSync('data.txt', 'utf8').trim())\"", "cache": true },
+    "list-node": { "command": "node -e \"console.log(require('fs').readdirSync('dir').sort().join(','))\"", "cache": true },
+    "list-bun": { "command": "bun -e \"console.log(require('fs').readdirSync('dir').sort().join(','))\"", "cache": true },
+    "raw-c": { "command": "./rawsys data.txt dir", "cache": true },
+    "vitest-node": { "command": "node node_modules/vitest/vitest.mjs run", "cache": { "input": [{ "auto": true }, "!node_modules/**"] } },
+    "vitest-bun": { "command": "bun node_modules/vitest/vitest.mjs run", "cache": { "input": [{ "auto": true }, "!node_modules/**"] } }
+  }
+}

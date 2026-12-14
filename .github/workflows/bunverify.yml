@@ -1,0 +1,70 @@
+name: bunverify
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    name: ${{ matrix.ref_name }} (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        ref_name: [main, stack]
+        include:
+          - ref_name: main
+            ref: 5eb62d899d1cf75e400846e4d91ceeb04d2dec6f
+          - ref_name: stack
+            ref: 6d52342c4ccced3ce57e296f9365c7434b23a754
+    runs-on: ${{ matrix.os }}
+    env:
+      VITE_TASK_REF: ${{ matrix.ref_name }} ${{ matrix.ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+
+      - uses: actions/checkout@v4
+        with:
+          repository: voidzero-dev/vite-task
+          ref: ${{ matrix.ref }}
+          path: vite-task
+
+      - name: Install Rust
+        working-directory: vite-task
+        run: |
+          if ! command -v rustup >/dev/null; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+            echo "$HOME/.cargo/bin" >>"$GITHUB_PATH"
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          channel="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)"
+          rustup toolchain install "$channel" --profile minimal \
+            --target x86_64-unknown-none --target aarch64-unknown-none-softfloat
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: vite-task
+          key: ${{ matrix.ref_name }}
+
+      - name: Build vt
+        working-directory: vite-task
+        run: cargo build --locked --bin vt
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Verify
+        run: bash harness/bunverify/verify/run.sh "$GITHUB_WORKSPACE/vite-task/target/debug/vt"
