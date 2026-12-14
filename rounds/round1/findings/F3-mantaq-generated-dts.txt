@@ -1,0 +1,15 @@
+F3 — AndersCan/mantaq c1-ready FLAKY (VM, aarch64) → the case is not repeatable on one checkout
+
+Case: `vp run --no-cache ready` (CI). The first run (untracked, 593 s) passed and left 17 generated `.d.ts` files next to
+sources (apps/docs/src/..., packages/viz/src/..., packages/examples/order/order.d.ts). Every later run — new1, main,
+new2, untracked_r, new_r — failed after ~1.3 s in the first step, `vp check`: "Found formatting issues in 17 files", all
+of them those generated `.d.ts` files. Same failure untracked and under both backends; the harness verdict is FLAKY
+because untracked_r failed too.
+
+Verdict: case state (output of the first run breaks the next run's format check), not caused by the new backend. The
+case gives no backend comparison.
+
+Second instance (VM, 02:20Z): chlbri/new-package c6-rm FLAKY — the task is `pnpm clean --lockfile --yes`, which
+removes node_modules (vp included) and the lockfile. The first run (untracked, 0.18 s) passed; every later run failed
+because `node_modules/.bin/vp` no longer exists (fspy-cli: "could not resolve the full path of program"; untracked_r:
+/usr/bin/time "No such file or directory", rc 127). No backend comparison.

@@ -1,0 +1,543 @@
+env,repo,commit,status,fail,lane,pm,node,vp_version,tier,n_cases
+vm,2234839/silkpulse,442284843f51b3550d0bec21802bbe3ec5974ff4,done,,l2,pnpm,24,vp v0.2.6,1,1
+vm,851-labs/tokenmaxxing,e4355b91f0c06c3a60563849d9d690e40a5b7998,done,,l1,bun,24,vp v1.4.0,1,1
+vm,All-Of-Us-Mods/Moondark,d2542351567fd32d08203feda92f6d5d8225964a,done,,l1,bun,24,VITE+ - The Unified Toolchain for the Web,1,2
+vm,AndersCan/mantaq,c6feb3b4559a9cfe7a9a2ce5dccc6c7630e90597,done,,l2,pnpm,24,vp v1.4.0,1,6
+vm,AndrewIngram/tupl,516b4b17dd92150581e650c65f0807757ba089ae,done,,l3,pnpm,22,vp v0.3.1,1,6
+vm,AnnaSuSu/Cadro,78bce193c8285984f97f58ddcf74a9593bb8cf3e,done,,l2,pnpm,24,vp v1.8.0,1,6
+vm,Chia1104/solyx,6266ecb057a4c518ff1442fc8027daf25b565091,done,,l1,pnpm,24,vp v1.6.0,1,5
+vm,CoKoii/agent-forge,2e7a480b8e4de0a9e8a4e08c43dc635b98412439,done,,l1,pnpm,24,vp v1.2.0,1,3
+vm,Effect-TS/slopcop,48090864b18272182004b44b89ba4a003ffe3281,done,,l2,pnpm,24,vp v0.2.6,1,3
+vm,Effect-TS/website,1427eeb4824c52903227b4f3265ccab4e494bfad,done,,l2,pnpm,24,vp v1.0.0,1,1
+vm,Eric-Song-Nop/codemirror-treesitter,a0d9d2dcf09649cadd75229c43a81311bab4e686,fail,ENV_FAIL:install,l1,bun,24,,1,6
+vm,Fausto95/lucent,2fac459d52b3f9193464a79aadf06604afe2e27f,done,,l2,pnpm,24,vp v0.3.3,1,2
+vm,FliPPeDround/minix,75d7b6cd4ee610870889fe5ca26f70fc259f7340,done,,l3,pnpm,24,vp v0.2.5,1,2
+vm,JunaYa/ddu,d90f04257b109bb25e1d475503edbb13c7cd88a6,done,,l3,pnpm,24,vp v1.1.0,1,6
+vm,K-Mistele/stegosaurus,ccb20c85d70cf4029752276dd1b996ab91a11433,done,,l1,pnpm,24,vp v1.4.0,1,6
+vm,Koutaro-Hanabusa/myslides,4afff2d4b536315d8a4bcabe8e4eaa94a60815b2,done,,l2,bun,24,vp v1.0.0,1,6
+vm,Michael-Obele/svelte-motion,0bacc28edfeab0662b0ceb50ad4b2fb9af5b3787,done,,l3,bun,24,vp v1.4.0,1,6
+vm,Moltenship/time,716049050d57aa7ac007a2e50864a756a57781e5,done,,l1,pnpm,24,vp v1.4.0,1,4
+vm,Mr-Dark-debug/Moonfold,5f076301e420630638ce37977e4ec04cad498d59,done,,l3,pnpm,24,vp v1.4.0,1,6
+vm,Muatasim-Aswad/job-tracker,295e6eaf523c01eefb6f12271e9fd04de67c64f2,done,,l3,pnpm,24,vp v1.5.0,1,6
+vm,Ngineer101/turbodiff,668bded1bdee7c153355a77a4b98ccfea2c01fde,done,,l2,pnpm,24,vp v0.2.8,1,1
+vm,Phoenixmatrix/timelines,1cb2c6fb659af593c528bef639bb479018314c37,done,,l3,pnpm,24,vp v1.0.0-rc.0,1,1
+vm,PluxelJS/pluxel,bca0610a58e290cfc985028f515f3047a3828578,done,,l3,pnpm,24,vp v1.4.0,1,6
+vm,ScoreSaber/encore,8d052e2a4ae697a357aa8b31b8580af1d7cb7ef6,done,,l1,pnpm,24,vp v0.2.8,1,3
+vm,Sdju/projector,2507350f236ca677718311496b6862a952caf3b2,fail,ENV_FAIL:install,l1,pnpm,24,,1,6
+vm,SegaraRai/fetchlet,9fd8cbd6c4c78955b889a05b369d890727fa14d9,done,,l1,pnpm,24,vp v1.7.0,1,6
+vm,SegaraRai/fraci,8da612783259cab8f13f3a6330d91a8621f620a4,done,,l1,pnpm,24,vp v0.2.6,1,6
+vm,SegaraRai/lingui-for,5b0c94f241435f5879999190eb9f508b5e723b94,done,,l1,pnpm,24,vp v1.6.0,1,6
+vm,SegaraRai/stillwind,e41ecf72e614d49115ced1c1cc325458d6c06728,done,,l2,pnpm,24,vp v1.8.0,1,6
+vm,Self-Engine/self-engine,109fceea47510c6c0bd45a08b843e574d477ff2f,fail,ENV_FAIL:clone,l1,,,,1,0
+vm,Specy/asm-editor,8c8f649b9157736673487cf551aae9a507bcbb9b,done,,l3,pnpm,24,vp v1.4.0,1,6
+vm,Tencent/cherry-markdown,4155c2a00e9033e5904bce2c081274de935fffd9,done,,l2,yarn-berry,24,vp v1.4.0,1,6
+vm,ThinkEx-OSS/thinkex,14150c28ca83832e43588f190481032bd6bd2740,done,,l3,pnpm,24,vp v0.2.9,1,4
+vm,Thisisjuke/skills-benchmark,4bc771b2b817c59934e3ecfb6ff78c15129a06d6,done,,l1,pnpm,24,vp v0.3.0,1,6
+vm,Threadlines/threadlines,45d293bf356e746e0bc59f3343fcf00a7b99ad4f,done,,l3,pnpm,24,vp v1.4.0,1,6
+vm,TypeCellOS/BlockNote,8b3c94ec557ee8997348481cfb38082d334ff14f,done,,l1,pnpm,24,vp v1.7.0,1,6
+vm,Vaalley/pokemouille,03acad4af170b5006cbbfc4724ad99d9f4d7cadc,done,,l2,pnpm,24,vp v1.8.0,1,3
+vm,Vulcio/Oneverse,86113b2e267e053b8555a0adcb0c0205760c6b30,done,,l2,pnpm,24,vp v1.0.0,1,5
+vm,WatsonC-hub/sensor_admin,43cf0d1fa5d272984e249820916a0cf95c0ad343,done,,l2,npm,24,vp v1.0.0,1,6
+vm,Zhangdroid/drever,502eff05d9b629370b51ee03cafceb571562e3c2,done,,l3,pnpm,24,vp v0.2.5,1,6
+vm,adihex/agentx,bcac21d384c4b2a640f94da604d4c6c79884cb0e,done,,l3,pnpm,24,vp v0.2.1,1,2
+vm,agritheory/stonecrop,2b4de1f55684f6d33f110913ece516c9f357ebaa,done,,l1,pnpm,24,vp v1.4.0,1,6
+vm,aletheics/zeno,2acb419f099b683aa1544d352419b4277174b6d7,done,,l3,pnpm,24,vp v0.2.4,1,6
+vm,alexgaudon/tallyo,e957a1a497c842485b94baabfb0bf9f33b0f0e44,done,,l3,npm,24,vp v1.7.0,1,6
+vm,allure-framework/allure-js,f540754593009169a48c934c5e5b1698c5972440,done,,l2,yarn-berry,24,vp v1.7.0,1,6
+vm,allure-framework/allure3,9b1c39b818f60686f027eaa4511f1f08a18f5278,done,,l2,yarn-berry,24,vp v1.3.0,1,1
+vm,antdv-next/vue-vapor-component,460e80d80cb0c7423750a6d9b9fe2bb116f61f10,done,,l1,pnpm,24,vp v1.4.0,1,1
+vm,areal-project/AReaL-Harness,d857ab2c0cfe3b951be82cc4eb5ddb11330ab25d,done,ENV_FAIL:no-vp,l2,npm,24,vp v1.4.0,1,6
+vm,awaiden/dialex,1963abce0cef1998cda2e9ff43d8fc12c62e1d67,done,,l3,bun,24,vp v1.1.0,1,3
+vm,aybinv7/capubridge,c07410707b4677a4e3f6c1c9abefcdb41508fc1a,done,,l1,pnpm,24,vp v0.0.0,1,6
+vm,aybinv7/capuchoo,a26c97410cc47cbc2a6a4611d86dab3f61738fa9,done,,l3,pnpm,24,vp v0.2.9,1,5
+vm,bdbch/inksane,4d27b97e537dd0413e60a14ee825074969e52cbc,done,,l2,pnpm,24,vp v0.2.9,1,3
+vm,besscroft/etf,aa5266114b3de30164b7874673443a264348d581,done,,l1,pnpm,24,vp v0.2.5,1,3
+vm,boardsesh/boardsesh,d78d5dd4e26f9abd2be5637c997a6796c8f857da,done,,l3,pnpm,22,vp v1.6.0,1,6
+vm,boburning/portcove,63bd33011b15d23e3be8229de2bbe579118c0638,fail,ENV_FAIL:install,l1,pnpm,24,,1,6
+vm,boringContributor/inb.sh,877766a48560a93d83a946acc8b4f38e958a791b,done,,l2,pnpm,24,vp v1.0.0,1,2
+vm,botiverse/raft-design,a01ba4a28b40a0185f51adc158de5a3ad4481d84,done,,l1,pnpm,24,vp v1.6.0,1,6
+vm,braintree/braintree-web,9672fcf9dcd6100b74ca863e8691bb7bfc019dc6,done,,l2,npm,24,vp v0.2.4,1,3
+vm,braintrustdata/braintrust-sdk-javascript,3dce425ca2c6f4325f073abe38e42d759d62b3da,done,,l2,pnpm,24,vp v1.1.0,1,6
+vm,brandhaug/b2b-saas-starter,f9053a4022a4c4b70527552015107bd6cb83e8e8,done,,l2,pnpm,24,vp v1.7.0,1,6
+vm,buildlucid/lucid-client,accfff3888b0ae10b993a055f0c382f4bceae224,done,,l2,npm,24,vp v1.7.0,1,3
+vm,bulebrainbrand/bloxdjs,b353f0151e7058b356d3e62ee4aadfdf32ed957f,fail,ENV_SKIP:no-cases,l2,pnpm,24,,1,0
+vm,cabinet-fe/ultra-ui,e3da186b66e9f79a70dd9d2a5019cab74b047be1,done,,l2,bun,24,vp v1.8.0,1,3
+vm,cascivo/cascivo,85337616e58afa86b0a64dda0484432d7bd834b6,done,,l1,pnpm,24,vp v1.0.0,1,6
+vm,chenxin-yan/crust,eee5648ebd33769c091dad20813ce51a05495b6a,done,,l2,pnpm,24,vp v1.7.0,1,6
+vm,chlbri/app,9c1e8e872f90ea966194f53ecedaf51f63028f59,fail,ENV_FAIL:install,l2,pnpm,24,,1,6
+vm,chlbri/new-package,1ad6e15f1444926c3b8c6dc5339578dd2ea090cc,done,,l3,pnpm,24,vp v1.7.0,1,6
+vm,cloudflare/cloudflare-os,d1c2c5b94b0985a22250a68f1049d28b028ef7e0,done,,l1,pnpm,24,vp v1.5.1,1,6
+vm,cloudflare/cloudflare-os-workshop,7478a241b84c054d1aadb39493a9944f8752c05f,done,,l3,pnpm,24,vp v0.2.9,1,2
+vm,cloudflare/kumo,2217abe5963665947dcdb4836148bee6a7d6f4d8,done,,l2,pnpm,24,vp v0.3.1,1,6
+vm,cloudflare/sandbox-sdk,61cac81b53334b314e4a4daf04486b9cee9b65c2,done,,l3,npm,24,vp v1.4.0,1,6
+vm,cloudflare/vinext,eb205cb37567659050200a8f3822e7b0aac72c19,done,,l3,pnpm,24,vp v1.7.0,1,6
+vm,commerce-klaus/commerce-klaus,55b529590bb278ad2ece69f93250eea9a0381a7b,fail,ENV_FAIL:install,l1,pnpm,24,,1,5
+vm,csslit/csslit,331369ee677bc8e9434bbf0302d088e907649926,fail,ENV_FAIL:install,l2,npm,24,,1,2
+vm,danestves/outlayr,ef23ed1b80d6215129654e0e134ba8a3f1bd1461,fail,ENV_FAIL:install,l1,pnpm,22,,1,5
+vm,danieljvdm/effect-cf,28f1ee52feaba49cfdf220730eb73b5aaca4d265,done,,l2,bun,24,vp v1.4.0,1,6
+vm,deathemperor/infinitus,4a03ab116ec28b9cd30911967fda5704a7043778,done,,l1,pnpm,24,vp v1.8.0,1,6
+vm,deltabox-studio/toolchain,c6068a3053b5835501acc060219a9a61ceb95ded,done,,l3,yarn-berry,24,vp v1.2.0,1,6
+vm,dimaggi-ai/d4research,779a2d6e8ecb3433cc47e713778fd8bc9e641b02,done,,l2,pnpm,24,vp v1.4.0,1,6
+vm,dineug/erd-editor,5ac4bef4c0348cef46ca424637a234aedd33a412,done,,l2,pnpm,22,vp v1.0.0,1,6
+vm,discordkit/discordkit,b688d63acfb240a71e94986cdd41a52bfc95bc56,done,,l1,yarn-berry,24,vp v1.6.0,1,6
+vm,dmmulroy/cf-twitch,453f60615aed59462979cf0d8ad342a1b75e4fa0,done,,l1,pnpm,24,vp v1.6.0,1,1
+vm,dmmulroy/cf-workflow-pool,73e0f2f5d3b72d85a17384638716c4b0490e16aa,done,,l2,pnpm,24,vp v1.1.0,1,5
+vm,dmmulroy/overseer,9810d13bb930144ba92a00bc99401fcb886cb8e7,done,,l1,pnpm,24,vp v0.3.0,1,6
+vm,dmmulroy/shaledb,fc9b7bbd06c188eec5aaef24386ab1184e414517,done,,l3,pnpm,24,vp v1.2.0,1,2
+vm,dr1tch/grove,467abca37cb0763e6da4d3d629788bafd0f19eea,done,,l3,pnpm,22,vp v1.6.0,1,3
+vm,eersnington/sideffect,24d2e93d11d6b8de07c5a15823017850ade82896,done,,l1,bun,24,vp v0.2.2,1,3
+vm,evcc-io/evcc,e206e7201863beb95ef9886fedcece8a5388ac70,done,,l1,npm,24,vp v1.3.0,1,4
+vm,fguitton/vscode-gedcom,5244259d2d4f2610137fa08f0d532dc5e54e74cf,done,,l2,npm,24,vp v0.2.9,1,3
+vm,fossamagna/react-router-amplify,8458a5aa5a7f1901ed761004c5b7ecf141189cbd,done,,l1,pnpm,24,vp v1.3.0,1,2
+vm,frontsail-ai/aspicio,e99fd6dc8ef5ffa963fee2b47f6e2a1ecc98b515,done,,l1,bun,24,vp v1.7.0,1,3
+vm,gabrielhamel/event-flow,c9e4c16fac54cc693f43efda1b3367a02a8e2b1e,done,,l3,pnpm,24,vp v0.2.1,1,1
+vm,gajus/zod-compiler,523bad3bae98ded8cd84fe89022769f4ee0b968f,done,,l3,pnpm,24,vp v0.2.6,1,4
+vm,gerejedetu/apollon-scrobbler,3b44ea023ffe8874de35b5399d273ed406d22714,fail,ENV_FAIL:install,l3,pnpm,24,,1,1
+vm,goat-si/goat,ef346cef7d764a57c9ad35b2e408eb655c809fda,done,,l2,pnpm,24,vp v1.4.0,1,6
+vm,halo-dev/halo,ea3de627753c61b1bc2d2a98384438372bae5ce2,done,,l1,pnpm,24,vp v1.5.1,1,6
+vm,hamedniroomand/nuxt-layerscope,7f94b68f0d016cf61dadec1a31df38a5473c074b,done,,l3,pnpm,24,vp v1.7.0,1,6
+vm,hehehai/x-hiring,26b22ecf9d4c487008c0a677773bbafa7db60a78,done,,l3,pnpm,24,vp v0.2.9,1,3
+vm,howmanysmall/web-template,3ee7ff72df257279d4b0ee5892bf047fada7bc9d,done,,l3,pnpm,24,vp v1.5.0,1,6
+vm,hyfdev/rsvite,3ab9f509af97ee43a53f604e58d6b25b9d8ad332,done,,l3,pnpm,24,vp v0.2.8,1,1
+vm,ian-pascoe/pi-extensions,b6b0d71b287a4cc10a09b5c4a4eafe75665c4100,done,,l3,pnpm,24,vp v1.7.0,1,6
+vm,is3a-org/site,f8c0e2c528b95eaa76bc98cf97405a53b01c2753,done,,l3,pnpm,24,vp v1.4.0,1,6
+vm,jamiedavenport/stet,206d0b912aa8ed4ceeff65a584f0e3f643f2ff6e,done,,l1,pnpm,24,vp v0.2.2,1,6
+vm,jeffnyman/quendor,1a53a4d08046d0e3b37ea35827c4e39f4d21d57a,done,,l1,pnpm,24,vp v0.2.5,1,3
+vm,jsnanigans/blac,3801f7017c11a0b59020107b30e59e2b5330060d,done,,l3,pnpm,24,vp v0.1.24,1,6
+vm,junyudev/nodex,ee17249cef149243f6cb9178dabf1c3b9c226fbb,done,,l2,pnpm,24,vp v1.4.0,1,6
+vm,kchobantonov/jsonforms-react-renderers,38400d98453a840e3f1f5f0a730fd9b83d21e178,done,,l1,pnpm,22,vp v1.3.0,1,6
+vm,kenn-io/forge,c5d336c859205325985b2e4bae861aaa7d30bdf4,done,,l3,bun,24,vp v1.5.0,1,1
+vm,klapacz/manotes,62fc055b001e967d8ab713a163b47cfd972b915c,fail,ENV_SKIP:no-cases,l3,pnpm,24,,1,0
+vm,klink-ing/squircle,fb7b23f1828ebe6f3caf4e4db271e912b7cb1d2c,done,,l2,pnpm,24,vp v1.0.0,1,5
+vm,kyu-rong/webview-ts,b9a1e769bc49832ed1980d456d6487bd37a8ceee,done,,l3,pnpm,22,vp v0.3.0,1,6
+vm,langgenius/dify,b2cfc31292a179801a02e89d97397d610da62e35,done,,l1,pnpm,24,vp v1.7.0,1,6
+vm,lcweden/loudness-worklet,887c0dd60503a357d766f7db5837c6937d19e3db,done,,l3,npm,24,vp v1.3.0,1,4
+vm,libondev/pxd,3d9281d211db62c5746f9fbc5ecd021359a38d54,done,,l1,pnpm,24,vp v1.8.0,1,2
+vm,lilian1315/create-element,3a1b7289d306acf7af46453429e1d07808006ce0,done,,l3,pnpm,24,vp v1.3.0,1,2
+vm,lmarkmann/proofbox,15583f637472c5947c9f11397b5917fc0a11d17e,done,,l3,pnpm,24,vp v1.2.0,1,3
+vm,load-game/gamedev,a4b84bcbdea42751840927efcdc0b821f5350119,done,,l3,pnpm,24,vp v1.4.0,1,6
+vm,mangowm/mangowm.github.io,fa710d40c780a81ed6ee6d2f4230d14a08f97066,done,,l3,pnpm,24,vp v1.7.0,1,4
+vm,marimo-team/marimo-lens,ea55290262d5db50ec457e74c3ac5a7ef8ac35f8,done,,l1,pnpm,24,vp v1.1.0,1,5
+vm,marimo-team/marimohub,ef5e0dd133e3f4fce8eb494de4050432a3cccf0e,done,,l1,pnpm,24,vp v1.3.0,1,6
+vm,marimo-team/mdx-marimo,18498807f001670da02f3537bb7a4d2baa733ced,done,,l3,pnpm,24,vp v0.2.4,1,5
+vm,mrpiotr-dev/shortcutter,48ba381fdbec3409cddf88e848572ef2c2472648,done,,l2,pnpm,24,vp v1.6.0,1,3
+vm,mst-mkt/serenity-emoji,7c3cbbd19b8c83c18549349c22f40f5724ab73b2,done,,l1,pnpm,24,vp v0.2.9,1,1
+vm,nightire/ainotation,2c5c7aa311781be257ed431959640107aa086afc,done,,l1,pnpm,24,vp v0.2.9,1,6
+vm,nkzw-tech/codiff,26649b2c4f5bdb846c05b2e3f564cb08503da27b,done,ENV_FAIL:install,l3,pnpm,24,vp v1.7.0,1,5
+vm,nkzw-tech/fate,2e7cacabb82eda2335fef74c7b4ea15c97be0c31,done,,l3,pnpm,24,vp v1.8.0,1,5
+vm,num-scope/pix,da01b3e12d2ed17705e1909c4f80a5daae80ddc3,done,,l2,pnpm,24,vp v0.2.4,1,6
+vm,ocaml/setup-ocaml,0544365e46965d3633fc34d62ffa89932aaba0ad,done,,l1,yarn-berry,24,vp v1.5.0,1,4
+vm,ohbug-org/ohbug,261f2807cfe94475bc5094a75a5a2e874dafa715,done,,l1,pnpm,22,VITE+ - The Unified Toolchain for the Web,1,1
+vm,onmax/comark-ui,5d5382cdb6fbbc108e9331657b294031212e6247,done,,l2,pnpm,24,vp v1.1.0,1,1
+vm,paperboytm/spool,4c94d68d9ba00b01053250393fd0eb2e1342f50d,done,,l3,pnpm,22,vp v0.2.5,1,6
+vm,patryksztuczka/boberstack,37fc3b3db632fe190e8e5311ecb1a1de37fa3bee,done,,l3,pnpm,24,vp v1.4.0,1,3
+vm,pdfme/pdfme,edb3663dbe075321551772627735e729d6d46d72,done,,l2,npm,24,vp v1.7.0,1,4
+vm,peter-gy/anywidget-mcp,c1e08a1536f9302076728bafafa0892106075b97,done,,l3,pnpm,22,vp v0.2.4,1,4
+vm,peter-gy/pyobservablejs,bd4ef0f9e5913c06c40842c2ea15168ddd5074dc,done,,l3,pnpm,24,vp v1.4.0,1,2
+vm,phthalo-dev/typestyles,b314900deb6f2874fa3901a5044744d5a4be10fd,done,,l1,pnpm,24,vp v1.3.0,1,5
+vm,pingdotgg/t3code,7d13649477b8700a1842f553dd275f12e57017c2,done,,l2,pnpm,24,vp v1.8.0,1,6
+vm,pkc918/mpc-plus,db91f9f058ddb926caff393807679f71f386835a,done,,l1,npm,24,vp v0.3.0,1,4
+vm,pondorasti/pondorasti,08e4578dab444a62d5aa602d89eee161246f352c,done,,l1,bun,24,vp v1.3.0,1,2
+vm,pradel/esbuild-node-externals,11df4dc1d20531e9640ce5cfb076309117162cad,done,,l3,pnpm,22,vp v0.2.7,1,4
+vm,pradel/stackspulse,b5f36229ddf8d310d946cece5aaefdecbb431f9e,done,,l1,pnpm,24,vp v1.3.0,1,3
+vm,qntx/nostr,bd794e21bf8e4ea6b7e8bee5063c9dc71690b362,done,,l1,bun,24,vp v1.5.0,1,3
+vm,raisiqueira/taipa,21253afd7bd99d0ad0edf4a10d00bdef4a510973,done,,l1,pnpm,24,vp v0.2.5,1,4
+vm,raylee-ai/lancer,78307bfdaf80d776ebf17d32509fd63c18c730ba,done,,l3,pnpm,24,vp v1.4.0,1,6
+vm,rectangular-labs/vite-plus-monorepo-template,55cf58c1042bc48b80c3d2a91e18019446f06c7b,fail,ENV_FAIL:install,l1,pnpm,24,,1,1
+vm,release-drafter/release-drafter,1a3ec26e193d4fcaaeb9f8c9e689574ccfbfe9bf,done,,l3,npm,24,vp v1.7.0,1,6
+vm,rjdellecese/confect,a801a0676a03ae8c228820b8ddd0ee9ac87c5355,done,,l1,pnpm,24,vp v1.7.0,1,3
+vm,robertf224/party-stack,45791f6544288f97dd4662701d16d20a4ca8a73a,done,,l1,pnpm,24,vp v1.2.0,1,1
+vm,rycont/dalbit-yaksok,0672c3f7167ecf4dc009dc834b644c68bfa9d99a,done,,l3,pnpm,24,vp v1.4.0,1,1
+vm,samebase/samebase,8c8b75aa5ec816179c9a3ea05d17f370a7fc1ff3,done,,l2,pnpm,24,vp v1.3.0,1,6
+vm,saminnet/flarewatch,b746a858ae96c137ae72ffd80413321b6b6383e7,done,,l1,pnpm,24,vp v1.6.0,1,4
+vm,sergiodxa/monorepo,a02e72f0baabdf2cda53d1a3f32ef2449a59650d,done,,l3,bun,24,vp v0.3.3,1,1
+vm,shenghaoc/localcut,7d70721c693a79407fa1f12329715a3d744808af,done,,l2,pnpm,24,vp v1.1.0,1,6
+vm,sigle/sigle,94b5f2ffc81fd998ac806c4ae87d8c38c1533b87,done,,l3,pnpm,24,vp v1.8.0,1,3
+vm,silen-z/fiveway,9b7e016ac2cff589e2b9a1779f161ae1c14682b7,done,,l1,pnpm,24,vp v0.3.1,1,2
+vm,soybeanjs/vean-ui,f941f528efb1a4e58440f1c66854d6a63fc77c2a,done,,l3,pnpm,24,vp v1.6.0,1,2
+vm,stefvw93/weft,fc65dde27c37034dc10299e7ea5c0f32ed15edfc,done,,l3,pnpm,24,vp v0.2.7,1,5
+vm,supabitapp/supaterm,caa5789b33c24074ab2e365e31a2b8322313d38c,fail,ENV_FAIL:install,l3,pnpm,24,,1,6
+vm,taskylizard/kanikou,1508039d57b1be1bd87ddf0526ec06dba54fee9a,done,,l1,pnpm,24,vp v0.2.4,1,3
+vm,tedix-hq/tedix,5d0695945d1e8d426f818df9c09e0dbcb8c9c0b9,done,,l2,bun,24,vp v1.7.0,1,3
+vm,telemetry-dev/telemetry,248a3a82b8e6be984749e7bc957a3fcec9884d5a,done,,l2,pnpm,24,vp v0.0.0,1,2
+vm,thedannywahl/cssdoc,97edb216e43ae22eb799a6756ccd77b74b803086,done,,l3,pnpm,24,vp v1.8.0,1,6
+vm,theogmiguel/houston,028fea51efc6aa458d815fbe37472e7cd7f39751,done,,l1,pnpm,24,vp v1.4.0,1,6
+vm,tinas/formtree,a7c551ff9e215c9e1cd298468f95ea97f68a3756,done,,l3,pnpm,24,vp v1.4.0,1,4
+vm,tobynguyen-works/oxim,06e231f03ab7016accadcfbed39bb995c3f92e63,done,,l1,pnpm,24,vp v1.3.0,1,5
+vm,tonyblu331/gerstner,c3e94d9eed250fb3c1bc4ab11e175e8460820555,fail,ENV_FAIL:install,l1,pnpm,24,,1,6
+vm,tyler-mitchell/type-atlas,9c06f9f8c3753f9b66134a05adf3b6528c9bfdf9,done,,l1,pnpm,24,vp v0.2.9,1,6
+vm,ubugeeei-prod/ox-content,f89c1062844f611bf0e0c5dc7edb6d4cd2f37119,done,,l1,pnpm,24,vp v1.7.0,1,6
+vm,ubugeeei-prod/oxlint-plugins,c0f2a1f192cd818f6910ac347847c44b8be431c5,done,,l3,pnpm,24,vp v0.1.24,1,6
+vm,ubugeeei-prod/vize,55aac8bc813ec55804b7ec0cefee35cb1ac67688,fail,ENV_SKIP:disk,l1,pnpm,24,vp v0.1.24,1,6
+vm,ueberBrot/monque,adb2d2ae67d21a061536ecfd4bf74bbc96d4487e,done,,l1,bun,22,vp v1.6.0,1,6
+vm,ueberdosis/tiptap,018ab5478ccc7f3120486d0f94f3268732f5311b,done,,l2,pnpm,24,vp v1.3.0,1,6
+vm,usekaneo/kaneo,e46680d28a00be1173922ad065ca69243e30ab31,done,,l1,pnpm,24,vp v1.6.0,1,5
+vm,uwu/flora,daf77dacf1c077859ad286b032057a32d000f0c9,done,,l3,pnpm,24,vp v0.2.1,1,2
+vm,vemonet/typodown,7e96232cb3e21fc90790c06943c70d4835472de3,fail,ENV_FAIL:install,l1,npm,24,,1,3
+vm,videojs/video.js,c41f3e58ec1110ccb9405cc3de90ea259083210f,done,,l3,pnpm,24,vp v1.1.0,1,6
+vm,vite-hub/vitehub,abddfce45b3a78974142128ca34d7b9e6efb9c99,done,,l3,pnpm,24,vp v1.7.0,1,6
+vm,wangfire/cdss,cd40093b270f47ccb362a824e712d669b4143dbd,done,,l2,pnpm,24,VITE+ - The Unified Toolchain for the Web,1,1
+vm,webrune-tim/The-Autonomy-Protocol,f1522979a36dbfae1c35dc02228ac0e505bcdbae,done,,l3,pnpm,24,vp v0.2.9,1,6
+vm,wobsoriano/lexical-vue,11fcd28054b5ad09f5b7f6254c5ea6b0e7fc0609,done,,l3,pnpm,24,vp v0.3.0,1,1
+vm,wobsoriano/trpc-nuxt,6b2b2ba86e6b15adb7d5c88a785adba1f050cac5,done,,l2,pnpm,24,vp v1.1.0,1,3
+vm,wobsoriano/vitest-canvas-mock,8fb49f8dd6f84ac031c3b2e39da539b445273b86,done,,l3,pnpm,24,vp v0.3.0,1,3
+vm,xaviergonz/mobx-keystone,df94614d0adcd39b9d77a66e91f0fcea28fa9dbe,done,,l2,pnpm,24,vp v1.0.0,1,6
+vm,xcvzmoon/pdfcn-vue,7f843cfe0f1db36cedfd80721dbf48d3232c1725,done,,l2,pnpm,24,vp v1.0.0,1,6
+vm,xmlking/chakra,a8a5b438e7a5bb1ae71e579bbfeea65b1f24a728,fail,ENV_FAIL:install,l1,bun,24,,1,2
+vm,yielded-dev/agent,925ab0c1e57a4c7747ba390caa1344445291bdf4,done,,l2,bun,24,vp v1.1.0,1,6
+vm,yielded-dev/sync,69ee4c3214e1bc2da9fd007bda2f72c4e0b1c093,done,,l2,bun,24,vp v1.4.0,1,6
+vm,yuichkun/unworklet,eaaa0b2db3b97d5de604203ff5eed8d923d61937,done,,l3,pnpm,24,vp v0.1.24,1,6
+vm,zyyyyynnn/Prelude,2aa623a7090421cdc7f1b43fbd54bb17ecc61557,done,,l3,npm,24,vp v1.8.0,1,4
+cs,2234839/silkpulse,442284843f51b3550d0bec21802bbe3ec5974ff4,done,,c1,pnpm,24,vp v0.2.6,1,1
+cs,851-labs/tokenmaxxing,e4355b91f0c06c3a60563849d9d690e40a5b7998,done,,c2,bun,24,vp v1.4.0,1,1
+cs,Effect-TS/website,1427eeb4824c52903227b4f3265ccab4e494bfad,done,,c1,pnpm,24,vp v1.0.0,1,1
+cs,Ngineer101/turbodiff,668bded1bdee7c153355a77a4b98ccfea2c01fde,done,,c1,pnpm,24,vp v0.2.8,1,1
+cs,Specy/asm-editor,8c8f649b9157736673487cf551aae9a507bcbb9b,done,,c1,pnpm,24,vp v1.4.0,1,6
+cs,Tencent/cherry-markdown,4155c2a00e9033e5904bce2c081274de935fffd9,done,,c1,yarn-berry,24,vp v1.4.0,1,6
+cs,ThinkEx-OSS/thinkex,14150c28ca83832e43588f190481032bd6bd2740,done,,c1,pnpm,24,vp v0.2.9,1,4
+cs,TypeCellOS/BlockNote,8b3c94ec557ee8997348481cfb38082d334ff14f,done,,c1,pnpm,24,vp v1.7.0,1,6
+cs,WatsonC-hub/sensor_admin,43cf0d1fa5d272984e249820916a0cf95c0ad343,done,,c1,npm,24,vp v1.0.0,1,6
+cs,aletheics/zeno,2acb419f099b683aa1544d352419b4277174b6d7,done,,c2,pnpm,24,vp v0.2.4,1,6
+cs,allure-framework/allure-js,f540754593009169a48c934c5e5b1698c5972440,done,,c1,yarn-berry,24,vp v1.7.0,1,6
+cs,allure-framework/allure3,9b1c39b818f60686f027eaa4511f1f08a18f5278,done,,c2,yarn-berry,24,vp v1.3.0,1,1
+cs,areal-project/AReaL-Harness,d857ab2c0cfe3b951be82cc4eb5ddb11330ab25d,done,,c1,npm,24,vp v1.4.0,1,6
+cs,boardsesh/boardsesh,d78d5dd4e26f9abd2be5637c997a6796c8f857da,done,,c1,pnpm,22,vp v1.6.0,1,6
+cs,botiverse/raft-design,a01ba4a28b40a0185f51adc158de5a3ad4481d84,done,,c1,pnpm,24,vp v1.6.0,1,6
+cs,braintree/braintree-web,9672fcf9dcd6100b74ca863e8691bb7bfc019dc6,done,,c1,npm,24,vp v0.2.4,1,3
+cs,brandhaug/b2b-saas-starter,f9053a4022a4c4b70527552015107bd6cb83e8e8,done,,c2,pnpm,24,vp v1.7.0,1,6
+cs,chenxin-yan/crust,eee5648ebd33769c091dad20813ce51a05495b6a,done,,c2,pnpm,24,vp v1.7.0,1,6
+cs,cloudflare/cloudflare-os,d1c2c5b94b0985a22250a68f1049d28b028ef7e0,done,,c1,pnpm,24,vp v1.5.1,1,6
+cs,cloudflare/kumo,2217abe5963665947dcdb4836148bee6a7d6f4d8,done,,c2,pnpm,24,vp v0.3.1,1,6
+cs,cloudflare/sandbox-sdk,61cac81b53334b314e4a4daf04486b9cee9b65c2,done,,c1,npm,24,vp v1.4.0,1,6
+cs,cloudflare/vinext,eb205cb37567659050200a8f3822e7b0aac72c19,done,,c1,pnpm,24,vp v1.7.0,1,6
+cs,danestves/outlayr,ef23ed1b80d6215129654e0e134ba8a3f1bd1461,fail,ENV_FAIL:install,c1,pnpm,22,,1,5
+cs,danieljvdm/effect-cf,28f1ee52feaba49cfdf220730eb73b5aaca4d265,done,,c2,bun,24,vp v1.4.0,1,6
+cs,dineug/erd-editor,5ac4bef4c0348cef46ca424637a234aedd33a412,done,,c2,pnpm,22,vp v1.0.0,1,6
+cs,dmmulroy/cf-workflow-pool,73e0f2f5d3b72d85a17384638716c4b0490e16aa,done,,c2,pnpm,24,vp v1.1.0,1,5
+cs,dmmulroy/overseer,9810d13bb930144ba92a00bc99401fcb886cb8e7,done,,c1,pnpm,24,vp v0.3.0,1,6
+cs,evcc-io/evcc,e206e7201863beb95ef9886fedcece8a5388ac70,done,,c1,npm,24,vp v1.3.0,1,4
+cs,gajus/zod-compiler,523bad3bae98ded8cd84fe89022769f4ee0b968f,done,,c1,pnpm,24,vp v0.2.6,1,4
+cs,goat-si/goat,ef346cef7d764a57c9ad35b2e408eb655c809fda,done,,c2,pnpm,24,vp v1.4.0,1,6
+cs,halo-dev/halo,ea3de627753c61b1bc2d2a98384438372bae5ce2,done,,c1,pnpm,24,vp v1.5.1,1,6
+cs,hehehai/x-hiring,26b22ecf9d4c487008c0a677773bbafa7db60a78,done,,c1,pnpm,24,vp v0.2.9,1,3
+cs,junyudev/nodex,ee17249cef149243f6cb9178dabf1c3b9c226fbb,done,,c2,pnpm,24,vp v1.4.0,1,6
+cs,kenn-io/forge,c5d336c859205325985b2e4bae861aaa7d30bdf4,done,,c2,bun,24,vp v1.5.0,1,1
+cs,langgenius/dify,b2cfc31292a179801a02e89d97397d610da62e35,done,,c1,pnpm,24,vp v1.7.0,1,6
+cs,marimo-team/marimohub,ef5e0dd133e3f4fce8eb494de4050432a3cccf0e,done,,c1,pnpm,24,vp v1.3.0,1,6
+cs,nkzw-tech/codiff,26649b2c4f5bdb846c05b2e3f564cb08503da27b,fail,ENV_FAIL:install,c1,pnpm,24,,1,5
+cs,nkzw-tech/fate,2e7cacabb82eda2335fef74c7b4ea15c97be0c31,done,,c1,pnpm,24,vp v1.8.0,1,5
+cs,num-scope/pix,da01b3e12d2ed17705e1909c4f80a5daae80ddc3,done,,c2,pnpm,24,vp v0.2.4,1,6
+cs,ocaml/setup-ocaml,0544365e46965d3633fc34d62ffa89932aaba0ad,done,,c2,yarn-berry,24,vp v1.5.0,1,4
+cs,ohbug-org/ohbug,261f2807cfe94475bc5094a75a5a2e874dafa715,fail,ENV_FAIL:install,c1,pnpm,22,,1,1
+cs,paperboytm/spool,4c94d68d9ba00b01053250393fd0eb2e1342f50d,done,,c1,pnpm,22,vp v0.2.5,1,6
+cs,pdfme/pdfme,edb3663dbe075321551772627735e729d6d46d72,done,,c1,npm,24,vp v1.7.0,1,4
+cs,pingdotgg/t3code,7d13649477b8700a1842f553dd275f12e57017c2,done,,c2,pnpm,24,vp v1.8.0,1,6
+cs,pondorasti/pondorasti,08e4578dab444a62d5aa602d89eee161246f352c,done,,c2,bun,24,vp v1.3.0,1,2
+cs,pradel/esbuild-node-externals,11df4dc1d20531e9640ce5cfb076309117162cad,done,,c2,pnpm,22,vp v0.2.7,1,4
+cs,raylee-ai/lancer,78307bfdaf80d776ebf17d32509fd63c18c730ba,done,,c1,pnpm,24,vp v1.4.0,1,6
+cs,release-drafter/release-drafter,1a3ec26e193d4fcaaeb9f8c9e689574ccfbfe9bf,done,,c2,npm,24,vp v1.7.0,1,6
+cs,rjdellecese/confect,a801a0676a03ae8c228820b8ddd0ee9ac87c5355,done,,c1,pnpm,24,vp v1.7.0,1,3
+cs,shenghaoc/localcut,7d70721c693a79407fa1f12329715a3d744808af,done,,c2,pnpm,24,vp v1.1.0,1,6
+cs,sigle/sigle,94b5f2ffc81fd998ac806c4ae87d8c38c1533b87,done,,c1,pnpm,24,vp v1.8.0,1,3
+cs,soybeanjs/vean-ui,f941f528efb1a4e58440f1c66854d6a63fc77c2a,done,,c1,pnpm,24,vp v1.6.0,1,2
+cs,ubugeeei-prod/ox-content,f89c1062844f611bf0e0c5dc7edb6d4cd2f37119,done,,c2,pnpm,24,vp v1.7.0,1,6
+cs,ubugeeei-prod/vize,55aac8bc813ec55804b7ec0cefee35cb1ac67688,done,,c2,pnpm,24,vp v0.1.24,1,6
+cs,ueberdosis/tiptap,018ab5478ccc7f3120486d0f94f3268732f5311b,done,,c2,pnpm,24,vp v1.3.0,1,6
+cs,usekaneo/kaneo,e46680d28a00be1173922ad065ca69243e30ab31,done,,c2,pnpm,24,vp v1.6.0,1,5
+cs,videojs/video.js,c41f3e58ec1110ccb9405cc3de90ea259083210f,done,,c1,pnpm,24,vp v1.1.0,1,6
+cs,wangfire/cdss,cd40093b270f47ccb362a824e712d669b4143dbd,done,,c2,pnpm,24,VITE+ - The Unified Toolchain for the Web,1,1
+cs,wobsoriano/lexical-vue,11fcd28054b5ad09f5b7f6254c5ea6b0e7fc0609,done,,c2,pnpm,24,vp v0.3.0,1,1
+cs,wobsoriano/trpc-nuxt,6b2b2ba86e6b15adb7d5c88a785adba1f050cac5,done,,c1,pnpm,24,vp v1.1.0,1,3
+cs,wobsoriano/vitest-canvas-mock,8fb49f8dd6f84ac031c3b2e39da539b445273b86,done,,c1,pnpm,24,vp v0.3.0,1,3
+cs,xaviergonz/mobx-keystone,df94614d0adcd39b9d77a66e91f0fcea28fa9dbe,done,,c1,pnpm,24,vp v1.0.0,1,6
+cs,yielded-dev/agent,925ab0c1e57a4c7747ba390caa1344445291bdf4,done,,c2,bun,24,vp v1.1.0,1,6
+cs,zyyyyynnn/Prelude,2aa623a7090421cdc7f1b43fbd54bb17ecc61557,done,,c2,npm,24,vp v1.8.0,1,4
+gha,0xethen/bogey,0777129977b3ec110ba171365020cb927cd221b5,done,,g8,pnpm,24,vp v1.4.0,3,4
+gha,10xdev4u-alt/openbuff,8411e346ab97407ef899a809cbd3f6bddc8f0a72,done,,g1,pnpm,24,vp v0.3.3,2,6
+gha,851-labs/tokenmaxxing,e4355b91f0c06c3a60563849d9d690e40a5b7998,done,,g7,bun,24,vp v1.4.0,1,1
+gha,Absterrg0/Kurambit,0d3a170c3d3b5fe95703493e39bc3de840f389ac,done,,g8,pnpm,24,vp v1.0.0,2,6
+gha,All-Of-Us-Mods/Moondark,d2542351567fd32d08203feda92f6d5d8225964a,done,,g2,bun,24,VITE+ - The Unified Toolchain for the Web,1,2
+gha,AndersCan/justus,c5c22b35ba6a6b8cd39d0337c759c4c60de8590d,incomplete,,g3,pnpm,24,vp v0.2.8,3,3
+gha,AndersCan/mantaq,c6feb3b4559a9cfe7a9a2ce5dccc6c7630e90597,done,,g2,pnpm,24,vp v1.4.0,1,6
+gha,AndrewIngram/tupl,516b4b17dd92150581e650c65f0807757ba089ae,done,,g4,pnpm,22,vp v0.3.1,1,6
+gha,AnnaSuSu/Cadro,78bce193c8285984f97f58ddcf74a9593bb8cf3e,done,,g2,pnpm,24,vp v1.8.0,1,6
+gha,AnthonyFangqing/agentic-ctf-solver-public,22b5f2cf13e49272601771923cc4e9440f9d824e,fail,ENV_FAIL:checkout,g8,,,,2,0
+gha,ArturSharapov/spve,728757c12ea698e1d4a65dedc608bcd88787e671,fail,ENV_FAIL:install,g4,pnpm,24,,3,3
+gha,Chia1104/solyx,6266ecb057a4c518ff1442fc8027daf25b565091,done,,g3,pnpm,24,vp v1.6.0,1,5
+gha,CoKoii/agent-forge,2e7a480b8e4de0a9e8a4e08c43dc635b98412439,done,,g3,pnpm,24,vp v1.2.0,1,3
+gha,CoKoii/vite-plus-monorepo,670393f484415952b89a5a364116589f7db4f89e,done,,g8,pnpm,24,vp v0.2.8,3,2
+gha,CorrectRoadH/OpenTickly,2321cbf644bb2171a1ba465165e3759548a45f38,done,,g1,pnpm,24,vp v1.7.0,2,6
+gha,Dunqing/source-map-viewer,69f504e9f44c9c0ac0d632eb4a7332480019862f,done,,g1,pnpm,24,vp v0.1.23,2,1
+gha,ETH-IVIA-Lab/VACP,371f0bd47166c1ca6accd3e54aa0cf77c3bce6f8,done,,g1,pnpm,24,vp v1.2.0,2,3
+gha,Effect-TS/slopcop,48090864b18272182004b44b89ba4a003ffe3281,done,,g7,pnpm,24,vp v0.2.6,1,3
+gha,Effect-TS/website,1427eeb4824c52903227b4f3265ccab4e494bfad,done,,g4,pnpm,24,vp v1.0.0,1,1
+gha,Eric-Song-Nop/codemirror-treesitter,a0d9d2dcf09649cadd75229c43a81311bab4e686,done,,g3,bun,24,vp v0.1.24,1,6
+gha,EskiMojo14/history-adapter,7e2859ff556ce79c5c6deceef3be09fa722c681f,fail,ENV_FAIL:install,g3,pnpm,24,,2,2
+gha,FDFZers/ffhub-frontend-monorepo,776c6ee2e97444fc9e1028853db1b47b3c710c10,done,,g4,pnpm,24,vp v1.6.0,3,3
+gha,Fausto95/lucent,2fac459d52b3f9193464a79aadf06604afe2e27f,done,,g7,pnpm,24,vp v0.3.3,1,2
+gha,FliPPeDround/minix,75d7b6cd4ee610870889fe5ca26f70fc259f7340,done,,g3,pnpm,24,vp v0.2.5,1,2
+gha,ItsWendell/palot,d716301b816b2cf550e5e5085101aedf1e0664e3,done,,g1,bun,24,vp v1.6.0,2,6
+gha,JPSAUD501/j3-bots,ea309153467dd99bd8540020655fb6e2a838f9a8,done,,g3,pnpm,24,vp v1.4.0,2,6
+gha,JinJieBeWater/toolkit,074e14e8bcefb405ed4e58be9412d201f2ad7b8a,done,,g4,bun,24,vp v0.2.6,2,2
+gha,JunaYa/ddu,d90f04257b109bb25e1d475503edbb13c7cd88a6,done,,g4,pnpm,24,vp v1.1.0,1,6
+gha,K-Mistele/stegosaurus,ccb20c85d70cf4029752276dd1b996ab91a11433,done,,g4,pnpm,24,vp v1.4.0,1,6
+gha,KOU050223/animeishi,b182dd63b5a6d347a9c23eba52e2d254e4558260,done,,g8,pnpm,24,vp v1.4.0,3,6
+gha,Koutaro-Hanabusa/myslides,4afff2d4b536315d8a4bcabe8e4eaa94a60815b2,done,,g5,bun,24,vp v1.0.0,1,6
+gha,Lingwcy/eta,df04cf0b6135551d91fe5f3736783064785bb963,done,,g3,pnpm,24,vp v1.0.0-rc.0,2,6
+gha,MatesEngineer/fastqr,ed0966deebd0a3401131bd63289553a675be8280,done,,g4,pnpm,22,VITE+ - The Unified Toolchain for the Web,3,4
+gha,Matt-and-Ari/quackity,8d2714fc1f3879d18a660aef978155580874a045,done,,g3,pnpm,24,VITE+ - The Unified Toolchain for the Web,2,2
+gha,Michael-Obele/svelte-motion,0bacc28edfeab0662b0ceb50ad4b2fb9af5b3787,done,,g4,bun,24,vp v1.4.0,1,6
+gha,MiguelsPizza/optical-adjust,370420461423be19a9d1872e869127e3522215a1,done,,g6,pnpm,24,VITE+ - The Unified Toolchain for the Web,2,1
+gha,Moltenship/time,716049050d57aa7ac007a2e50864a756a57781e5,done,,g5,pnpm,24,vp v1.4.0,1,4
+gha,Mr-Dark-debug/Moonfold,5f076301e420630638ce37977e4ec04cad498d59,done,,g1,pnpm,24,vp v1.4.0,1,6
+gha,MrHacker26/viteplus-playground,fff8210c6569375186346b72ba4ae857d66d3748,done,,g8,bun,24,vp v1.0.0-rc.0,3,2
+gha,Muatasim-Aswad/job-tracker,295e6eaf523c01eefb6f12271e9fd04de67c64f2,done,,g4,pnpm,24,vp v1.5.0,1,6
+gha,Nowely/marked-input,29e2af8424288b0453bf4d54c1de3b681a9eaa82,done,,g4,pnpm,24,vp v1.7.0,2,6
+gha,OrbisK/vue-use-barcode-detection,c15c4874409982d614d11db44eb9ca9446749f78,done,,g8,pnpm,24,vp v0.0.0,2,4
+gha,Phauks/magna-carta,59a37e901ce9c3e9b194dbdc2235c78b73f07a23,done,,g4,pnpm,24,vp v1.5.0,3,2
+gha,Phoenixmatrix/timelines,1cb2c6fb659af593c528bef639bb479018314c37,done,,g6,pnpm,24,vp v1.0.0-rc.0,1,1
+gha,PluxelJS/pluxel,bca0610a58e290cfc985028f515f3047a3828578,done,,g7,pnpm,24,vp v1.4.0,1,6
+gha,Quackzoer/nix-homelab-tui-manager,e502e8f93335b8572a3b05c69e1855b74625718a,done,,g8,bun,24,vp v1.3.0,3,2
+gha,QuarticCat/detypify,983a887e553b42725d2555695b7bbfac982117dc,fail,ENV_FAIL:install,g6,pnpm,24,,2,1
+gha,Rykuno/holy-stack,ce4310c93215d8dfe97a76d7f5eee61e1d9caa0c,done,,g4,pnpm,24,vp v1.1.0,3,2
+gha,ScobarDen/family-hub,816c1d708d07c46a7ae27647a5612dcbd5a64e2e,done,,g8,pnpm,24,vp v1.8.0,3,4
+gha,ScoreSaber/encore,8d052e2a4ae697a357aa8b31b8580af1d7cb7ef6,done,,g5,pnpm,24,vp v0.2.8,1,3
+gha,Sdju/projector,2507350f236ca677718311496b6862a952caf3b2,done,,g1,pnpm,24,vp v1.7.0,1,6
+gha,SegaraRai/fetchlet,9fd8cbd6c4c78955b889a05b369d890727fa14d9,done,,g6,pnpm,24,vp v1.7.0,1,6
+gha,SegaraRai/fraci,8da612783259cab8f13f3a6330d91a8621f620a4,done,,g2,pnpm,24,vp v0.2.6,1,6
+gha,SegaraRai/lingui-for,5b0c94f241435f5879999190eb9f508b5e723b94,done,,g2,pnpm,24,vp v1.6.0,1,6
+gha,SegaraRai/stillwind,e41ecf72e614d49115ced1c1cc325458d6c06728,done,,g8,pnpm,24,vp v1.8.0,1,6
+gha,Self-Engine/self-engine,109fceea47510c6c0bd45a08b843e574d477ff2f,fail,ENV_FAIL:clone,g7,,,,1,0
+gha,Terminal49/API,5b11386820aaddcd0ad97172d258bca4c22f90e5,done,,g4,npm,24,vp v1.3.0,2,5
+gha,TheAlexLichter/wiktapi.dev,886100d7fbddb1af4e50f5df414ed04f6522c7e7,fail,ENV_SKIP:no-cache-flag,g3,pnpm,24,error: unexpected argument '--version' found,2,4
+gha,ThinkEx-OSS/thinkex,14150c28ca83832e43588f190481032bd6bd2740,done,,g8,pnpm,24,vp v0.2.9,1,4
+gha,Thisisjuke/skills-benchmark,4bc771b2b817c59934e3ecfb6ff78c15129a06d6,done,,g8,pnpm,24,vp v0.3.0,1,6
+gha,Threadlines/threadlines,45d293bf356e746e0bc59f3343fcf00a7b99ad4f,done,,g3,pnpm,24,vp v1.4.0,1,6
+gha,TituxMetal/FORK-ardoise,59d82a7358db17b4c86d84194095e5ce7c3dd877,done,,g4,bun,24,vp v0.2.9,3,4
+gha,UnDuoMe/unduo.me,2cab345f5f56ed3b22adb8852128f3189dd2e567,done,,g3,bun,24,vp v1.5.0,2,6
+gha,VV01T3K/vitask,15e379c99fdd3a92935fe768ac1accf3309b5eb8,done,,g8,pnpm,24,vp v0.0.0,3,6
+gha,Vaalley/pokemouille,03acad4af170b5006cbbfc4724ad99d9f4d7cadc,done,,g1,pnpm,24,vp v1.8.0,1,3
+gha,Vulcio/Oneverse,86113b2e267e053b8555a0adcb0c0205760c6b30,done,,g1,pnpm,24,vp v1.0.0,1,5
+gha,ZelinZhu-Richard/z9code,36529fffddb6a9a056f3089d985428de3a77773d,done,,g4,pnpm,24,vp v1.4.0,3,6
+gha,Zhangdroid/drever,502eff05d9b629370b51ee03cafceb571562e3c2,done,,g3,pnpm,24,vp v0.2.5,1,6
+gha,actions-marketplace-validations/ocaml_setup-ocaml,2a5f4425298856783b16b6425e0dbfb08da07e3c,done,,g8,yarn-berry,24,vp v0.3.0,3,2
+gha,adihex/agentx,bcac21d384c4b2a640f94da604d4c6c79884cb0e,done,,g2,pnpm,24,vp v0.2.1,1,2
+gha,agritheory/stonecrop,2b4de1f55684f6d33f110913ece516c9f357ebaa,done,,g6,pnpm,24,vp v1.4.0,1,6
+gha,aidenybai/cnfast,06263fb062aa755959ee06d9fb1b8d021d8052b8,done,,g7,pnpm,24,vp v0.1.24,2,6
+gha,aidenybai/tailwind-stylex,47aa279959ab539ff837384d6cafa41e86296cb5,done,,g4,pnpm,22,vp v0.2.9,2,3
+gha,akshat-OwO/flaggy,ee4a68ca06ae2e568835cd38a6acf94bcb8be9ed,done,,g4,pnpm,24,VITE+ - The Unified Toolchain for the Web,3,2
+gha,aletheics/zeno,2acb419f099b683aa1544d352419b4277174b6d7,done,,g1,pnpm,24,vp v0.2.4,1,6
+gha,alexgaudon/tallyo,e957a1a497c842485b94baabfb0bf9f33b0f0e44,done,,g3,npm,24,vp v1.7.0,1,6
+gha,antdv-next/vue-vapor-component,460e80d80cb0c7423750a6d9b9fe2bb116f61f10,done,,g8,pnpm,24,vp v1.4.0,1,1
+gha,antdv-next/x,6fa5fccc121939adefd7d47310242ba212c98ed2,done,,g7,pnpm,24,vp v0.2.7,2,6
+gha,audreyt/ethercalc,2b81bbcc2106458aeed476723615e2de09f10d50,done,,g4,bun,24,vp v0.2.4,2,6
+gha,awaiden/dialex,1963abce0cef1998cda2e9ff43d8fc12c62e1d67,done,,g3,bun,24,vp v1.1.0,1,3
+gha,aybinv7/capubridge,c07410707b4677a4e3f6c1c9abefcdb41508fc1a,done,,g3,pnpm,24,vp v0.0.0,1,6
+gha,aybinv7/capuchoo,a26c97410cc47cbc2a6a4611d86dab3f61738fa9,done,,g4,pnpm,24,vp v0.2.9,1,5
+gha,aybinv7/cladd-vue,772ad900f071bb6eca30b7c19934c32f51cf9159,done,,g8,bun,24,vp v0.3.0,3,3
+gha,baxyz/folioscope,912d45d6c1e7270c5c509cf42f421f1c2703cf27,done,,g4,pnpm,24,vp v1.7.0,3,2
+gha,bdbch/inksane,4d27b97e537dd0413e60a14ee825074969e52cbc,done,,g2,pnpm,24,vp v0.2.9,1,3
+gha,besscroft/etf,aa5266114b3de30164b7874673443a264348d581,done,,g4,pnpm,24,vp v0.2.5,1,3
+gha,beyland-dev/sprue,27dea2d4533e6c75c46fffee9c25c78c8eb2b10b,done,,g8,pnpm,24,vp v1.3.0,3,2
+gha,binbianlong/vibe-coding-game,591c2cc8602ad87b85ae7132901d700647aa8ef1,done,,g4,pnpm,24,VITE+ - The Unified Toolchain for the Web,3,2
+gha,boburning/portcove,63bd33011b15d23e3be8229de2bbe579118c0638,fail,ENV_FAIL:install,g4,pnpm,24,,1,6
+gha,boringContributor/inb.sh,877766a48560a93d83a946acc8b4f38e958a791b,done,,g5,pnpm,24,vp v1.0.0,1,2
+gha,borrowdev/borrow,34f29f23eb7b63536f2dd9b79957977dc070c07f,done,,g8,pnpm,24,vp v0.1.24,2,4
+gha,botiverse/raft-design,a01ba4a28b40a0185f51adc158de5a3ad4481d84,done,,g2,pnpm,24,vp v1.6.0,1,6
+gha,braintrustdata/agentbehavior,1866cffb530c93412719b7d3e243612a11bedf97,done,,g7,pnpm,24,vp v0.2.1,2,2
+gha,braintrustdata/braintrust-sdk-javascript,3dce425ca2c6f4325f073abe38e42d759d62b3da,done,,g8,pnpm,24,vp v1.1.0,1,6
+gha,brandhaug/b2b-saas-starter,f9053a4022a4c4b70527552015107bd6cb83e8e8,done,,g7,pnpm,24,vp v1.7.0,1,6
+gha,brenoepics/routeflux,804a0fa23e3eb73fb31fca5f9509c01e6f820a01,done,,g8,pnpm,24,VITE+ - The Unified Toolchain for the Web,2,6
+gha,buildlucid/lucid-client,accfff3888b0ae10b993a055f0c382f4bceae224,done,,g6,npm,24,vp v1.7.0,1,3
+gha,builtbystef/better-screenshots,a947021842b1cf39e1693e6d7dd3fb88af55b3da,done,,g8,pnpm,24,vp v0.3.0,3,1
+gha,bulebrainbrand/bloxdjs,b353f0151e7058b356d3e62ee4aadfdf32ed957f,fail,ENV_SKIP:no-cases,g3,pnpm,24,,1,0
+gha,cabinet-fe/ultra-ui,e3da186b66e9f79a70dd9d2a5019cab74b047be1,done,,g3,bun,24,vp v1.8.0,1,3
+gha,campdotdev/bones,812e3e67d9817f3dd9be11f3b73e75e086f57621,done,,g6,pnpm,24,VITE+ - The Unified Toolchain for the Web,2,6
+gha,cascivo/cascivo,85337616e58afa86b0a64dda0484432d7bd834b6,done,,g7,pnpm,24,vp v1.0.0,1,6
+gha,ches3/anideck,497b30fa21af590c3b2a07255705cccb08dac387,done,,g4,pnpm,24,vp v0.2.1,3,1
+gha,chlbri/app,9c1e8e872f90ea966194f53ecedaf51f63028f59,fail,ENV_FAIL:install,g4,pnpm,24,,1,6
+gha,chlbri/new-package,1ad6e15f1444926c3b8c6dc5339578dd2ea090cc,done,,g8,pnpm,24,vp v1.7.0,1,6
+gha,cloudflare/cf,c4f8a9df0ba9fb95de58839d5a1dfdcd2c1373dd,done,,g1,pnpm,24,vp v1.7.0,2,6
+gha,cloudflare/cloudflare-os-workshop,7478a241b84c054d1aadb39493a9944f8752c05f,done,,g4,pnpm,24,vp v0.2.9,1,2
+gha,clowder-run/clowder,82966a65b1ebdea72ff9214ed91ea035f5ff86e2,fail,ENV_FAIL:install,g4,pnpm,24,,2,2
+gha,commerce-klaus/commerce-klaus,55b529590bb278ad2ece69f93250eea9a0381a7b,fail,ENV_FAIL:install,g5,pnpm,24,,1,5
+gha,conao3/cloudflare-agents-sample,0c865054f2cae71567742bea7c4e057bf326ffc8,done,,g8,pnpm,24,vp v1.7.0,3,3
+gha,csslit/csslit,331369ee677bc8e9434bbf0302d088e907649926,fail,ENV_FAIL:install,g5,npm,24,,1,2
+gha,damianpoole/Loadstone,a8639cc82eada25e650f567016e624a6d51d48c8,done,,g4,pnpm,24,vp v1.4.0,2,2
+gha,danestves/outlayr,ef23ed1b80d6215129654e0e134ba8a3f1bd1461,fail,ENV_FAIL:install,g1,pnpm,22,,1,5
+gha,danieljvdm/effect-cf,28f1ee52feaba49cfdf220730eb73b5aaca4d265,done,,g6,bun,24,vp v1.4.0,1,6
+gha,deathemperor/infinitus,4a03ab116ec28b9cd30911967fda5704a7043778,done,,g4,pnpm,24,vp v1.8.0,1,6
+gha,deconz-community/ddf-tools,114970dd43202b7c5008e6985d28d8d06daa2ac1,done,,g3,pnpm,20,vp v1.5.0,2,1
+gha,deltabox-studio/toolchain,c6068a3053b5835501acc060219a9a61ceb95ded,done,,g1,yarn-berry,24,vp v1.2.0,1,6
+gha,diegoavalon/pulse,f2565cc7dc0262646aa5b2e04bc6a46f35cd8516,done,,g4,pnpm,24,vp v0.1.23,3,5
+gha,dillionverma/bitlatch,b7973aa4f789b1358550c43fd96abd5d9c28659a,done,,g4,pnpm,24,vp v1.0.0-rc.0,2,6
+gha,dimaggi-ai/d4research,779a2d6e8ecb3433cc47e713778fd8bc9e641b02,done,,g6,pnpm,24,vp v1.4.0,1,6
+gha,discordkit/discordkit,b688d63acfb240a71e94986cdd41a52bfc95bc56,done,,g3,yarn-berry,24,vp v1.6.0,1,6
+gha,djensenius/Telephone-Booth-Operator,a26f2069b05a33f73881387fe59a19b5717929a9,done,,g3,pnpm,24,vp v1.4.0,2,4
+gha,djobbo/timeline,157c342f03420a3bf8930f9d4c66eecd1ad9c3bc,fail,ENV_FAIL:install,g8,pnpm,24,,3,3
+gha,dmmulroy/cf-twitch,453f60615aed59462979cf0d8ad342a1b75e4fa0,done,,g6,pnpm,24,vp v1.6.0,1,1
+gha,dmmulroy/cf-workflow-pool,73e0f2f5d3b72d85a17384638716c4b0490e16aa,done,,g4,pnpm,24,vp v1.1.0,1,5
+gha,dmmulroy/shaledb,fc9b7bbd06c188eec5aaef24386ab1184e414517,done,,g7,pnpm,24,vp v1.2.0,1,2
+gha,dr1tch/grove,467abca37cb0763e6da4d3d629788bafd0f19eea,done,,g2,pnpm,22,vp v1.6.0,1,3
+gha,eersnington/sideffect,24d2e93d11d6b8de07c5a15823017850ade82896,done,,g5,bun,24,vp v0.2.2,1,3
+gha,elecdeer/tsuke,b04ab50db0ae2a909b484237060c2b550a42c571,done,,g4,pnpm,24,vp v1.4.0,3,4
+gha,eliesgalvira/celda,4efc9ba32d73454917922499634bbb2b6e966f38,done,,g4,pnpm,24,vp v1.0.0-rc.0,2,5
+gha,everton-dgn/boilerplate_solidjs,f8690f0886ea0b22e5627a6c9886b9a7d54bc4c8,done,,g8,bun,24,vp v1.7.0,3,6
+gha,ferntheplant/baseline,495e6d7b966fa90b7a7c8feacd1bde4e09fe5d79,done,,g4,pnpm,24,vp v1.1.0,3,2
+gha,ferntheplant/fjorndotdev,f02bf811686177a6c10ab49164fa03f36f0b9ed0,done,,g8,pnpm,24,vp v1.1.0,3,2
+gha,fguitton/vscode-gedcom,5244259d2d4f2610137fa08f0d532dc5e54e74cf,done,,g1,npm,24,vp v0.2.9,1,3
+gha,fossamagna/react-router-amplify,8458a5aa5a7f1901ed761004c5b7ecf141189cbd,done,,g8,pnpm,24,vp v1.3.0,1,2
+gha,freecorps/freecorpsNFE,fc3a2a4cea927773b4b3297e2243245f8e1d466a,done,,g4,bun,24,vp v1.5.1,3,4
+gha,frontsail-ai/aspicio,e99fd6dc8ef5ffa963fee2b47f6e2a1ecc98b515,done,,g5,bun,24,vp v1.7.0,1,3
+gha,gabrielAHN/gtfs-viz,a382a28865bf2d5aa98890b9d1a8ce12462ee6d0,done,,g3,yarn1,22,VITE+ - The Unified Toolchain for the Web,2,6
+gha,gabrielhamel/event-flow,c9e4c16fac54cc693f43efda1b3367a02a8e2b1e,done,,g3,pnpm,24,vp v0.2.1,1,1
+gha,gannonh/kata-code,9dc3b496ae70e8376ac0e282c72b5d6809797e8f,done,,g8,pnpm,24,vp v0.3.3,2,6
+gha,garden-co/jazz,b894d4f7092f39649d7c4cdc8622ddd64b78622d,done,,g7,pnpm,24,vp v1.7.0,2,6
+gha,gerejedetu/apollon-scrobbler,3b44ea023ffe8874de35b5399d273ed406d22714,fail,ENV_FAIL:install,g4,pnpm,24,,1,1
+gha,gitify-app/gitify,b1d3b7629fb4e32a5e1ad65188dd795e4cf54a69,done,,g8,pnpm,24,vp v1.7.0,2,6
+gha,gjermundgaraba/clankersuite,c5072d868a1d5bc600d47e3b87ada52646551a0b,done,,g8,pnpm,24,vp v1.5.1,3,3
+gha,go-to-k/cdkd,8b72de38dae2b185912452d93781153d03dc2e28,done,,g6,pnpm,24,vp v1.6.0,2,6
+gha,goat-si/goat,ef346cef7d764a57c9ad35b2e408eb655c809fda,done,,g3,pnpm,24,vp v1.4.0,1,6
+gha,hamedniroomand/nuxt-layerscope,7f94b68f0d016cf61dadec1a31df38a5473c074b,done,,g5,pnpm,24,vp v1.7.0,1,6
+gha,han9088/matchtable,b60467fc31845e17741041a55708033615cbd8f8,done,,g4,pnpm,24,vp v0.1.24,3,4
+gha,heyq02/heyq02,94c718f2076f786361f3ebf94d110673b77b7cc3,done,,g8,pnpm,24,vp v1.4.0,2,6
+gha,howmanysmall/web-template,3ee7ff72df257279d4b0ee5892bf047fada7bc9d,done,,g5,pnpm,24,vp v1.5.0,1,6
+gha,hvnxdr/food-deliveries,3b22aa5a387f6b734fce72a089cd75bbf9b1ada3,done,,g8,bun,24,vp v0.3.0,3,2
+gha,hwkd/neditor,53be4a4a6c1443164fd98c867f2063dc106aef98,done,,g4,pnpm,24,vp v0.3.0,3,2
+gha,hyfdev/rsvite,3ab9f509af97ee43a53f604e58d6b25b9d8ad332,done,,g6,pnpm,24,vp v0.2.8,1,1
+gha,hyfdev/taffyjs,6642ad75ece7d75ac6a9c2c87570f466e5daea25,done,,g8,pnpm,24,vp v0.2.8,2,6
+gha,hypervel/components,736b4eb92f777192674e727554ff8e23f2f71732,done,,g4,pnpm,24,vp v1.4.0,2,6
+gha,ian-pascoe/pi-extensions,b6b0d71b287a4cc10a09b5c4a4eafe75665c4100,done,,g4,pnpm,24,vp v1.7.0,1,6
+gha,intlify/intlify,1ace060407261d670fa955bb6ad0b525f8b74927,done,,g1,pnpm,24,vp v0.2.8,2,6
+gha,is3a-org/site,f8c0e2c528b95eaa76bc98cf97405a53b01c2753,done,,g7,pnpm,24,vp v1.4.0,1,6
+gha,itzdrli/Pluxum,82173998a2c65494a0a7e933624114efaf52c942,fail,ENV_FAIL:install,g8,pnpm,24,,1,5
+gha,jacobragsdale/basis-ui,aaa5977c08efeb9d2765e77b5091b475e25d02d6,done,,g8,pnpm,24,vp v1.5.0,3,6
+gha,jamiedavenport/policystack,d650133722bb03afb8ce001f3358083407423530,done,,g4,pnpm,24,vp v0.0.0,2,4
+gha,jamiedavenport/stet,206d0b912aa8ed4ceeff65a584f0e3f643f2ff6e,done,,g6,pnpm,24,vp v0.2.2,1,6
+gha,jamiedavenport/tanstack,b57de0404dcb2a60792dcb8b085d1b67609bc35b,done,,g1,pnpm,24,vp v0.0.0,1,2
+gha,jamiewilson/aero,c5818434bec5f4d1f2865a18757f3943eca424e6,fail,ENV_FAIL:install,g2,pnpm,22,,1,1
+gha,jeffnyman/quendor,1a53a4d08046d0e3b37ea35827c4e39f4d21d57a,done,,g8,pnpm,24,vp v0.2.5,1,3
+gha,joeblew999/remy-auth,e5d3e79306fa2dd61310b03f6ec8d60380711e1b,done,,g4,pnpm,24,vp v1.3.0,3,6
+gha,joelbqz/writer-computer,79b744c17b31422523d725cee3bd26db9b266588,done,,g6,pnpm,24,vp v0.1.22,2,2
+gha,jsnanigans/blac,3801f7017c11a0b59020107b30e59e2b5330060d,done,,g1,pnpm,24,vp v0.1.24,1,6
+gha,jswny/trajan,9c4f764fa8953626730807807225ef67292ce9fa,done,,g3,npm,24,vp v1.8.0,2,4
+gha,junyudev/nodex,ee17249cef149243f6cb9178dabf1c3b9c226fbb,done,,g5,pnpm,24,vp v1.4.0,1,6
+gha,k0chiii/Refine-demo,9c4abc27de252eabed14b1e2f5587bb5187b5d6c,done,,g3,pnpm,22,vp v1.5.1,1,4
+gha,kaitencloud/sdk-js,ded993a2b3bb697d6614ffbb02e5b2a554088b65,done,,g4,pnpm,24,vp v1.7.0,1,6
+gha,kchobantonov/jsonforms-react-renderers,38400d98453a840e3f1f5f0a730fd9b83d21e178,done,,g1,pnpm,22,vp v1.3.0,1,6
+gha,kirill-konshin/next-electron-rsc,e7f18a8d340a374d3a60d66443c919a4b32ec522,done,,g6,yarn-berry,24,vp v1.3.0,2,2
+gha,klapacz/manotes,62fc055b001e967d8ab713a163b47cfd972b915c,fail,ENV_SKIP:no-cases,g6,pnpm,24,,1,0
+gha,klink-ing/squircle,fb7b23f1828ebe6f3caf4e4db271e912b7cb1d2c,done,,g5,pnpm,24,vp v1.0.0,1,5
+gha,ktsn/visle,6d456c3a1c3e515eaf27b2c1f180e388933faf02,done,,g8,pnpm,24,vp v0.2.8,2,4
+gha,kyu-rong/webview-ts,b9a1e769bc49832ed1980d456d6487bd37a8ceee,done,,g5,pnpm,22,vp v0.3.0,1,6
+gha,langgenius/mosoo,cccbb0d026ea93165845380d328a2cd6aef3dc7f,fail,ENV_FAIL:install,g3,bun,24,,2,6
+gha,lcweden/loudness-worklet,887c0dd60503a357d766f7db5837c6937d19e3db,done,,g7,npm,24,vp v1.3.0,1,4
+gha,liangmiQwQ/vue-oxlint-toolkit,fab027ae7dadf79468828de964e6beac9afd3e86,done,,g1,pnpm,24,vp v0.0.0,2,1
+gha,libondev/pxd,3d9281d211db62c5746f9fbc5ecd021359a38d54,done,,g7,pnpm,24,vp v1.8.0,1,2
+gha,lilian1315/create-element,3a1b7289d306acf7af46453429e1d07808006ce0,done,,g2,pnpm,24,vp v1.3.0,1,2
+gha,lmarkmann/proofbox,15583f637472c5947c9f11397b5917fc0a11d17e,done,,g3,pnpm,24,vp v1.2.0,1,3
+gha,load-game/gamedev,a4b84bcbdea42751840927efcdc0b821f5350119,done,,g7,pnpm,24,vp v1.4.0,1,6
+gha,ltruchot/seed-pixi-typescript,6af3599d7ee18f628370271d43325d31daa6e230,done,,g3,pnpm,24,vp v1.5.0,2,2
+gha,lyufan610610-cpu/dify-showcase,9bb6a476697c046cb3dfd3dfe25f3f08d68e5846,done,,g4,pnpm,22,vp v0.3.0,2,6
+gha,mangowm/mangowm.github.io,fa710d40c780a81ed6ee6d2f4230d14a08f97066,done,,g5,pnpm,24,vp v1.7.0,1,4
+gha,marimo-team/marimo-lens,ea55290262d5db50ec457e74c3ac5a7ef8ac35f8,done,,g6,pnpm,24,vp v1.1.0,1,5
+gha,marimo-team/marimohub,ef5e0dd133e3f4fce8eb494de4050432a3cccf0e,done,,g5,pnpm,24,vp v1.3.0,1,6
+gha,marimo-team/mdx-marimo,18498807f001670da02f3537bb7a4d2baa733ced,done,,g6,pnpm,24,vp v0.2.4,1,5
+gha,markdown-confluence/markdown-confluence,39192f0a294039b263aa98d20a35a115ae706570,done,,g3,pnpm,24,vp v0.3.0,2,6
+gha,mikesandoval10creator/Guardian-Praeventio,a9542dcb58937409c05a4c9aa6a53876202ec8ee,done,,g5,npm,24,vp v1.6.0,1,1
+gha,mrpiotr-dev/shortcutter,48ba381fdbec3409cddf88e848572ef2c2472648,done,,g8,pnpm,24,vp v1.6.0,1,3
+gha,mst-mkt/serenity-emoji,7c3cbbd19b8c83c18549349c22f40f5724ab73b2,done,,g6,pnpm,24,vp v0.2.9,1,1
+gha,mubeda/BibCode,b85871770bf3c80db310fc3a3701d1db10107ee3,done,,g6,pnpm,24,vp v1.1.0,2,6
+gha,nightire/ainotation,2c5c7aa311781be257ed431959640107aa086afc,done,,g1,pnpm,24,vp v0.2.9,1,6
+gha,noxaur/finite,1995b1a4433991519c21d055d3ed6b47888c5ddb,done,,g6,pnpm,24,vp v1.4.0,1,6
+gha,nulab/bee,d0d6bf18c23c0f45eb2032ddfeffb9bebe40a7d4,done,,g1,pnpm,22,vp v1.0.0,2,4
+gha,num-scope/pix,da01b3e12d2ed17705e1909c4f80a5daae80ddc3,done,,g2,pnpm,24,vp v0.2.4,1,6
+gha,onmax/comark-ui,5d5382cdb6fbbc108e9331657b294031212e6247,done,,g8,pnpm,24,vp v1.1.0,1,1
+gha,open-element/openelement,f0eb2b3640ded99b79dda13a70477b14402a6a7c,done,,g6,pnpm,24,vp v1.4.0,2,6
+gha,openstatusHQ/health,dd98e237d9336b5f603fd60e7c07c1c19e74d65d,done,,g8,pnpm,24,vp v1.1.0,2,6
+gha,orval-labs/orval,9d483e7066e2fc222f1595350f74127451d33977,fail,ENV_FAIL:install,g3,bun,22,,2,6
+gha,ottertrail/ottertrail,f2c97ad8809541adff53a4d90dcb84bf8aff4761,fail,ENV_FAIL:clone,g7,,,,1,0
+gha,ouzhou/react-canvas,3977607af96b848979d673f421ffe45793ff291e,done,,g6,pnpm,24,VITE+ - The Unified Toolchain for the Web,2,2
+gha,owocc/OpenScene,bd22d8b55175fcec0f45bb4b269f2d62871515ae,done,,g8,bun,24,vp v0.2.9,1,4
+gha,patryksztuczka/boberstack,37fc3b3db632fe190e8e5311ecb1a1de37fa3bee,done,,g4,pnpm,24,vp v1.4.0,1,3
+gha,peter-gy/anywidget-mcp,c1e08a1536f9302076728bafafa0892106075b97,done,,g6,pnpm,22,vp v0.2.4,1,4
+gha,peter-gy/pyobservablejs,bd4ef0f9e5913c06c40842c2ea15168ddd5074dc,done,,g7,pnpm,24,vp v1.4.0,1,2
+gha,phthalo-dev/typestyles,b314900deb6f2874fa3901a5044744d5a4be10fd,done,,g1,pnpm,24,vp v1.3.0,1,5
+gha,pitlane-tools/templates,dc54fa81877a71f08039e0d916935a0d60b1210a,fail,ENV_SKIP:no-cases,g1,pnpm,24,,1,0
+gha,pkc918/mpc-plus,db91f9f058ddb926caff393807679f71f386835a,done,,g2,npm,24,vp v0.3.0,1,4
+gha,pkishorez/monorepo,1df7ac7f301367fb5887494e095a18c870ea18f2,done,,g4,pnpm,24,vp v1.4.0,2,3
+gha,pondorasti/pondorasti,08e4578dab444a62d5aa602d89eee161246f352c,done,,g6,bun,24,vp v1.3.0,1,2
+gha,pradel/esbuild-node-externals,11df4dc1d20531e9640ce5cfb076309117162cad,done,,g3,pnpm,22,vp v0.2.7,1,4
+gha,pradel/stackspulse,b5f36229ddf8d310d946cece5aaefdecbb431f9e,done,,g2,pnpm,24,vp v1.3.0,1,3
+gha,qntx/nostr,bd794e21bf8e4ea6b7e8bee5063c9dc71690b362,done,,g7,bun,24,vp v1.5.0,1,3
+gha,qntx/wallet,f9f6a00fda6f612c2edf1aa5603c55583d2c92f4,done,,g2,bun,24,vp v1.4.0,1,6
+gha,raisiqueira/taipa,21253afd7bd99d0ad0edf4a10d00bdef4a510973,done,,g8,pnpm,24,vp v0.2.5,1,4
+gha,rectangular-labs/vite-plus-monorepo-template,55cf58c1042bc48b80c3d2a91e18019446f06c7b,fail,ENV_FAIL:install,g7,pnpm,24,,1,1
+gha,remoodle/heresy,f99b950a4738b448cccc5531b3b0d977c88f3dd5,done,,g1,pnpm,24,vp v0.3.0,2,6
+gha,ren-yamanashi/awscdk-lint,3009a597300b0c49596f29ed4c124a132ca04439,done,,g6,pnpm,24,vp v1.6.0,2,4
+gha,retronew/ui-kit,89c8e4d24448a36c5b088a3e6e69427a07924dd6,done,,g3,pnpm,24,vp v0.3.0,1,5
+gha,robertf224/party-stack,45791f6544288f97dd4662701d16d20a4ca8a73a,done,,g5,pnpm,24,vp v1.2.0,1,1
+gha,rycont/dalbit-yaksok,0672c3f7167ecf4dc009dc834b644c68bfa9d99a,done,,g2,pnpm,24,vp v1.4.0,1,1
+gha,ryoppippi/nix-vite-plus,5f825cf351c6b55760de73dacf1ecc5baaf6e9b0,fail,ENV_SKIP:no-cases,g4,pnpm,24,,2,0
+gha,rzzf/imgfmt,5ec6b089001808e440123d2159adf7e7c01670ec,done,,g8,pnpm,24,vp v0.2.6,2,3
+gha,sakura-flutter/tampermonkey-scripts,fea2535f3f0b3ce1f3c1a250bab181d5ef9f7a51,done,,g6,pnpm,24,vp v1.7.0,2,1
+gha,samebase/samebase,8c8b75aa5ec816179c9a3ea05d17f370a7fc1ff3,done,,g2,pnpm,24,vp v1.3.0,1,6
+gha,saminnet/flarewatch,b746a858ae96c137ae72ffd80413321b6b6383e7,done,,g1,pnpm,24,vp v1.6.0,1,4
+gha,scatool/cli,75844321de5b2fe84ff1e3d3cfb7be3f4f21c0eb,done,,g4,pnpm,24,vp v0.1.24,1,4
+gha,scatool/exscalibur,c596ff2afa26524dda7fb24e1222d673a9faa5f7,done,,g3,pnpm,24,vp v1.8.0,2,4
+gha,sergiodxa/monorepo,a02e72f0baabdf2cda53d1a3f32ef2449a59650d,done,,g2,bun,24,vp v0.3.3,1,1
+gha,shenghaoc/localcut,7d70721c693a79407fa1f12329715a3d744808af,done,,g2,pnpm,24,vp v1.1.0,1,6
+gha,shiguredo/media-processors,79c87cd5c066a0a9abea979044c38c69603a85e8,done,,g3,pnpm,24,vp v0.2.6,2,6
+gha,silen-z/fiveway,9b7e016ac2cff589e2b9a1779f161ae1c14682b7,done,,g1,pnpm,24,vp v0.3.1,1,2
+gha,simoncrypta/rwgql,ad8f671283fb699e0b301129853e50d72728c4fc,done,,g6,pnpm,24,vp v1.1.0,1,2
+gha,skygenesisenterprise/astron-collection,a603b78ad4a85520479a2c5ee2723ba05ae389c6,fail,ENV_FAIL:install,g7,pnpm,24,,1,6
+gha,spinualexandru/sourceshot,0b57263fd1b25986ffcdede0cb143e1435abc06b,done,,g8,pnpm,24,vp v1.4.0,1,4
+gha,stefvw93/weft,fc65dde27c37034dc10299e7ea5c0f32ed15edfc,done,,g6,pnpm,24,vp v0.2.7,1,5
+gha,stefvw93/wych,2dce577f5b11df736f765cc22a3bb2795bb83e06,done,,g1,pnpm,24,vp v0.3.3,1,3
+gha,supabitapp/supaterm,caa5789b33c24074ab2e365e31a2b8322313d38c,fail,ENV_FAIL:install,g8,pnpm,24,,1,6
+gha,svar-widgets/calendar,a16a9becd1c89bf8d1cfe12f7a51c840b5ebc0f1,done,,g8,pnpm,24,VITE+ - The Unified Toolchain for the Web,2,6
+gha,svar-widgets/comments,ee32874515d92d3a6eee01a79df2970db87e5d90,done,,g3,pnpm,24,vp v1.1.0,2,3
+gha,svar-widgets/filter,ec1cf306babdff53ddaa367b637599e8bcd50c17,done,,g1,pnpm,24,vp v1.1.0,2,5
+gha,svar-widgets/grid,838e99cbde1c733b47e7444a0390e85960afc66a,done,,g8,pnpm,24,vp v1.1.0,2,6
+gha,svar-widgets/tasklist,e27d713593af4c47787697f4074b2e46747aec82,done,,g4,pnpm,24,vp v1.1.0,2,3
+gha,svar-widgets/toolbar,f64eaa9719038a04cc91ce59066c41f5692f4c28,done,,g8,pnpm,24,vp v1.1.0,2,3
+gha,svar-widgets/uploader,c7ecc27e711bd980624055c7536a41cd15584a00,done,,g6,pnpm,24,vp v1.1.0,2,3
+gha,syumai/void-docs-ja-unofficial,39812a3849b88898a460474e6490e6e27faccccb,done,,g3,pnpm,24,vp v1.2.0,1,6
+gha,taskylizard/kanikou,1508039d57b1be1bd87ddf0526ec06dba54fee9a,done,,g3,pnpm,24,vp v0.2.4,1,3
+gha,tdeaks/stopcock,eccc22529636b420929726b0bca6eeeca28ea864,done,,g4,bun,24,vp v0.2.5,1,4
+gha,ted-too/relayit,cd49daf1221604aa19a9bce4a482c9f343d87024,done,,g4,bun,24,vp v1.7.0,2,6
+gha,tedix-hq/tedix,5d0695945d1e8d426f818df9c09e0dbcb8c9c0b9,done,,g5,bun,24,vp v1.7.0,1,3
+gha,telemetry-dev/telemetry,248a3a82b8e6be984749e7bc957a3fcec9884d5a,done,,g5,pnpm,24,vp v0.0.0,1,2
+gha,thedannywahl/cssdoc,97edb216e43ae22eb799a6756ccd77b74b803086,done,,g8,pnpm,24,vp v1.8.0,1,6
+gha,theogmiguel/houston,028fea51efc6aa458d815fbe37472e7cd7f39751,done,,g7,pnpm,24,vp v1.4.0,1,6
+gha,thomasfosterau/effect-connect,e19be7e6154bb66fa576e83af9f0b1ef154c1175,done,,g3,pnpm,24,vp v1.8.0,2,2
+gha,tinas/formtree,a7c551ff9e215c9e1cd298468f95ea97f68a3756,done,,g6,pnpm,24,vp v1.4.0,1,4
+gha,tobimori/dyad,06afa84996bab1d5ab6d71143fb2dd3e01bbc2cf,done,,g4,pnpm,24,vp v1.3.0,2,2
+gha,tobynguyen-works/oxim,06e231f03ab7016accadcfbed39bb995c3f92e63,done,,g7,pnpm,24,vp v1.3.0,1,5
+gha,tonyblu331/gerstner,c3e94d9eed250fb3c1bc4ab11e175e8460820555,fail,ENV_FAIL:install,g8,pnpm,24,,1,6
+gha,torusresearch/torus-cli,251b5ada7a41f113e0f5668d51a47882f708108e,done,,g8,npm,24,vp v1.5.0,2,1
+gha,trident-rm/herkules,41193dac2498e3b56c12c9f5829befa02094b160,done,,g6,pnpm,24,vp v0.3.0,1,6
+gha,tyler-mitchell/type-atlas,9c06f9f8c3753f9b66134a05adf3b6528c9bfdf9,done,,g1,pnpm,24,vp v0.2.9,1,6
+gha,ubugeeei-prod/oxlint-plugins,c0f2a1f192cd818f6910ac347847c44b8be431c5,done,,g1,pnpm,24,vp v0.1.24,1,6
+gha,ueberBrot/monque,adb2d2ae67d21a061536ecfd4bf74bbc96d4487e,done,,g1,bun,22,vp v1.6.0,1,6
+gha,uinaf/design,6550e770b5997b96c27e29652c1d2f6b2250e189,done,,g7,pnpm,24,vp v1.6.0,1,2
+gha,unplugin/unplugin-turbo-console,35f094c5203c7ae25e1843401790d1e1d03b8395,done,,g4,pnpm,24,vp v1.1.0,2,2
+gha,uwu/flora,daf77dacf1c077859ad286b032057a32d000f0c9,done,,g3,pnpm,24,vp v0.2.1,1,2
+gha,vadimvalov/zhongwen,56e51ef898b88c03a567bfd63c380b89ff2ebfd9,done,,g6,pnpm,24,vp v0.2.2,2,2
+gha,vaebe/ccui,22ad5442b959905996975d2bfcf6fbb4fcea5415,done,,g4,pnpm,24,vp v0.0.0,2,6
+gha,vemonet/typodown,7e96232cb3e21fc90790c06943c70d4835472de3,fail,ENV_FAIL:install,g8,npm,24,,1,3
+gha,vite-hub/vitehub,abddfce45b3a78974142128ca34d7b9e6efb9c99,done,,g6,pnpm,24,vp v1.7.0,1,6
+gha,vuejs-ai/vue-tui,1fa714f054be67eb42243769dbf988686169f550,done,,g8,pnpm,24,vp v0.2.6,2,3
+gha,wangfire/cdss,cd40093b270f47ccb362a824e712d669b4143dbd,done,,g8,pnpm,24,VITE+ - The Unified Toolchain for the Web,1,1
+gha,webrune-tim/The-Autonomy-Protocol,f1522979a36dbfae1c35dc02228ac0e505bcdbae,done,,g2,pnpm,24,vp v0.2.9,1,6
+gha,wildflowerhealthio/Wildflower,4f8e1c0052271255ab065dde557ff93cb5987b7d,done,,g8,pnpm,24,vp v1.7.0,1,6
+gha,x-ryoppippi/nishiki,2e64065565034176c920fa9c9d0386acab92d449,done,,g1,pnpm,24,vp v1.6.0,1,4
+gha,xcvzmoon/pdfcn-vue,7f843cfe0f1db36cedfd80721dbf48d3232c1725,done,,g7,pnpm,24,vp v1.0.0,1,6
+gha,xmlking/chakra,a8a5b438e7a5bb1ae71e579bbfeea65b1f24a728,fail,ENV_FAIL:install,g8,bun,24,,1,2
+gha,yangshun/tilery,5407bea5938b3d19b33ed4715568d887cd03b0d0,done,,g6,pnpm,22,vp v1.0.0,2,2
+gha,yielded-dev/agent,925ab0c1e57a4c7747ba390caa1344445291bdf4,done,,g1,bun,24,vp v1.1.0,1,6
+gha,yielded-dev/sync,69ee4c3214e1bc2da9fd007bda2f72c4e0b1c093,done,,g4,bun,24,vp v1.4.0,1,6
+gha,yldm-tech/forma,47e6567fdc5d6b03393f5a4eeedf0b163ea5fc92,done,,g3,pnpm,24,vp v1.3.0,2,6
+gha,yssf-c/glui,7ed03706079d846875ab9fbd5502f9f972f6a5fa,fail,ENV_FAIL:install,g8,npm,24,,2,6
+gha,yuichkun/unworklet,eaaa0b2db3b97d5de604203ff5eed8d923d61937,done,,g4,pnpm,24,vp v0.1.24,1,6
+gha,zintljs/zintl,ee046d6b1fc8637fe0d7b0f49c2f31ff7f04e273,done,,g6,pnpm,24,vp v0.2.9,2,6

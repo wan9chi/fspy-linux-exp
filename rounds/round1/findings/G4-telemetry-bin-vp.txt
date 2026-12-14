@@ -1,0 +1,21 @@
+G4 — telemetry-dev/telemetry c1-build MISS 18 (VM, aarch64) → spelling only: new records the same file with a `/./` component
+
+Case: `vp run --no-cache -r build` (the repo's own vp runs `vp pack` in 18 workspace packages).
+MISS rows: main `Read $REPO/packages/<pkg>/node_modules/.bin/vp` for all 18 packages.
+
+Checks:
+- strace of an untracked run (lane t2, trace=%file,%process): every package process runs
+  `execve("./node_modules/.bin/vp", ["vp", "pack"], …)` with cwd `packages/<pkg>`, then opens and stats
+  `./node_modules/.bin/vp` (relative spelling, 2–4 syscalls per package). There is no absolute `.bin/vp` spelling.
+- new1, new2 and main all record `Read $REPO/packages/<pkg>/./node_modules/.bin/vp` for all 18 packages (18 rows each):
+  the relative path joined with the cwd, kept as the program spelled it. Main additionally records the normalized
+  spelling without `/./`; those 18 rows are the MISS.
+- Minimal repro: `/bin/sh -c vp` with PATH=<dir>/node_modules/.bin, `.bin/vp` either a symlink to a
+  `#!/usr/bin/env node` script (npm/bun layout) or a pnpm shell shim: new and main both record `.bin/vp` and the
+  target script.
+Verdict: new records every one of these accesses; only the spelling differs. The analyzer's spelling bucket now also
+normalizes `/./` (before: only `/..`). After re-classification: MISS 0, miss_spelling 18.
+Correction: a first version of this note (22:24Z) said the untracked run never touches `.bin/vp`. That grep searched
+only the absolute spelling and missed the relative one; the conclusion is replaced by the one above.
+Repro: EXP_RESULTS=~/exp/triage/telemetry/results harness/lane.py prep --lane t2 telemetry-dev__telemetry;
+       ~/exp/triage/telemetry-run.sh (strace kept as ~/exp/triage/telemetry/u.strace.gz)

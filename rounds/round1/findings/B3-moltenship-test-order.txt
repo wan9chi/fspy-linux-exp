@@ -1,0 +1,29 @@
+B3 — Moltenship/time c2-a11y BREAK (VM, aarch64) → test-order dependency selected by Vitest's results cache
+
+Case: `vp run --no-cache a11y` (tools/a11y: Vitest browser mode, Playwright Chromium headless shell, 54 files, 783
+tests, one page per project since maxWorkers = ceil(availableParallelism / 2) = 1 on 2 CPUs). Commit 716049050d57.
+Soak: new1, new2, new_r failed the same 4 tests of tests/overlap-layout.a11y.tsx ("a covered event rises while hovered
+or focused" ltr/rtl, "a covered booking rises while hovered or focused" ltr/rtl: z-index 'auto' instead of '10' /
+elementFromPoint returns another button after userEvent.hover); untracked, main, untracked_r passed.
+
+Mechanism: Vitest's default sequencer orders files by the previous run's results (node_modules/.vite/vitest/<hash>/
+results.json): files that failed last time first, the rest by cached duration, longest first. overlap-layout fails
+when it runs after the long parity/demo-parity files in the same page, and passes when it runs early.
+  soak order (position of overlap-layout among 54 files, previous run's outcome):
+    untracked 6 (first run; partial cache)        pass
+    new1     14 (after a passing run)              FAIL
+    main      4 (after new1 failed → failed-first) pass
+    new2     14 (after main passed)                FAIL
+    untracked_r 4 (after new2 failed)              pass
+    new_r    14 (after untracked_r passed)         FAIL
+  The harness's mode order made every new run follow a passing run.
+
+Triage (lane t1, CPUs 6-7, full case, ~/exp/triage/time-a11y-full.sh; results ~/exp/triage/time/full):
+  overlap-layout alone: 41/41 pass in untracked ×2, new ×3, main ×1.
+  full case 1 new: overlap at 6 (cache from the single-file runs) → 783 passed.
+  full case 2 untracked: overlap at 14 (after a passing run) → the same 4 tests FAIL, rc 1.
+  full case 3 new: overlap first in its project (after the failing run) → 783 passed.
+  full case 4 main: overlap at 14 (after a passing run) → the same 4 tests FAIL.
+  Outcome follows the file order in both directions, for untracked, new and main alike.
+
+Verdict: test-suite order dependency, reproduced untracked; not caused by the new backend.

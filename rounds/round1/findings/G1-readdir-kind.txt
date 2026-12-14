@@ -1,0 +1,10 @@
+G1  MISS_KIND "ReadDir>Read": main records ReadDir, new records only Read for the same directory.
+Verdict: false positive in main (not a tracker bug).
+Evidence (strace -f -y of the untracked run in a fresh copy, harness/triage-dirs.sh):
+  pingdotgg/t3code c2-knip-check: 49 such dirs -> 40 opened with O_DIRECTORY and never getdents64'd, 8 opendir failed (ENOENT), 1 created by the task itself (state differs in fresh copy), 0 listed.
+  langgenius/dify c5-knip: 15 such dirs -> 15 opened only, 0 listed.
+  Earlier (smoke) dify c1: vp's workspace walker opens every package subdir with O_DIRECTORY|O_NONBLOCK and never reads it.
+Mechanism: main's LD_PRELOAD hooks opendir/fdopendir/scandir and reports ReadDir at open time; new reports ReadDir on getdents/getdents64 (fspy_preload_linux/src/report.rs) and ignores O_DIRECTORY opens (#991, known).
+Effect on caching: new does not lose any directory listing; main adds spurious ReadDir inputs (spurious misses only).
+Note: before trailing-slash normalisation most of this group was representation only (main "dir/" vs new "dir").
+Repro: VM: ~/exp/harness/triage-dirs.sh pingdotgg__t3code c2-knip-check

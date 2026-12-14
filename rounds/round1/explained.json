@@ -1,0 +1,270 @@
+{
+ "videojs/video.js c5-site-api-docs-generate": "G2 nondeterminism: race between tsdown's parallel dev/default builds decides which TypeScript resolution probes tsgo makes; new records every outcome (findings/G2-videojs-ts-probes.txt)",
+ "videojs/video.js c6-typecheck-workspace": "G2 nondeterminism, same race as c5 (findings/G2-videojs-ts-probes.txt); codespace c6 (MISS 15, react dist probes) is the same race",
+ "nkzw-tech/fate c2-build-docs": "symlink alias: main also opened shiki's json.mjs through the pnpm symlink .pnpm/shiki@4.6.0/node_modules/@shikijs/langs; new1, new2 and main all recorded the real path .pnpm/@shikijs+langs@4.6.0/.../dist/json.mjs, so the file is tracked (checked by hand; checkout gone before the alias rule existed)",
+ "wobsoriano/trpc-nuxt c1-build-lib MAPS": "M1 nondeterminism: the build is bimodal (~1950 or ~3100 mappings) in every mode, untracked reached 3166 in a rerun (findings/M1-trpc-nuxt-maps.txt)",
+ "zyyyyynnn/Prelude c3-test-smoke FLAKY": "F1: Playwright toBeVisible timeout under load; the other 5 new runs all pass (findings/F1-prelude-playwright.txt)",
+ "halo-dev/halo c4-app-test-unit BREAK": "B1: halo's root vitest run exits 1 on an unhandled 'requestAnimationFrame is not defined' after jsdom teardown (all 373 tests pass); reproduced untracked in triage (2 of 3 untracked runs failed, new 3 of 3 passed). findings/B1-halo-test-unit.txt",
+ "halo-dev/halo MAIN_FAIL (5 cases)": "main backend: 'Failed to spawn process: Invalid argument (os error 22)'; new and untracked fine",
+ "soybeanjs/vean-ui c1-build-ui MISS": "G3: TypeScript JS-extension fallback probes under @types/node; the program skips 6 names in some runs, reproduced untracked under strace and under main; new recorded all 39 in 7/7 triage runs. findings/G3-vean-ui-types-node-probes.txt",
+ "cloudflare/kumo c1-build-docs MISS (codespace)": "per-run Astro chunk hash, all lowercase; rule added, MISS 0",
+ "aletheics/zeno c1-test MISS": "git object names and mkdtemp suffixes; rules added, MISS 0",
+ "ubugeeei-prod/ox-content c2/c5 MISS (re-analysis)": "analyzer re-analysis bug dropped stored symlink targets; restored, MISS 0 (as at run time)",
+ "EXTRA (all cases)": "E1: accesses main fails to record \u2014 mostly statx/readlinkat from multithreaded processes (main records 24\u201343% of tsrs/linter-node paths, new 98\u2013100%), 72\u201379% failed lookups. findings/E1-extra-attribution.txt",
+ "areal-project/AReaL-Harness c5-verify-ci-suite MAPS": "M2: sampling noise on short-lived processes; untracked alone spans 328\u2013850 peak maps over 4 reruns, new 332\u2013909, main 331\u2013856. findings/M2-areal-maps-sampling.txt",
+ "wobsoriano/trpc-nuxt c3-test MISS (codespace)": "G3 signature: TypeScript JS-extension fallback probes for http/http2 under @types/node skipped by both new runs, probed by main; mechanism reproduced untracked in G3",
+ "telemetry-dev/telemetry c1-build MISS": "G4: spelling only. The program execs ./node_modules/.bin/vp from each package dir; new records packages/<pkg>/./node_modules/.bin/vp (main records that and the normalized spelling). Spelling bucket now normalizes /./; MISS 0 after re-classification. findings/G4-telemetry-bin-vp.txt",
+ "onmax/comark-ui c1-packages-build": "G5 nondeterminism: the tsdown process probes /home/chwan/<pkg>/package.json (a program-truncated home path, all ENOENT) in some runs only; 3 triage rounds: untracked strace 0/5/0, main 0/0/0, new 0/0/0 (findings/G5-comark-ui-home-probes.txt)",
+ "agritheory/stonecrop c5-lint": "G6 nondeterminism: the lint resolver probes <component>.vue/package.json for a different subset of components in every run (main-only ApprovalsPanel, new1-only CollaborationPanel, new2-only AttachmentsPanel/BlockEditorTableDemo; new1 vs new2 differ by 4). findings/G6-stonecrop-vue-package-probes.txt",
+ "alexgaudon/tallyo c2-check-types MAPS": "M3 sampling noise: 3 reruns, untracked 196\u2013684, new 207\u2013544, main 266\u2013472 peak maps (findings/M3-tallyo-maps-sampling.txt)",
+ "theogmiguel/houston c3-build": "G7 nondeterminism: root postcss.config.* probes happen in some runs only; reruns new1 6/6/0, main 0/6/6, new2 6/6/6 (findings/G7-houston-postcss-probes.txt)",
+ "chenxin-yan/crust c4-build-task (codespace)": "G8 nondeterminism: Read/ReadWrite of the TMPDIR itself happen in some runs only (codespace untracked 0/2 under strace, main 2/3, new 0/8; VM all modes); new records such opens like main in synthetic tests and as often across all cases (findings/G8-crust-tmpdir-and-prune.txt)",
+ "chenxin-yan/crust c1-build-task (codespace)": "G8 harness artefact: a prune deleted $TOOLS/bun-cache between new1 and main, so main alone re-downloaded (findings/G8-crust-tmpdir-and-prune.txt)",
+ "samebase/samebase c6-ci-workspace": "G9 nondeterminism: the optional peer @alchemy.run/frontend-frameworks/package.json (ENOENT) is read in some runs only: reruns untracked 0/0, new1 0/1, main 0/0, new2 0/0; soak main 1 (findings/G9-samebase-optional-peer.txt)",
+ "cabinet-fe/ultra-ui c1-build": "G10 nondeterminism: src/{ai,reactive,shared}/node_modules probes happen in some runs only; 8 runs of new inside strace: the probes strace saw equal new's CSV in every run (findings/G10-ultra-ui-node-modules-probes.txt)",
+ "soybeanjs/vean-ui c1-build-ui (codespace)": {
+  "group": "G3",
+  "class": "MISS",
+  "note": "MISS 12: main JS-extension probes for @types/node {events,http,https,inspector,net,vm}.{js,jsx}; same signature as VM c1 (G3), reproduced untracked under strace"
+ },
+ "soybeanjs/vean-ui c2-build-docs (codespace)": {
+  "group": "G3",
+  "class": "MISS",
+  "note": "MISS 12: main JS-extension probes for @types/node {events,http,https,inspector,net,vm}.{js,jsx}; same signature as VM c1 (G3), reproduced untracked under strace"
+ },
+ "kenn-io/forge c1-check (codespace)": {
+  "group": "F2",
+  "class": "FLAKY",
+  "note": "Effect CLI exits 130 with no output; reproduced untracked (run 1 rc 130, 335 s)"
+ },
+ "AndersCan/mantaq c1-ready": {
+  "group": "F3",
+  "class": "FLAKY",
+  "note": "first run generates .d.ts files that fail vp check in every later run incl. untracked_r"
+ },
+ "tobynguyen-works/oxim c5-build": {
+  "group": "F4",
+  "class": "FLAKY",
+  "note": "dist race in parallel builds; main fails the same way"
+ },
+ "dimaggi-ai/d4research c3-test-ui-regressions": {
+  "group": "F5",
+  "class": "FLAKY",
+  "note": "single Playwright waitFor timeout in new1; reruns pass"
+ },
+ "Koutaro-Hanabusa/myslides c5-setup-browser": {
+  "group": "S1",
+  "class": "BREAK",
+  "note": "playwright install --with-deps \u2192 sudo: \"no new privileges\" flag set (seccomp needs NO_NEW_PRIVS); setuid out of scope (\u00a78)"
+ },
+ "SegaraRai/fetchlet c6-setup-browser": {
+  "group": "S1",
+  "class": "BREAK",
+  "note": "playwright install --with-deps \u2192 sudo: \"no new privileges\" flag set (seccomp needs NO_NEW_PRIVS); setuid out of scope (\u00a78)"
+ },
+ "Moltenship/time c2-a11y": {
+  "group": "B3",
+  "class": "BREAK",
+  "note": "test-order dependency selected by vitest results cache; reproduced untracked and main"
+ },
+ "webrune-tim/The-Autonomy-Protocol c6-build-storybook": {
+  "group": "G6",
+  "class": "MISS",
+  "note": "one *.stories.svelte.tsx/tsconfig.json probe per run, a different story each run"
+ },
+ "Thisisjuke/skills-benchmark c4-instructions": {
+  "group": "M3",
+  "class": "MAPS",
+  "note": "0.25 s run, 2 samples; untracked/main samples missed node"
+ },
+ "chlbri/new-package c6-rm": {
+  "group": "F3",
+  "class": "FLAKY",
+  "note": "the task deletes node_modules (vp) \u2014 later runs cannot start; untracked_r rc 127"
+ },
+ "All-Of-Us-Mods/Moondark c2-build (gha)": {
+  "group": "F4",
+  "class": "BREAK",
+  "note": "two concurrent apps/dashboard builds race on .svelte-kit/output; VM untracked failed on the same file"
+ },
+ "zintljs/zintl c2-browsers (gha)": {
+  "group": "S1",
+  "class": "BREAK",
+  "note": "sudo blocked by NO_NEW_PRIVS (setuid out of scope)"
+ },
+ "Koutaro-Hanabusa/myslides c5-setup-browser (gha)": {
+  "group": "S1",
+  "class": "BREAK",
+  "note": "sudo blocked by NO_NEW_PRIVS (setuid out of scope)"
+ },
+ "SegaraRai/fetchlet c6-setup-browser (gha)": {
+  "group": "S1",
+  "class": "BREAK",
+  "note": "sudo blocked by NO_NEW_PRIVS (setuid out of scope)"
+ },
+ "Moltenship/time c2-a11y (gha)": {
+  "group": "B3",
+  "class": "BREAK",
+  "note": "same order dependency (new runs follow passing runs)"
+ },
+ "AndersCan/mantaq c1-ready (gha)": {
+  "group": "F3",
+  "class": "FLAKY",
+  "note": "first run generates .d.ts files"
+ },
+ "chlbri/new-package c6-rm (gha)": {
+  "group": "F3",
+  "class": "FLAKY",
+  "note": "task deletes node_modules"
+ },
+ "shenghaoc/localcut c1-check (codespace)": {
+  "group": "F6",
+  "class": "BREAK",
+  "note": "100 ms wall-clock assertion under load; quiet reruns pass 8/8"
+ },
+ "everton-dgn/boilerplate_solidjs c6-build (gha)": {
+  "group": "M4",
+  "class": "MAPS",
+  "note": "untracked's sample missed bun.native; codespace rerun round 2 untracked 1118 vs main 1122 vs new 1132-1136 (findings/M4-bun-native-sampling.txt)"
+ },
+ "ted-too/relayit c3-build (gha)": {
+  "group": "M4",
+  "class": "MAPS",
+  "note": "same as everton; rerun round 2 untracked 1332 vs main 1342 vs new 1354 (findings/M4-bun-native-sampling.txt)"
+ },
+ "liangmiQwQ/vue-oxlint-toolkit c1-vue-oxlint-toolkit-build-debug (gha)": {
+  "group": "M5",
+  "class": "MAPS",
+  "note": "Actions untracked was a 47 s cold run; codespace warm untracked 1001 vs main 1023 vs new 945-1021 (findings/M5-liangmi-monque-maps.txt)"
+ },
+ "ueberBrot/monque c3-generate-api (gha)": {
+  "group": "M5",
+  "class": "MAPS",
+  "note": "single high new2 sample (9026; new1 6117, main 5912); codespace reruns all modes within 4% (findings/M5-liangmi-monque-maps.txt)"
+ },
+ "boardsesh/boardsesh c1-typecheck (codespace)": {
+  "group": "B6",
+  "class": "CRASH_SIG",
+  "note": "BLOCKER: Wasmtime frees its per-thread sigaltstack without SS_DISABLE; trapped exit rt_sigprocmask -> SIGSEGV (findings/B6-boardsesh-wasmtime-altstack.txt)"
+ },
+ "JPSAUD501/j3-bots c5-scripted (gha)": {
+  "group": "G11",
+  "class": "MISS",
+  "note": "exec through symlinks in a deleted temp dir: main also reports the resolved /usr/bin target, new the spelled path (findings/G11-j3-bots-exec-through-symlink.txt)"
+ },
+ "eliesgalvira/celda c4-resistencia (gha)": {
+  "group": "G12",
+  "class": "MISS",
+  "note": "main's own preload library read; new has none (findings/G12-celda-main-preload.txt)"
+ },
+ "eliesgalvira/celda c5-deriva (gha)": {
+  "group": "G12",
+  "class": "MISS",
+  "note": "main's own preload library read; new has none (findings/G12-celda-main-preload.txt)"
+ },
+ "AndersCan/justus c1-test (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "SegaraRai/stillwind c4-stillwind-native-build-bindin (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "UnDuoMe/unduo.me c6-check-plugin (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "Threadlines/threadlines c6-test (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "dimaggi-ai/d4research c3-test-ui-regressions (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "dimaggi-ai/d4research c4-test-ui-regression-guards (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "jamiedavenport/policystack c3-test (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "marimo-team/marimohub c2-test (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "garden-co/jazz c5-build-vercel-docs (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "vaebe/ccui c2-docs-build (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "yuichkun/unworklet c6-test (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "ItsWendell/palot c6-package (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "dillionverma/bitlatch c5-latch-desktop-package-linux (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "PluxelJS/pluxel c6-workspace-typecheck (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "brandhaug/b2b-saas-starter c3-dead-code (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "hamedniroomand/nuxt-layerscope c6-ready (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "zintljs/zintl c1-verify (gha)": {
+  "group": "G13",
+  "class": "MISS",
+  "note": "per-run random names (temp suffixes, hashes, pid/time logs); new runs recorded the same paths under their own names (findings/G13-per-run-random-names.txt)"
+ },
+ "discordkit/discordkit c2-typegen (gha)": {
+  "group": "G7",
+  "class": "MISS",
+  "note": "root postcss config probes in some runs only; on the VM new1/new2/main all recorded them (1/1/1)"
+ },
+ "vite-hub/vitehub c4-build (gha)": {
+  "group": "G9",
+  "class": "MISS",
+  "note": "missing optional peers' package.json (sass, less, stylus, ...) read in main's Actions run only; no VM run in any mode read them"
+ },
+ "stefvw93/weft c5-build-static (gha)": {
+  "group": "G3",
+  "class": "MISS",
+  "note": "TypeScript extension probes of a hashed dist file vary per run; VM main 4 / new1 4 / new2 2"
+ },
+ "webrune-tim/The-Autonomy-Protocol c6-build-storybook (gha)": {
+  "group": "G6",
+  "class": "MISS",
+  "note": "per-run subset of <story>.svelte.tsx/tsconfig.json probes (1/1/1 such probes, different story)"
+ }
+}

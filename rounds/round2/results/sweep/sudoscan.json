@@ -1,0 +1,68 @@
+[
+ {
+  "machine": "vm",
+  "repo": "SegaraRai__fetchlet",
+  "case": "c6-setup-browser",
+  "files": [
+   "new1.err",
+   "new1_r.err",
+   "new2.err",
+   "new2_r.err"
+  ]
+ },
+ {
+  "machine": "x86",
+  "repo": "Koutaro-Hanabusa__myslides",
+  "case": "c5-setup-browser",
+  "files": [
+   "new1.err",
+   "new1_r.err",
+   "new2.err",
+   "new2_r.err"
+  ]
+ },
+ {
+  "machine": "x86",
+  "repo": "SegaraRai__fetchlet",
+  "case": "c6-setup-browser",
+  "files": [
+   "new1.err",
+   "new1_r.err",
+   "new2.err",
+   "new2_r.err"
+  ]
+ },
+ {
+  "machine": "x86",
+  "repo": "zintljs__zintl",
+  "case": "c2-browsers",
+  "files": [
+   "new1.err",
+   "new1_r.err",
+   "new2.err",
+   "new2_r.err"
+  ]
+ },
+ {
+  "machine": "arm",
+  "repo": "Koutaro-Hanabusa__myslides",
+  "case": "c5-setup-browser",
+  "files": [
+   "new1.err",
+   "new1_r.err",
+   "new2.err",
+   "new2_r.err"
+  ]
+ },
+ {
+  "machine": "arm",
+  "repo": "SegaraRai__fetchlet",
+  "case": "c6-setup-browser",
+  "files": [
+   "new1.err",
+   "new1_r.err",
+   "new2.err",
+   "new2_r.err"
+  ]
+ }
+]

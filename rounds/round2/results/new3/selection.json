@@ -1,0 +1,2443 @@
+{
+ "seed": 1117,
+ "machines": {
+  "x86": {
+   "entries": [
+    {
+     "slug": "dineug__erd-editor",
+     "repo": "dineug/erd-editor",
+     "selected": {
+      "c6-test": [
+       "sweep:MAPS"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-build",
+      "c3-build",
+      "c4-build",
+      "c5-build",
+      "c6-test"
+     ],
+     "cost": 3302,
+     "case_secs": {
+      "c1-build": 160.2,
+      "c2-build": 124.2,
+      "c3-build": 131.8,
+      "c4-build": 164.1,
+      "c5-build": 147.4,
+      "c6-test": 2493.0
+     }
+    },
+    {
+     "slug": "Lingwcy__eta",
+     "repo": "Lingwcy/eta",
+     "selected": {
+      "c4-eta-bot-test": [
+       "sweep:SLOW"
+      ],
+      "c5-eta-bot-verify-package": [
+       "sweep:BREAK"
+      ]
+     },
+     "run_cases": [
+      "c1-eta-agent-build",
+      "c2-eta-computer-use-build",
+      "c3-eta-core-build",
+      "c4-eta-bot-test",
+      "c5-eta-bot-verify-package"
+     ],
+     "cost": 3173,
+     "case_secs": {
+      "c1-eta-agent-build": 6.8,
+      "c2-eta-computer-use-build": 4.1,
+      "c3-eta-core-build": 13.4,
+      "c4-eta-bot-test": 3078.0,
+      "c5-eta-bot-verify-package": 10.8
+     }
+    },
+    {
+     "slug": "usekaneo__kaneo",
+     "repo": "usekaneo/kaneo",
+     "selected": {
+      "c1-build": [
+       "A5",
+       "A5"
+      ],
+      "c4-typecheck": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-test",
+      "c3-test-integration",
+      "c4-typecheck"
+     ],
+     "cost": 2459,
+     "case_secs": {
+      "c1-build": 100.8,
+      "c2-test": 1725.6,
+      "c3-test-integration": 409.3,
+      "c4-typecheck": 163.7
+     }
+    },
+    {
+     "slug": "cascivo__cascivo",
+     "repo": "cascivo/cascivo",
+     "selected": {
+      "c1-build": [
+       "A5",
+       "A5"
+      ],
+      "c4-check": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-cascivo-json-playground-build",
+      "c3-cascivo-app-build",
+      "c4-check"
+     ],
+     "cost": 2327,
+     "case_secs": {
+      "c1-build": 964.9,
+      "c2-cascivo-json-playground-build": 5.9,
+      "c3-cascivo-app-build": 208.5,
+      "c4-check": 797.5
+     }
+    },
+    {
+     "slug": "openstatusHQ__health",
+     "repo": "openstatusHQ/health",
+     "selected": {
+      "c2-test-dist": [
+       "sig:next_build"
+      ],
+      "c3-check-treeshake": [
+       "sig:next_build"
+      ],
+      "c4-build": [
+       "sig:next_build"
+      ],
+      "c5-test-all": [
+       "sig:next_build"
+      ],
+      "c6-build": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-check-versions",
+      "c2-test-dist",
+      "c3-check-treeshake",
+      "c4-build",
+      "c5-test-all",
+      "c6-build"
+     ],
+     "cost": 2167,
+     "case_secs": {
+      "c1-check-versions": 1.2,
+      "c2-test-dist": 371.6,
+      "c3-check-treeshake": 327.1,
+      "c4-build": 323.7,
+      "c5-test-all": 761.2,
+      "c6-build": 322.1
+     }
+    },
+    {
+     "slug": "SegaraRai__fetchlet",
+     "repo": "SegaraRai/fetchlet",
+     "selected": {
+      "c5-check-format": [
+       "sig:vitest_threads"
+      ],
+      "c6-setup-browser": [
+       "sweep:BREAK"
+      ]
+     },
+     "run_cases": [
+      "c1-fetchlet-internal-apps-websit",
+      "c2-fetchlet-web-build",
+      "c3-test-conformance",
+      "c4-check-types",
+      "c5-check-format",
+      "c6-setup-browser"
+     ],
+     "cost": 1825,
+     "case_secs": {
+      "c1-fetchlet-internal-apps-websit": 78.6,
+      "c2-fetchlet-web-build": 8.2,
+      "c3-test-conformance": 1306.4,
+      "c4-check-types": 353.1,
+      "c5-check-format": 6.3,
+      "c6-setup-browser": 12.6
+     }
+    },
+    {
+     "slug": "boardsesh__boardsesh",
+     "repo": "boardsesh/boardsesh",
+     "selected": {
+      "c1-typecheck": [
+       "A5",
+       "A5",
+       "A5:B6"
+      ],
+      "c5-check-velvet-tokens": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-typecheck",
+      "c2-check-public-api-openapi",
+      "c3-check-docs",
+      "c4-check-i18n",
+      "c5-check-velvet-tokens"
+     ],
+     "cost": 1448,
+     "case_secs": {
+      "c1-typecheck": 1348.4,
+      "c2-check-public-api-openapi": 2.0,
+      "c3-check-docs": 5.7,
+      "c4-check-i18n": 8.2,
+      "c5-check-velvet-tokens": 1.4
+     }
+    },
+    {
+     "slug": "discordkit__discordkit",
+     "repo": "discordkit/discordkit",
+     "selected": {
+      "c3-e2e": [
+       "sweep:FIX_REGRESSION",
+       "A5"
+      ],
+      "c6-lint": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-typegen",
+      "c3-e2e",
+      "c4-smoke",
+      "c5-build",
+      "c6-lint"
+     ],
+     "cost": 1362,
+     "case_secs": {
+      "c1-build": 135.0,
+      "c2-typegen": 16.3,
+      "c3-e2e": 868.1,
+      "c4-smoke": 3.1,
+      "c5-build": 128.8,
+      "c6-lint": 78.5
+     }
+    },
+    {
+     "slug": "cloudflare__vinext",
+     "repo": "cloudflare/vinext",
+     "selected": {
+      "c1-build": [
+       "sig:next_build"
+      ],
+      "c2-check": [
+       "sig:next_build"
+      ],
+      "c4-cloudflare-workers-response-s": [
+       "sig:next_build"
+      ],
+      "c5-vinext-cloudflare-test": [
+       "sig:next_build"
+      ],
+      "c6-vinext-build": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-check",
+      "c3-knip",
+      "c4-cloudflare-workers-response-s",
+      "c5-vinext-cloudflare-test",
+      "c6-vinext-build"
+     ],
+     "cost": 1339,
+     "case_secs": {
+      "c1-build": 39.8,
+      "c2-check": 77.1,
+      "c3-knip": 31.1,
+      "c4-cloudflare-workers-response-s": 493.3,
+      "c5-vinext-cloudflare-test": 575.3,
+      "c6-vinext-build": 26.7
+     }
+    },
+    {
+     "slug": "TypeCellOS__BlockNote",
+     "repo": "TypeCellOS/BlockNote",
+     "selected": {
+      "c5-build-site": [
+       "A5",
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-lint",
+      "c3-test",
+      "c4-build",
+      "c5-build-site"
+     ],
+     "cost": 1300,
+     "case_secs": {
+      "c1-build": 529.2,
+      "c2-lint": 66.2,
+      "c3-test": 208.7,
+      "c4-build": 3.4,
+      "c5-build-site": 354.7
+     }
+    },
+    {
+     "slug": "AndersCan__mantaq",
+     "repo": "AndersCan/mantaq",
+     "selected": {
+      "c1-ready": [
+       "sweep:FLAKY"
+      ]
+     },
+     "run_cases": [
+      "c1-ready"
+     ],
+     "cost": 1207,
+     "case_secs": {
+      "c1-ready": 1147.4
+     }
+    },
+    {
+     "slug": "jamiedavenport__stet",
+     "repo": "jamiedavenport/stet",
+     "selected": {
+      "c3-tc": [
+       "A5",
+       "A5"
+      ],
+      "c4-build": [
+       "A5",
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-cf-typegen",
+      "c2-knip",
+      "c3-tc",
+      "c4-build"
+     ],
+     "cost": 1142,
+     "case_secs": {
+      "c1-cf-typegen": 15.2,
+      "c2-knip": 24.8,
+      "c3-tc": 467.6,
+      "c4-build": 466.6
+     }
+    },
+    {
+     "slug": "Moltenship__time",
+     "repo": "Moltenship/time",
+     "selected": {
+      "c4-build": [
+       "A5",
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-ready-checks",
+      "c2-a11y",
+      "c3-registry-e2e",
+      "c4-build"
+     ],
+     "cost": 1096,
+     "case_secs": {
+      "c1-ready-checks": 220.4,
+      "c2-a11y": 602.3,
+      "c3-registry-e2e": 59.0,
+      "c4-build": 153.9
+     }
+    },
+    {
+     "slug": "xaviergonz__mobx-keystone",
+     "repo": "xaviergonz/mobx-keystone",
+     "selected": {
+      "c4-mobx-keystone-test": [
+       "sig:swc"
+      ],
+      "c5-mobx-keystone-test-ci": [
+       "sig:swc"
+      ]
+     },
+     "run_cases": [
+      "c1-mobx-keystone-build",
+      "c2-mobx-keystone-build-docs",
+      "c3-benchmark-build",
+      "c4-mobx-keystone-test",
+      "c5-mobx-keystone-test-ci"
+     ],
+     "cost": 913,
+     "case_secs": {
+      "c1-mobx-keystone-build": 12.2,
+      "c2-mobx-keystone-build-docs": 34.1,
+      "c3-benchmark-build": 14.3,
+      "c4-mobx-keystone-test": 331.5,
+      "c5-mobx-keystone-test-ci": 461.3
+     }
+    },
+    {
+     "slug": "areal-project__AReaL-Harness",
+     "repo": "areal-project/AReaL-Harness",
+     "selected": {
+      "c5-verify-ci-suite": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-desktop-build",
+      "c2-build-suite",
+      "c3-types-suite",
+      "c4-verify-suite",
+      "c5-verify-ci-suite"
+     ],
+     "cost": 795,
+     "case_secs": {
+      "c1-desktop-build": 2.4,
+      "c2-build-suite": 49.4,
+      "c3-types-suite": 67.5,
+      "c4-verify-suite": 563.5,
+      "c5-verify-ci-suite": 52.5
+     }
+    },
+    {
+     "slug": "zyyyyynnn__Prelude",
+     "repo": "zyyyyynnn/Prelude",
+     "selected": {
+      "c3-test-smoke": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-check",
+      "c2-build",
+      "c3-test-smoke"
+     ],
+     "cost": 696,
+     "case_secs": {
+      "c1-check": 8.3,
+      "c2-build": 5.8,
+      "c3-test-smoke": 622.1
+     }
+    },
+    {
+     "slug": "langgenius__dify",
+     "repo": "langgenius/dify",
+     "selected": {
+      "c4-lint-tss": [
+       "sig:next_build"
+      ],
+      "c6-e2e-web-build": [
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-i18n-check-types",
+      "c2-gen-doc-paths",
+      "c3-lint-browser-spec-policy",
+      "c4-lint-tss",
+      "c5-knip",
+      "c6-e2e-web-build"
+     ],
+     "cost": 654,
+     "case_secs": {
+      "c1-i18n-check-types": 3.7,
+      "c2-gen-doc-paths": 7.3,
+      "c3-lint-browser-spec-policy": 7.1,
+      "c4-lint-tss": 105.8,
+      "c5-knip": 46.1,
+      "c6-e2e-web-build": 424.2
+     }
+    },
+    {
+     "slug": "phthalo-dev__typestyles",
+     "repo": "phthalo-dev/typestyles",
+     "selected": {
+      "c1-ci": [
+       "sig:swc"
+      ]
+     },
+     "run_cases": [
+      "c1-ci"
+     ],
+     "cost": 650,
+     "case_secs": {
+      "c1-ci": 589.8
+     }
+    },
+    {
+     "slug": "syumai__void-docs-ja-unofficial",
+     "repo": "syumai/void-docs-ja-unofficial",
+     "selected": {
+      "c1-build-all": [
+       "sig:piscina"
+      ]
+     },
+     "run_cases": [
+      "c1-build-all"
+     ],
+     "cost": 644,
+     "case_secs": {
+      "c1-build-all": 445.6
+     }
+    },
+    {
+     "slug": "x-ryoppippi__nishiki",
+     "repo": "x-ryoppippi/nishiki",
+     "selected": {
+      "c1-check": [
+       "sig:vitest_threads"
+      ],
+      "c2-test": [
+       "sig:jest_thread"
+      ],
+      "c3-bench": [
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-check",
+      "c2-test",
+      "c3-bench"
+     ],
+     "cost": 620,
+     "case_secs": {
+      "c1-check": 25.6,
+      "c2-test": 167.8,
+      "c3-bench": 366.9
+     }
+    },
+    {
+     "slug": "zintljs__zintl",
+     "repo": "zintljs/zintl",
+     "selected": {
+      "c1-verify": [
+       "sig:rspack"
+      ],
+      "c2-browsers": [
+       "sweep:BREAK"
+      ]
+     },
+     "run_cases": [
+      "c1-verify",
+      "c2-browsers"
+     ],
+     "cost": 539,
+     "case_secs": {
+      "c1-verify": 464.5,
+      "c2-browsers": 14.3
+     }
+    },
+    {
+     "slug": "Absterrg0__Kurambit",
+     "repo": "Absterrg0/Kurambit",
+     "selected": {
+      "c3-typecheck": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-ensure-electron",
+      "c2-knip-check",
+      "c3-typecheck"
+     ],
+     "cost": 533,
+     "case_secs": {
+      "c1-ensure-electron": 4.2,
+      "c2-knip-check": 249.2,
+      "c3-typecheck": 219.2
+     }
+    },
+    {
+     "slug": "gajus__zod-compiler",
+     "repo": "gajus/zod-compiler",
+     "selected": {
+      "c1-ci": [
+       "sig:swc"
+      ]
+     },
+     "run_cases": [
+      "c1-ci"
+     ],
+     "cost": 526,
+     "case_secs": {
+      "c1-ci": 465.7
+     }
+    },
+    {
+     "slug": "garden-co__jazz",
+     "repo": "garden-co/jazz",
+     "selected": {
+      "c1-format": [
+       "sig:vitest_threads"
+      ],
+      "c2-format-check": [
+       "sig:vitest_threads"
+      ],
+      "c5-build-vercel-docs": [
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-format",
+      "c2-format-check",
+      "c3-lint",
+      "c4-test-tooling",
+      "c5-build-vercel-docs"
+     ],
+     "cost": 515,
+     "case_secs": {
+      "c1-format": 12.9,
+      "c2-format-check": 40.9,
+      "c3-lint": 81.8,
+      "c4-test-tooling": 9.4,
+      "c5-build-vercel-docs": 309.7
+     }
+    },
+    {
+     "slug": "kirill-konshin__next-electron-rsc",
+     "repo": "kirill-konshin/next-electron-rsc",
+     "selected": {
+      "c1-build": [
+       "sig:next_swc"
+      ]
+     },
+     "run_cases": [
+      "c1-build"
+     ],
+     "cost": 515,
+     "case_secs": {
+      "c1-build": 454.6
+     }
+    },
+    {
+     "slug": "Specy__asm-editor",
+     "repo": "Specy/asm-editor",
+     "selected": {
+      "c5-asm-editor-runtime-test-nativ": [
+       "sweep:BREAK+CRASH_SIG"
+      ]
+     },
+     "run_cases": [
+      "c1-asm-editor-monorepo-build-exam",
+      "c2-asm-editor-runtime-test",
+      "c3-asm-editor-runtime-generate-c",
+      "c4-asm-editor-runtime-test-cores",
+      "c5-asm-editor-runtime-test-nativ"
+     ],
+     "cost": 434,
+     "case_secs": {
+      "c1-asm-editor-monorepo-build-exam": 15.5,
+      "c2-asm-editor-runtime-test": 0.9,
+      "c3-asm-editor-runtime-generate-c": 0.9,
+      "c4-asm-editor-runtime-test-cores": 0.9,
+      "c5-asm-editor-runtime-test-nativ": 356.3
+     }
+    },
+    {
+     "slug": "kyu-rong__webview-ts",
+     "repo": "kyu-rong/webview-ts",
+     "selected": {
+      "c1-lint": [
+       "sig:jest_thread"
+      ],
+      "c2-type-check": [
+       "sig:jest_thread"
+      ]
+     },
+     "run_cases": [
+      "c1-lint",
+      "c2-type-check"
+     ],
+     "cost": 397,
+     "case_secs": {
+      "c1-lint": 256.5,
+      "c2-type-check": 80.8
+     }
+    },
+    {
+     "slug": "Koutaro-Hanabusa__myslides",
+     "repo": "Koutaro-Hanabusa/myslides",
+     "selected": {
+      "c5-setup-browser": [
+       "sweep:BREAK"
+      ]
+     },
+     "run_cases": [
+      "c1-cf-typegen",
+      "c2-cf-typegen",
+      "c3-build",
+      "c4-slides-test",
+      "c5-setup-browser"
+     ],
+     "cost": 394,
+     "case_secs": {
+      "c1-cf-typegen": 5.8,
+      "c2-cf-typegen": 5.1,
+      "c3-build": 266.1,
+      "c4-slides-test": 6.4,
+      "c5-setup-browser": 9.7
+     }
+    },
+    {
+     "slug": "audreyt__ethercalc",
+     "repo": "audreyt/ethercalc",
+     "selected": {
+      "c3-ethercalc-worker-test-coverag": [
+       "sweep:MAPS"
+      ]
+     },
+     "run_cases": [
+      "c1-typecheck",
+      "c2-ethercalc-shared-test-coverag",
+      "c3-ethercalc-worker-test-coverag"
+     ],
+     "cost": 358,
+     "case_secs": {
+      "c1-typecheck": 60.0,
+      "c2-ethercalc-shared-test-coverag": 8.9,
+      "c3-ethercalc-worker-test-coverag": 228.6
+     }
+    },
+    {
+     "slug": "ted-too__relayit",
+     "repo": "ted-too/relayit",
+     "selected": {
+      "c3-build": [
+       "sweep:MAPS"
+      ]
+     },
+     "run_cases": [
+      "c1-knip",
+      "c2-typecheck",
+      "c3-build"
+     ],
+     "cost": 341,
+     "case_secs": {
+      "c1-knip": 10.5,
+      "c2-typecheck": 194.4,
+      "c3-build": 75.7
+     }
+    },
+    {
+     "slug": "everton-dgn__boilerplate_solidjs",
+     "repo": "everton-dgn/boilerplate_solidjs",
+     "selected": {
+      "c4-test-ci": [
+       "sig:vitest_threads"
+      ],
+      "c6-build": [
+       "sweep:MAPS"
+      ]
+     },
+     "run_cases": [
+      "c1-typecheck-node",
+      "c2-check-ci",
+      "c3-dead-code",
+      "c4-test-ci",
+      "c5-test-tooling",
+      "c6-build"
+     ],
+     "cost": 308,
+     "case_secs": {
+      "c1-typecheck-node": 3.0,
+      "c2-check-ci": 14.4,
+      "c3-dead-code": 10.5,
+      "c4-test-ci": 149.7,
+      "c5-test-tooling": 59.1,
+      "c6-build": 11.6
+     }
+    },
+    {
+     "slug": "pkc918__mpc-plus",
+     "repo": "pkc918/mpc-plus",
+     "selected": {
+      "c1-build": [
+       "A5",
+       "A5"
+      ],
+      "c2-docs-types-check": [
+       "A5",
+       "A5"
+      ],
+      "c4-docs-build": [
+       "A5",
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-docs-types-check",
+      "c3-docs-lint",
+      "c4-docs-build"
+     ],
+     "cost": 299,
+     "case_secs": {
+      "c1-build": 121.7,
+      "c2-docs-types-check": 15.0,
+      "c3-docs-lint": 1.8,
+      "c4-docs-build": 85.0
+     }
+    },
+    {
+     "slug": "marimo-team__mdx-marimo",
+     "repo": "marimo-team/mdx-marimo",
+     "selected": {
+      "c2-build": [
+       "A5",
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-test",
+      "c2-build"
+     ],
+     "cost": 285,
+     "case_secs": {
+      "c1-test": 27.5,
+      "c2-build": 197.1
+     }
+    },
+    {
+     "slug": "Michael-Obele__svelte-motion",
+     "repo": "Michael-Obele/svelte-motion",
+     "selected": {
+      "c6-studio-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-test",
+      "c3-examples-build",
+      "c4-examples-check",
+      "c5-check",
+      "c6-studio-build"
+     ],
+     "cost": 251,
+     "case_secs": {
+      "c1-build": 91.6,
+      "c2-test": 2.3,
+      "c3-examples-build": 45.6,
+      "c4-examples-check": 16.7,
+      "c5-check": 6.3,
+      "c6-studio-build": 28.8
+     }
+    },
+    {
+     "slug": "vite-hub__vitehub",
+     "repo": "vite-hub/vitehub",
+     "selected": {
+      "c2-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-doctor-typescript",
+      "c2-build"
+     ],
+     "cost": 226,
+     "case_secs": {
+      "c1-doctor-typescript": 1.1,
+      "c2-build": 16.0
+     }
+    },
+    {
+     "slug": "campdotdev__bones",
+     "repo": "campdotdev/bones",
+     "selected": {
+      "c4-check": [
+       "sig:next_build"
+      ],
+      "c5-build": [
+       "sig:next_swc"
+      ]
+     },
+     "run_cases": [
+      "c1-check",
+      "c2-test",
+      "c3-test",
+      "c4-check",
+      "c5-build"
+     ],
+     "cost": 218,
+     "case_secs": {
+      "c1-check": 10.2,
+      "c2-test": 11.4,
+      "c3-test": 31.6,
+      "c4-check": 11.9,
+      "c5-build": 92.6
+     }
+    },
+    {
+     "slug": "allure-framework__allure-js",
+     "repo": "allure-framework/allure-js",
+     "selected": {
+      "c2-lint": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-lint"
+     ],
+     "cost": 216,
+     "case_secs": {
+      "c1-build": 96.8,
+      "c2-lint": 6.5
+     }
+    },
+    {
+     "slug": "nkzw-tech__codiff",
+     "repo": "nkzw-tech/codiff",
+     "selected": {
+      "c5-test": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-build",
+      "c3-build",
+      "c5-test"
+     ],
+     "cost": 154,
+     "case_secs": {
+      "c1-build": 5.5,
+      "c2-build": 1.2,
+      "c3-build": 52.7,
+      "c5-test": 34.5
+     }
+    },
+    {
+     "slug": "lyufan610610-cpu__dify-showcase",
+     "repo": "lyufan610610-cpu/dify-showcase",
+     "selected": {
+      "c1-lint-tss": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-lint-tss"
+     ],
+     "cost": 147,
+     "case_secs": {
+      "c1-lint-tss": 86.8
+     }
+    },
+    {
+     "slug": "hamedniroomand__nuxt-layerscope",
+     "repo": "hamedniroomand/nuxt-layerscope",
+     "selected": {
+      "c5-docs-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-nuxt-layerscope-build",
+      "c3-layerscope-devtools-client-ch",
+      "c4-build",
+      "c5-docs-build"
+     ],
+     "cost": 145,
+     "case_secs": {
+      "c1-build": 10.9,
+      "c2-nuxt-layerscope-build": 12.1,
+      "c3-layerscope-devtools-client-ch": 14.1,
+      "c4-build": 32.2,
+      "c5-docs-build": 15.4
+     }
+    },
+    {
+     "slug": "aidenybai__cnfast",
+     "repo": "aidenybai/cnfast",
+     "selected": {
+      "c4-cnfast-benchmark-build": [
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-cnfast-build",
+      "c2-cnfast-test",
+      "c3-cnfast-typecheck",
+      "c4-cnfast-benchmark-build"
+     ],
+     "cost": 143,
+     "case_secs": {
+      "c1-cnfast-build": 9.4,
+      "c2-cnfast-test": 33.5,
+      "c3-cnfast-typecheck": 14.6,
+      "c4-cnfast-benchmark-build": 25.2
+     }
+    },
+    {
+     "slug": "stefvw93__wych",
+     "repo": "stefvw93/wych",
+     "selected": {
+      "c1-build": [
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-build"
+     ],
+     "cost": 138,
+     "case_secs": {
+      "c1-build": 77.8
+     }
+    },
+    {
+     "slug": "pradel__stackspulse",
+     "repo": "pradel/stackspulse",
+     "selected": {
+      "c1-build": [
+       "A5",
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-build"
+     ],
+     "cost": 135,
+     "case_secs": {
+      "c1-build": 75.0
+     }
+    },
+    {
+     "slug": "heyq02__heyq02",
+     "repo": "heyq02/heyq02",
+     "selected": {
+      "c4-heyq02-site-cbuild": [
+       "sig:rspack"
+      ],
+      "c6-build": [
+       "sig:rspack"
+      ]
+     },
+     "run_cases": [
+      "c1-ccheck",
+      "c2-heyq02-site-cvalidate-content",
+      "c3-heyq02-site-cprepare-content",
+      "c4-heyq02-site-cbuild",
+      "c5-heyq02-site-crefresh-profile",
+      "c6-build"
+     ],
+     "cost": 125,
+     "case_secs": {
+      "c1-ccheck": 15.6,
+      "c2-heyq02-site-cvalidate-content": 2.4,
+      "c3-heyq02-site-cprepare-content": 2.4,
+      "c4-heyq02-site-cbuild": 24.2,
+      "c5-heyq02-site-crefresh-profile": 0.6,
+      "c6-build": 19.8
+     }
+    },
+    {
+     "slug": "yielded-dev__sync",
+     "repo": "yielded-dev/sync",
+     "selected": {
+      "c4-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-typecheck",
+      "c2-typecheck",
+      "c3-test",
+      "c4-build"
+     ],
+     "cost": 123,
+     "case_secs": {
+      "c1-typecheck": 2.2,
+      "c2-typecheck": 1.2,
+      "c3-test": 0.8,
+      "c4-build": 58.6
+     }
+    },
+    {
+     "slug": "ltruchot__seed-pixi-typescript",
+     "repo": "ltruchot/seed-pixi-typescript",
+     "selected": {
+      "c1-ready": [
+       "sig:browser"
+      ],
+      "c2-ready": [
+       "sig:browser"
+      ]
+     },
+     "run_cases": [
+      "c1-ready",
+      "c2-ready"
+     ],
+     "cost": 122,
+     "case_secs": {
+      "c1-ready": 32.4,
+      "c2-ready": 29.4
+     }
+    },
+    {
+     "slug": "yangshun__tilery",
+     "repo": "yangshun/tilery",
+     "selected": {
+      "c2-build": [
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-build"
+     ],
+     "cost": 119,
+     "case_secs": {
+      "c1-build": 24.0,
+      "c2-build": 34.7
+     }
+    },
+    {
+     "slug": "besscroft__etf",
+     "repo": "besscroft/etf",
+     "selected": {
+      "c2-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-test",
+      "c2-build"
+     ],
+     "cost": 114,
+     "case_secs": {
+      "c1-test": 8.0,
+      "c2-build": 45.6
+     }
+    },
+    {
+     "slug": "eersnington__sideffect",
+     "repo": "eersnington/sideffect",
+     "selected": {
+      "c1-build": [
+       "sig:jest_thread"
+      ],
+      "c2-sideffect-build": [
+       "sig:tsgo"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-sideffect-build"
+     ],
+     "cost": 101,
+     "case_secs": {
+      "c1-build": 32.3,
+      "c2-sideffect-build": 8.8
+     }
+    },
+    {
+     "slug": "braintrustdata__agentbehavior",
+     "repo": "braintrustdata/agentbehavior",
+     "selected": {
+      "c2-test": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-test"
+     ],
+     "cost": 95,
+     "case_secs": {
+      "c1-build": 23.0,
+      "c2-test": 12.1
+     }
+    },
+    {
+     "slug": "K-Mistele__stegosaurus",
+     "repo": "K-Mistele/stegosaurus",
+     "selected": {
+      "c1-typecheck": [
+       "sig:browser"
+      ]
+     },
+     "run_cases": [
+      "c1-typecheck"
+     ],
+     "cost": 93,
+     "case_secs": {
+      "c1-typecheck": 32.8
+     }
+    },
+    {
+     "slug": "wobsoriano__trpc-nuxt",
+     "repo": "wobsoriano/trpc-nuxt",
+     "selected": {
+      "c2-test-types": [
+       "sweep:FIX_REGRESSION"
+      ]
+     },
+     "run_cases": [
+      "c1-build-lib",
+      "c2-test-types"
+     ],
+     "cost": 92,
+     "case_secs": {
+      "c1-build-lib": 11.2,
+      "c2-test-types": 21.1
+     }
+    },
+    {
+     "slug": "uinaf__design",
+     "repo": "uinaf/design",
+     "selected": {
+      "c2-verifyPure": [
+       "sig:browser"
+      ]
+     },
+     "run_cases": [
+      "c1-verify",
+      "c2-verifyPure"
+     ],
+     "cost": 92,
+     "case_secs": {
+      "c1-verify": 1.1,
+      "c2-verifyPure": 31.4
+     }
+    },
+    {
+     "slug": "aidenybai__tailwind-stylex",
+     "repo": "aidenybai/tailwind-stylex",
+     "selected": {
+      "c2-demo-build": [
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-tailwind-stylex-build",
+      "c2-demo-build"
+     ],
+     "cost": 89,
+     "case_secs": {
+      "c1-tailwind-stylex-build": 5.2,
+      "c2-demo-build": 23.5
+     }
+    },
+    {
+     "slug": "gitify-app__gitify",
+     "repo": "gitify-app/gitify",
+     "selected": {
+      "c4-i18n-check": [
+       "sig:swc"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-lint-ci",
+      "c3-check",
+      "c4-i18n-check"
+     ],
+     "cost": 86,
+     "case_secs": {
+      "c1-build": 7.4,
+      "c2-lint-ci": 5.9,
+      "c3-check": 8.2,
+      "c4-i18n-check": 4.5
+     }
+    },
+    {
+     "slug": "chlbri__new-package",
+     "repo": "chlbri/new-package",
+     "selected": {
+      "c6-rm": [
+       "sweep:FLAKY"
+      ]
+     },
+     "run_cases": [
+      "c1-pretest",
+      "c2-lint",
+      "c3-test-only",
+      "c4-posttest",
+      "c5-ci",
+      "c6-rm"
+     ],
+     "cost": 82,
+     "case_secs": {
+      "c1-pretest": 3.7,
+      "c2-lint": 4.6,
+      "c3-test-only": 4.9,
+      "c4-posttest": 1.5,
+      "c5-ci": 7.2,
+      "c6-rm": 0.5
+     }
+    },
+    {
+     "slug": "awaiden__dialex",
+     "repo": "awaiden/dialex",
+     "selected": {
+      "c1-build": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-build"
+     ],
+     "cost": 82,
+     "case_secs": {
+      "c1-build": 21.6
+     }
+    },
+    {
+     "slug": "ches3__anideck",
+     "repo": "ches3/anideck",
+     "selected": {
+      "c1-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-build"
+     ],
+     "cost": 75,
+     "case_secs": {
+      "c1-build": 14.9
+     }
+    },
+    {
+     "slug": "danieljvdm__effect-cf",
+     "repo": "danieljvdm/effect-cf",
+     "selected": {
+      "c2-bundle-typecheck": [
+       "sig:browser"
+      ]
+     },
+     "run_cases": [
+      "c1-bundle-setup",
+      "c2-bundle-typecheck"
+     ],
+     "cost": 71,
+     "case_secs": {
+      "c1-bundle-setup": 6.8,
+      "c2-bundle-typecheck": 4.5
+     }
+    },
+    {
+     "slug": "svar-widgets__calendar",
+     "repo": "svar-widgets/calendar",
+     "selected": {
+      "c1-calendar-ical-build": [
+       "sig:tsgo"
+      ],
+      "c3-calendar-provider-build": [
+       "sig:tsgo"
+      ],
+      "c4-calendar-store-build": [
+       "sig:tsgo"
+      ]
+     },
+     "run_cases": [
+      "c1-calendar-ical-build",
+      "c2-calendar-locales-build",
+      "c3-calendar-provider-build",
+      "c4-calendar-store-build"
+     ],
+     "cost": 66,
+     "case_secs": {
+      "c1-calendar-ical-build": 1.9,
+      "c2-calendar-locales-build": 0.3,
+      "c3-calendar-provider-build": 1.8,
+      "c4-calendar-store-build": 2.0
+     }
+    },
+    {
+     "slug": "diegoavalon__pulse",
+     "repo": "diegoavalon/pulse",
+     "selected": {
+      "c2-extractor-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-utils-build",
+      "c2-extractor-build"
+     ],
+     "cost": 65,
+     "case_secs": {
+      "c1-utils-build": 2.6,
+      "c2-extractor-build": 2.4
+     }
+    },
+    {
+     "slug": "TituxMetal__FORK-ardoise",
+     "repo": "TituxMetal/FORK-ardoise",
+     "selected": {
+      "c2-check-spec-coverage": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-prisma-generate",
+      "c2-check-spec-coverage"
+     ],
+     "cost": 65,
+     "case_secs": {
+      "c1-prisma-generate": 4.2,
+      "c2-check-spec-coverage": 0.8
+     }
+    },
+    {
+     "slug": "svar-widgets__grid",
+     "repo": "svar-widgets/grid",
+     "selected": {
+      "c2-grid-store-build": [
+       "sig:tsgo"
+      ]
+     },
+     "run_cases": [
+      "c1-grid-locales-build",
+      "c2-grid-store-build"
+     ],
+     "cost": 62,
+     "case_secs": {
+      "c1-grid-locales-build": 0.4,
+      "c2-grid-store-build": 1.8
+     }
+    }
+   ],
+   "n_selected": 95,
+   "n_run": 210,
+   "cost_h": 10.6
+  },
+  "arm": {
+   "entries": [
+    {
+     "slug": "Threadlines__threadlines",
+     "repo": "Threadlines/threadlines",
+     "selected": {
+      "c3-build": [
+       "random"
+      ],
+      "c6-test": [
+       "sweep:FIX_REGRESSION"
+      ]
+     },
+     "run_cases": [
+      "c1-dist-desktop-artifact",
+      "c2-build",
+      "c3-build",
+      "c4-build",
+      "c5-typecheck",
+      "c6-test"
+     ],
+     "cost": 5387,
+     "case_secs": {
+      "c1-dist-desktop-artifact": 42.4,
+      "c2-build": 160.3,
+      "c3-build": 9.3,
+      "c4-build": 140.6,
+      "c5-typecheck": 327.7,
+      "c6-test": 4646.3
+     }
+    },
+    {
+     "slug": "marimo-team__marimohub",
+     "repo": "marimo-team/marimohub",
+     "selected": {
+      "c1-test-root": [
+       "sig:vitest_threads"
+      ],
+      "c2-test": [
+       "sweep:FLAKY"
+      ]
+     },
+     "run_cases": [
+      "c1-test-root",
+      "c2-test"
+     ],
+     "cost": 2747,
+     "case_secs": {
+      "c1-test-root": 15.6,
+      "c2-test": 2671.5
+     }
+    },
+    {
+     "slug": "robertf224__party-stack",
+     "repo": "robertf224/party-stack",
+     "selected": {
+      "c1-ci": [
+       "sig:swc"
+      ]
+     },
+     "run_cases": [
+      "c1-ci"
+     ],
+     "cost": 2694,
+     "case_secs": {
+      "c1-ci": 2611.8
+     }
+    },
+    {
+     "slug": "usekaneo__kaneo",
+     "repo": "usekaneo/kaneo",
+     "selected": {
+      "c1-build": [
+       "A5",
+       "A5"
+      ],
+      "c4-typecheck": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-test",
+      "c3-test-integration",
+      "c4-typecheck"
+     ],
+     "cost": 2158,
+     "case_secs": {
+      "c1-build": 90.7,
+      "c2-test": 1496.0,
+      "c3-test-integration": 362.8,
+      "c4-typecheck": 149.0
+     }
+    },
+    {
+     "slug": "SegaraRai__fetchlet",
+     "repo": "SegaraRai/fetchlet",
+     "selected": {
+      "c1-fetchlet-internal-apps-websit": [
+       "sig:rolldown"
+      ],
+      "c5-check-format": [
+       "sig:vitest_threads"
+      ],
+      "c6-setup-browser": [
+       "sweep:BREAK",
+       "sweep:BREAK"
+      ]
+     },
+     "run_cases": [
+      "c1-fetchlet-internal-apps-websit",
+      "c2-fetchlet-web-build",
+      "c3-test-conformance",
+      "c4-check-types",
+      "c5-check-format",
+      "c6-setup-browser"
+     ],
+     "cost": 1268,
+     "case_secs": {
+      "c1-fetchlet-internal-apps-websit": 82.3,
+      "c2-fetchlet-web-build": 7.0,
+      "c3-test-conformance": 830.1,
+      "c4-check-types": 265.0,
+      "c5-check-format": 4.9,
+      "c6-setup-browser": 18.8
+     }
+    },
+    {
+     "slug": "AndersCan__mantaq",
+     "repo": "AndersCan/mantaq",
+     "selected": {
+      "c1-ready": [
+       "sweep:FLAKY",
+       "sweep:FLAKY"
+      ]
+     },
+     "run_cases": [
+      "c1-ready"
+     ],
+     "cost": 1098,
+     "case_secs": {
+      "c1-ready": 1038.0
+     }
+    },
+    {
+     "slug": "jamiedavenport__stet",
+     "repo": "jamiedavenport/stet",
+     "selected": {
+      "c3-tc": [
+       "A5",
+       "A5"
+      ],
+      "c4-build": [
+       "A5",
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-cf-typegen",
+      "c2-knip",
+      "c3-tc",
+      "c4-build"
+     ],
+     "cost": 1092,
+     "case_secs": {
+      "c1-cf-typegen": 15.9,
+      "c2-knip": 28.5,
+      "c3-tc": 430.8,
+      "c4-build": 417.3
+     }
+    },
+    {
+     "slug": "cascivo__cascivo",
+     "repo": "cascivo/cascivo",
+     "selected": {
+      "c1-build": [
+       "A5",
+       "A5"
+      ],
+      "c4-check": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-cascivo-json-playground-build",
+      "c3-cascivo-app-build",
+      "c4-check"
+     ],
+     "cost": 1044,
+     "case_secs": {
+      "c1-build": 395.0,
+      "c2-cascivo-json-playground-build": 3.1,
+      "c3-cascivo-app-build": 104.2,
+      "c4-check": 354.3
+     }
+    },
+    {
+     "slug": "Moltenship__time",
+     "repo": "Moltenship/time",
+     "selected": {
+      "c2-a11y": [
+       "sweep:BREAK"
+      ],
+      "c4-build": [
+       "A5",
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-ready-checks",
+      "c2-a11y",
+      "c3-registry-e2e",
+      "c4-build"
+     ],
+     "cost": 1031,
+     "case_secs": {
+      "c1-ready-checks": 202.4,
+      "c2-a11y": 602.5,
+      "c3-registry-e2e": 46.1,
+      "c4-build": 120.0
+     }
+    },
+    {
+     "slug": "cloudflare__vinext",
+     "repo": "cloudflare/vinext",
+     "selected": {
+      "c1-build": [
+       "sig:next_build"
+      ],
+      "c2-check": [
+       "sig:vitest_threads"
+      ],
+      "c4-cloudflare-workers-response-s": [
+       "sweep:FIX_REGRESSION"
+      ],
+      "c5-vinext-cloudflare-test": [
+       "sig:next_build"
+      ],
+      "c6-vinext-build": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-check",
+      "c3-knip",
+      "c4-cloudflare-workers-response-s",
+      "c5-vinext-cloudflare-test",
+      "c6-vinext-build"
+     ],
+     "cost": 992,
+     "case_secs": {
+      "c1-build": 22.9,
+      "c2-check": 39.0,
+      "c3-knip": 19.3,
+      "c4-cloudflare-workers-response-s": 427.2,
+      "c5-vinext-cloudflare-test": 407.0,
+      "c6-vinext-build": 13.1
+     }
+    },
+    {
+     "slug": "TypeCellOS__BlockNote",
+     "repo": "TypeCellOS/BlockNote",
+     "selected": {
+      "c5-build-site": [
+       "A5",
+       "A5"
+      ],
+      "c6-gen": [
+       "sig:vitest_threads"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-lint",
+      "c3-test",
+      "c4-build",
+      "c5-build-site",
+      "c6-gen"
+     ],
+     "cost": 926,
+     "case_secs": {
+      "c1-build": 358.9,
+      "c2-lint": 52.0,
+      "c3-test": 156.3,
+      "c4-build": 2.5,
+      "c5-build-site": 237.7,
+      "c6-gen": 15.3
+     }
+    },
+    {
+     "slug": "samebase__samebase",
+     "repo": "samebase/samebase",
+     "selected": {
+      "c3-check-workspace-ci": [
+       "sig:rspack"
+      ],
+      "c4-check": [
+       "sig:rspack"
+      ]
+     },
+     "run_cases": [
+      "c1-build-app",
+      "c2-build-ci",
+      "c3-check-workspace-ci",
+      "c4-check"
+     ],
+     "cost": 812,
+     "case_secs": {
+      "c1-build-app": 0.7,
+      "c2-build-ci": 27.8,
+      "c3-check-workspace-ci": 366.5,
+      "c4-check": 357.3
+     }
+    },
+    {
+     "slug": "xaviergonz__mobx-keystone",
+     "repo": "xaviergonz/mobx-keystone",
+     "selected": {
+      "c4-mobx-keystone-test": [
+       "sig:swc"
+      ],
+      "c5-mobx-keystone-test-ci": [
+       "sig:swc"
+      ]
+     },
+     "run_cases": [
+      "c1-mobx-keystone-build",
+      "c2-mobx-keystone-build-docs",
+      "c3-benchmark-build",
+      "c4-mobx-keystone-test",
+      "c5-mobx-keystone-test-ci"
+     ],
+     "cost": 755,
+     "case_secs": {
+      "c1-mobx-keystone-build": 8.3,
+      "c2-mobx-keystone-build-docs": 24.7,
+      "c3-benchmark-build": 9.8,
+      "c4-mobx-keystone-test": 276.0,
+      "c5-mobx-keystone-test-ci": 376.0
+     }
+    },
+    {
+     "slug": "gajus__zod-compiler",
+     "repo": "gajus/zod-compiler",
+     "selected": {
+      "c1-ci": [
+       "sig:swc"
+      ]
+     },
+     "run_cases": [
+      "c1-ci"
+     ],
+     "cost": 612,
+     "case_secs": {
+      "c1-ci": 551.9
+     }
+    },
+    {
+     "slug": "boardsesh__boardsesh",
+     "repo": "boardsesh/boardsesh",
+     "selected": {
+      "c1-typecheck": [
+       "A5",
+       "A5",
+       "A5:B6"
+      ]
+     },
+     "run_cases": [
+      "c1-typecheck"
+     ],
+     "cost": 611,
+     "case_secs": {
+      "c1-typecheck": 551.1
+     }
+    },
+    {
+     "slug": "phthalo-dev__typestyles",
+     "repo": "phthalo-dev/typestyles",
+     "selected": {
+      "c1-ci": [
+       "sig:rspack"
+      ],
+      "c5-test": [
+       "sig:rspack"
+      ]
+     },
+     "run_cases": [
+      "c1-ci",
+      "c2-build",
+      "c3-bench-ci",
+      "c4-build",
+      "c5-test"
+     ],
+     "cost": 582,
+     "case_secs": {
+      "c1-ci": 277.3,
+      "c2-build": 6.9,
+      "c3-bench-ci": 21.4,
+      "c4-build": 41.3,
+      "c5-test": 175.4
+     }
+    },
+    {
+     "slug": "areal-project__AReaL-Harness",
+     "repo": "areal-project/AReaL-Harness",
+     "selected": {
+      "c4-verify-suite": [
+       "sig:browser"
+      ],
+      "c5-verify-ci-suite": [
+       "sweep:MAPS"
+      ]
+     },
+     "run_cases": [
+      "c1-desktop-build",
+      "c2-build-suite",
+      "c3-types-suite",
+      "c4-verify-suite",
+      "c5-verify-ci-suite"
+     ],
+     "cost": 542,
+     "case_secs": {
+      "c1-desktop-build": 1.6,
+      "c2-build-suite": 27.9,
+      "c3-types-suite": 35.7,
+      "c4-verify-suite": 383.0,
+      "c5-verify-ci-suite": 34.0
+     }
+    },
+    {
+     "slug": "halo-dev__halo",
+     "repo": "halo-dev/halo",
+     "selected": {
+      "c2-build-packages": [
+       "sig:tsgo"
+      ],
+      "c3-app-build": [
+       "sig:tsgo"
+      ],
+      "c4-app-test-unit": [
+       "sweep:FLAKY"
+      ]
+     },
+     "run_cases": [
+      "c1-api-client-gen",
+      "c2-build-packages",
+      "c3-app-build",
+      "c4-app-test-unit"
+     ],
+     "cost": 531,
+     "case_secs": {
+      "c1-api-client-gen": 19.8,
+      "c2-build-packages": 33.1,
+      "c3-app-build": 50.2,
+      "c4-app-test-unit": 367.6
+     }
+    },
+    {
+     "slug": "Koutaro-Hanabusa__myslides",
+     "repo": "Koutaro-Hanabusa/myslides",
+     "selected": {
+      "c5-setup-browser": [
+       "sweep:BREAK"
+      ]
+     },
+     "run_cases": [
+      "c1-cf-typegen",
+      "c2-cf-typegen",
+      "c3-build",
+      "c4-slides-test",
+      "c5-setup-browser"
+     ],
+     "cost": 472,
+     "case_secs": {
+      "c1-cf-typegen": 7.5,
+      "c2-cf-typegen": 6.8,
+      "c3-build": 302.1,
+      "c4-slides-test": 8.3,
+      "c5-setup-browser": 15.4
+     }
+    },
+    {
+     "slug": "kyu-rong__webview-ts",
+     "repo": "kyu-rong/webview-ts",
+     "selected": {
+      "c1-lint": [
+       "sig:jest_thread"
+      ],
+      "c2-type-check": [
+       "sig:jest_thread"
+      ],
+      "c3-build": [
+       "sig:jest_thread"
+      ],
+      "c4-test": [
+       "sig:jest_thread"
+      ]
+     },
+     "run_cases": [
+      "c1-lint",
+      "c2-type-check",
+      "c3-build",
+      "c4-test"
+     ],
+     "cost": 432,
+     "case_secs": {
+      "c1-lint": 212.8,
+      "c2-type-check": 51.5,
+      "c3-build": 38.4,
+      "c4-test": 69.7
+     }
+    },
+    {
+     "slug": "goat-si__goat",
+     "repo": "goat-si/goat",
+     "selected": {
+      "c5-typecheck": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-ensure-electron",
+      "c3-agent-surface-check",
+      "c4-agent-surface-context-budget-c",
+      "c5-typecheck"
+     ],
+     "cost": 426,
+     "case_secs": {
+      "c1-build": 94.5,
+      "c2-ensure-electron": 6.5,
+      "c3-agent-surface-check": 41.7,
+      "c4-agent-surface-context-budget-c": 40.9,
+      "c5-typecheck": 182.7
+     }
+    },
+    {
+     "slug": "langgenius__dify",
+     "repo": "langgenius/dify",
+     "selected": {
+      "c4-lint-tss": [
+       "sig:next_build"
+      ],
+      "c6-e2e-web-build": [
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-i18n-check-types",
+      "c2-gen-doc-paths",
+      "c3-lint-browser-spec-policy",
+      "c4-lint-tss",
+      "c5-knip",
+      "c6-e2e-web-build"
+     ],
+     "cost": 376,
+     "case_secs": {
+      "c1-i18n-check-types": 2.2,
+      "c2-gen-doc-paths": 4.3,
+      "c3-lint-browser-spec-policy": 3.8,
+      "c4-lint-tss": 59.5,
+      "c5-knip": 25.3,
+      "c6-e2e-web-build": 221.3
+     }
+    },
+    {
+     "slug": "thedannywahl__cssdoc",
+     "repo": "thedannywahl/cssdoc",
+     "selected": {
+      "c4-docs-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-check",
+      "c3-test",
+      "c4-docs-build"
+     ],
+     "cost": 376,
+     "case_secs": {
+      "c1-build": 24.8,
+      "c2-check": 39.0,
+      "c3-test": 121.4,
+      "c4-docs-build": 130.3
+     }
+    },
+    {
+     "slug": "pingdotgg__t3code",
+     "repo": "pingdotgg/t3code",
+     "selected": {
+      "c2-knip-check": [
+       "random"
+      ],
+      "c4-typecheck": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-ensure-electron",
+      "c2-knip-check",
+      "c3-generate",
+      "c4-typecheck"
+     ],
+     "cost": 285,
+     "case_secs": {
+      "c1-ensure-electron": 3.0,
+      "c2-knip-check": 123.0,
+      "c3-generate": 2.5,
+      "c4-typecheck": 96.3
+     }
+    },
+    {
+     "slug": "discordkit__discordkit",
+     "repo": "discordkit/discordkit",
+     "selected": {
+      "c1-build": [
+       "random"
+      ],
+      "c3-e2e": [
+       "A5"
+      ],
+      "c6-lint": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-typegen",
+      "c3-e2e",
+      "c4-smoke",
+      "c5-build",
+      "c6-lint"
+     ],
+     "cost": 270,
+     "case_secs": {
+      "c1-build": 64.5,
+      "c2-typegen": 8.0,
+      "c3-e2e": 37.0,
+      "c4-smoke": 1.7,
+      "c5-build": 58.6,
+      "c6-lint": 32.2
+     }
+    },
+    {
+     "slug": "marimo-team__mdx-marimo",
+     "repo": "marimo-team/mdx-marimo",
+     "selected": {
+      "c2-build": [
+       "A5",
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-test",
+      "c2-build"
+     ],
+     "cost": 256,
+     "case_secs": {
+      "c1-test": 25.7,
+      "c2-build": 170.6
+     }
+    },
+    {
+     "slug": "theogmiguel__houston",
+     "repo": "theogmiguel/houston",
+     "selected": {
+      "c4-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-typecheck",
+      "c2-build",
+      "c3-build",
+      "c4-build"
+     ],
+     "cost": 244,
+     "case_secs": {
+      "c1-typecheck": 0.4,
+      "c2-build": 91.3,
+      "c3-build": 1.4,
+      "c4-build": 90.8
+     }
+    },
+    {
+     "slug": "peter-gy__anywidget-mcp",
+     "repo": "peter-gy/anywidget-mcp",
+     "selected": {
+      "c3-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-check",
+      "c2-test",
+      "c3-build"
+     ],
+     "cost": 224,
+     "case_secs": {
+      "c1-check": 67.0,
+      "c2-test": 69.2,
+      "c3-build": 27.7
+     }
+    },
+    {
+     "slug": "klink-ing__squircle",
+     "repo": "klink-ing/squircle",
+     "selected": {
+      "c1-ready": [
+       "sweep:FIX_REGRESSION"
+      ]
+     },
+     "run_cases": [
+      "c1-ready"
+     ],
+     "cost": 218,
+     "case_secs": {
+      "c1-ready": 158.0
+     }
+    },
+    {
+     "slug": "K-Mistele__stegosaurus",
+     "repo": "K-Mistele/stegosaurus",
+     "selected": {
+      "c1-typecheck": [
+       "sig:browser"
+      ],
+      "c3-lint": [
+       "sig:browser"
+      ],
+      "c4-typecheck": [
+       "sig:browser"
+      ]
+     },
+     "run_cases": [
+      "c1-typecheck",
+      "c2-format",
+      "c3-lint",
+      "c4-typecheck"
+     ],
+     "cost": 204,
+     "case_secs": {
+      "c1-typecheck": 38.1,
+      "c2-format": 1.8,
+      "c3-lint": 67.8,
+      "c4-typecheck": 36.7
+     }
+    },
+    {
+     "slug": "cloudflare__cloudflare-os",
+     "repo": "cloudflare/cloudflare-os",
+     "selected": {
+      "c2-build-app": [
+       "random"
+      ],
+      "c3-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-build-configurator",
+      "c2-build-app",
+      "c3-build"
+     ],
+     "cost": 180,
+     "case_secs": {
+      "c1-build-configurator": 15.8,
+      "c2-build-app": 99.0,
+      "c3-build": 5.2
+     }
+    },
+    {
+     "slug": "pkc918__mpc-plus",
+     "repo": "pkc918/mpc-plus",
+     "selected": {
+      "c1-build": [
+       "A5",
+       "A5"
+      ],
+      "c2-docs-types-check": [
+       "A5",
+       "A5"
+      ],
+      "c4-docs-build": [
+       "A5",
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-docs-types-check",
+      "c3-docs-lint",
+      "c4-docs-build"
+     ],
+     "cost": 172,
+     "case_secs": {
+      "c1-build": 59.5,
+      "c2-docs-types-check": 7.2,
+      "c3-docs-lint": 1.0,
+      "c4-docs-build": 42.9
+     }
+    },
+    {
+     "slug": "pradel__stackspulse",
+     "repo": "pradel/stackspulse",
+     "selected": {
+      "c1-build": [
+       "A5",
+       "A5"
+      ]
+     },
+     "run_cases": [
+      "c1-build"
+     ],
+     "cost": 128,
+     "case_secs": {
+      "c1-build": 67.9
+     }
+    },
+    {
+     "slug": "silen-z__fiveway",
+     "repo": "silen-z/fiveway",
+     "selected": {
+      "c1-preparePublish": [
+       "random"
+      ],
+      "c2-ci": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-preparePublish",
+      "c2-ci"
+     ],
+     "cost": 125,
+     "case_secs": {
+      "c1-preparePublish": 10.9,
+      "c2-ci": 53.7
+     }
+    },
+    {
+     "slug": "WatsonC-hub__sensor_admin",
+     "repo": "WatsonC-hub/sensor_admin",
+     "selected": {
+      "c1-typeCheck": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-typeCheck"
+     ],
+     "cost": 121,
+     "case_secs": {
+      "c1-typeCheck": 61.2
+     }
+    },
+    {
+     "slug": "raisiqueira__taipa",
+     "repo": "raisiqueira/taipa",
+     "selected": {
+      "c4-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-check",
+      "c2-build",
+      "c3-test",
+      "c4-build"
+     ],
+     "cost": 116,
+     "case_secs": {
+      "c1-check": 16.9,
+      "c2-build": 15.7,
+      "c3-test": 21.0,
+      "c4-build": 2.6
+     }
+    },
+    {
+     "slug": "eersnington__sideffect",
+     "repo": "eersnington/sideffect",
+     "selected": {
+      "c1-build": [
+       "sig:jest_thread"
+      ],
+      "c2-sideffect-build": [
+       "sig:tsgo"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-sideffect-build"
+     ],
+     "cost": 113,
+     "case_secs": {
+      "c1-build": 41.9,
+      "c2-sideffect-build": 11.5
+     }
+    },
+    {
+     "slug": "lilian1315__create-element",
+     "repo": "lilian1315/create-element",
+     "selected": {
+      "c2-test": [
+       "sig:browser"
+      ]
+     },
+     "run_cases": [
+      "c1-build",
+      "c2-test"
+     ],
+     "cost": 112,
+     "case_secs": {
+      "c1-build": 12.1,
+      "c2-test": 40.3
+     }
+    },
+    {
+     "slug": "lmarkmann__proofbox",
+     "repo": "lmarkmann/proofbox",
+     "selected": {
+      "c2-web-build": [
+       "random"
+      ]
+     },
+     "run_cases": [
+      "c1-web-test",
+      "c2-web-build"
+     ],
+     "cost": 76,
+     "case_secs": {
+      "c1-web-test": 5.8,
+      "c2-web-build": 10.4
+     }
+    },
+    {
+     "slug": "awaiden__dialex",
+     "repo": "awaiden/dialex",
+     "selected": {
+      "c1-build": [
+       "sig:next_build"
+      ]
+     },
+     "run_cases": [
+      "c1-build"
+     ],
+     "cost": 75,
+     "case_secs": {
+      "c1-build": 14.7
+     }
+    },
+    {
+     "slug": "chlbri__new-package",
+     "repo": "chlbri/new-package",
+     "selected": {
+      "c6-rm": [
+       "sweep:FLAKY"
+      ]
+     },
+     "run_cases": [
+      "c1-pretest",
+      "c2-lint",
+      "c3-test-only",
+      "c4-posttest",
+      "c5-ci",
+      "c6-rm"
+     ],
+     "cost": 72,
+     "case_secs": {
+      "c1-pretest": 2.1,
+      "c2-lint": 2.5,
+      "c3-test-only": 2.7,
+      "c4-posttest": 0.8,
+      "c5-ci": 4.2,
+      "c6-rm": 0.2
+     }
+    },
+    {
+     "slug": "danieljvdm__effect-cf",
+     "repo": "danieljvdm/effect-cf",
+     "selected": {
+      "c2-bundle-typecheck": [
+       "sig:browser"
+      ]
+     },
+     "run_cases": [
+      "c1-bundle-setup",
+      "c2-bundle-typecheck"
+     ],
+     "cost": 67,
+     "case_secs": {
+      "c1-bundle-setup": 4.7,
+      "c2-bundle-typecheck": 2.6
+     }
+    },
+    {
+     "slug": "aybinv7__capubridge",
+     "repo": "aybinv7/capubridge",
+     "selected": {
+      "c1-capubridge-cdp-protocol-build": [
+       "sig:tsgo"
+      ]
+     },
+     "run_cases": [
+      "c1-capubridge-cdp-protocol-build"
+     ],
+     "cost": 63,
+     "case_secs": {
+      "c1-capubridge-cdp-protocol-build": 2.8
+     }
+    }
+   ],
+   "n_selected": 76,
+   "n_run": 148,
+   "cost_h": 8.4
+  }
+ }
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "repo": "Michael-Obele/svelte-motion",
+  "target": "c1-build",
+  "priors": [],
+  "node": 24
+ },
+ {
+  "repo": "release-drafter/release-drafter",
+  "target": "c1-ci",
+  "priors": [],
+  "node": 24
+ },
+ {
+  "repo": "braintrustdata/braintrust-sdk-javascript",
+  "target": "c1-build",
+  "priors": [],
+  "node": 24
+ },
+ {
+  "repo": "aletheics/zeno",
+  "target": "c1-test",
+  "priors": [],
+  "node": 24
+ },
+ {
+  "repo": "phthalo-dev/typestyles",
+  "target": "c1-ci",
+  "priors": [],
+  "node": 24
+ },
+ {
+  "repo": "discordkit/discordkit",
+  "target": "c1-build",
+  "priors": [],
+  "node": 24
+ },
+ {
+  "repo": "num-scope/pix",
+  "target": "c1-test",
+  "priors": [],
+  "node": 24
+ }
+]

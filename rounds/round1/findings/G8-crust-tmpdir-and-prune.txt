@@ -1,0 +1,16 @@
+G8 — chenxin-yan/crust on the codespace (x86-64)
+
+c4-build-task MISS 2 → nondeterminism. MISS rows: main `Read $TMP` and `ReadWrite $TMP` (the lane TMPDIR itself).
+- Runs that touched TMPDIR itself, codespace: soak main yes, new1/new2 no; rerun round 1 all no; round 2 main yes,
+  new1/new2 no; strace rounds (untracked under strace, new under strace) 0 of 4 runs, untracked 0 of 2.
+  VM: main, new1 and new2 all record both rows.
+- new records such opens like main: synthetic tests on the codespace (O_TMPFILE|O_RDWR and O_DIRECTORY opens of a dir
+  on /tmp, through a symlink, and dirfd-relative "." opens) give identical rows under both backends.
+- Across all cases, TMPDIR-itself rows appear about as often under new as under main: codespace main 32/142, new1 33/142,
+  new2 33/142; VM main 80/386, new1 95/386, new2 92/384.
+Verdict: the access belongs to the workload and happens in some runs only (untracked 0 of 2 under strace). Explained as
+nondeterminism; main's 2 of 3 against new's 0 of 8 on the codespace is not explained further.
+
+c1-build-task MISS 12 → harness artefact. A codespace prune-store run ended at 22:48:45Z, between new1 (ended 22:48:40Z)
+and main, and deleted $TOOLS/bun-cache. main alone re-downloaded: 4 cert reads, Mkdir bun-cache, 7 Bun
+`.<16hex>-00000000.tmp` dirs. prune-store now deletes caches only when free disk stays below 10 GB after the store prunes.

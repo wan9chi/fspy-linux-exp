@@ -1,0 +1,16 @@
+M2 — areal-project/AReaL-Harness c5-verify-ci-suite MAPS (VM, aarch64) → sampling noise, no growth
+
+Case: cwd clients/gui, `vp run --no-cache verify-ci-suite` (6.5 s; fixer override: JS root clients/gui).
+Soak peak mappings (process with the most /proc/<pid>/maps lines, sampled): untracked 324, new1 538, main 817, new2 821
+→ MAPS (max(new1,new2) 821 > 1.5×324+200).
+
+Triage (lane t1, CPUs 6-7, same checkout), 4 rounds of untracked, new1, main, new2 (peak maps / rc):
+  round 1 untracked 328  new1 826  main 499  new2 499
+  round 2 untracked 769  new1 768  main 856  new2 909
+  round 3 untracked 850  new1 537  main 771  new2 338
+  round 4 untracked 528  new1 502  main 331  new2 332
+Untracked alone spans 328–850; new spans 332–909, main 331–856. The peak belongs to short-lived processes that
+the sampler sometimes catches and sometimes doesn't. Same distribution in every mode → no mapping growth from the
+new backend.
+Repro: EXP_RESULTS=~/exp/triage/maps2/results harness/lane.py prep --lane t1 areal-project__AReaL-Harness;
+       ~/exp/triage/maps2-run.sh

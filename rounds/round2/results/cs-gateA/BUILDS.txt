@@ -1,0 +1,10 @@
+# fspy-cli builds on codespace fspy-exp2-5xr9r4wvwr2xq6 (x86-64), cs-gateA, 2026-12-12. cargo build --release -p fspy --example cli [--target T], toolchain nightly-2026-08-02, own CARGO_TARGET_DIR /tmp/r2/target-<name>, source fetched by SHA from github.com/voidzero-dev/vite-task
+# name sha target sha256 build-time
+new2 03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a x86_64-unknown-linux-gnu 721c3341d62a8eefb06679a421f7c847bd89c143def712c22d7afcf0d9d813c0 60s
+main 1e28c75721325705e335429105bed172d667b0cb x86_64-unknown-linux-gnu 09c8cda67ecbd3cb2b43a5bf4df11e70dc44ebcc658fca2dcb69679437ec0b46 49s
+new1 e6699521c2086da746873920fa4ae76314a8cd18 x86_64-unknown-linux-gnu c707a24973511295950f493e78abaf66c4c1710b5bd8a753c59f3e41220c2728 45s
+pr13 500351f348a326082b20af5b694011121e4a1b91 x86_64-unknown-linux-gnu d1fe135502c43a0ed9cc5ee750bc779afaa299e3c99868b226dbaeb7ef4e0fe6 46s
+pr14 872cb6203712ed0672a300f7ce390a7fe1ad3b45 x86_64-unknown-linux-gnu 44efc53e2ecf2f42af8965ee9b3cc4fd4a59561caf8894968ebec4d9f509de39 47s
+pr15 a19441adc13c5a55c67ca02aab58a67cac227e40 x86_64-unknown-linux-gnu e01085f20ad74f4ad68ca647d0dfcbd902c0e6164a50f02a7f59e831d707e620 63s
+new2-musl 03fbfbff01b0466cd7bffbfae65dc12c4fc78e9a x86_64-unknown-linux-musl 4254b18fefa7b48e9fea5bc284fe429822989d29c062e2fbc831b1b787965b58 69s
+new1-musl e6699521c2086da746873920fa4ae76314a8cd18 x86_64-unknown-linux-musl fbba716f7db943057a0a47eef56bafe6eb2d1494529fd9c7cea5f682d640827f 47s

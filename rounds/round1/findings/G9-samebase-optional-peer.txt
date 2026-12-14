@@ -1,0 +1,15 @@
+G9 — samebase/samebase c3/c4/c6 (VM, aarch64)
+
+c3-check-workspace-ci MISS 85, c4-check MISS 89 → per-run names: pacquet staging files
+`<file>_pacquet-stage_<pid>_<nanos>_<counter>` (92 per run in every mode); rule PACQUET_STAGE. MISS 0.
+
+c6-ci-workspace MISS 1 → nondeterminism. MISS row: main `Read $REPO/node_modules/.pnpm/alchemy@2.0.0-beta.87_…/node_modules/
+@alchemy.run/frontend-frameworks/package.json`. The package is an optional peer that is not installed: every lookup of the
+directory fails with ENOENT (untracked strace).
+Triage (lane t1, CPUs 6-7, ~/exp/triage/samebase-run.sh), 2 rounds of an untracked run under strace, then new1, main, new2:
+  frontend-frameworks/package.json reads:            untracked 0/0 | new1 0/1 | main 0/0 | new2 0/0  (soak: main 1, new 0)
+  __vite-optional-peer-dep:@alchemy.run/frontend-frameworks/… probes (9 per run when present):
+                                                     untracked 0/9 | new1 9/9 | main 0/0 | new2 9/9  (soak: main 0, new 9)
+Verdict: the package.json read happens in some runs only, under main or new (new1 round 2 has it). Not a tracker MISS.
+The optional-peer probes are made without a tracker too (untracked round 2) and are EXTRA rows; main never recorded them
+in 3 runs (E1: main misses accesses of multithreaded processes, or the probes did not happen in those runs).

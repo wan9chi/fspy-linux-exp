@@ -1,0 +1,16 @@
+== rebuild --pending 16:43:59
+== build fspy 16:43:59
+  Executable unittests src/lib.rs ($VM_HOME/e2e-target/debug/build/fspy_shared/b8f7cf39ec3192b8/out/fspy_shared-b8f7cf39ec3192b8)
+  Executable unittests src/lib.rs ($VM_HOME/e2e-target/debug/build/fspy_shared_unix/e3bbd64906658c08/out/fspy_shared_unix-e3bbd64906658c08)
+  Executable unittests src/lib.rs ($VM_HOME/e2e-target/debug/build/fspy_shm/b3e3eeb1c4b8a3bd/out/fspy_shm-b3e3eeb1c4b8a3bd)
+== test fspy 16:44:10
+FSPY-EXIT 101
+== test fspy_elf_loader_tests release 16:44:16
+ELFREL-EXIT 101
+== build e2e 16:44:23
+warning: the following packages contain code that will be rejected by a future version of Rust: memchr v2.8.0, nix v0.28.0
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 2`
+  Executable tests/e2e_snapshots/main.rs ($VM_HOME/e2e-target/debug/build/vt_bin/4a0be7ce6ce1957b/out/e2e_snapshots-4a0be7ce6ce1957b)
+== test e2e 16:44:52
+E2E-EXIT 0
+== done 16:46:06

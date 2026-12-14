@@ -1,0 +1,37 @@
+{"label": "smoke-untracked", "mode": "untracked", "kind": "file", "cache_in": null, "rc": 0, "wall": 8.1, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 6363}
+{"label": "file-untracked-1", "mode": "untracked", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.5, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 6626}
+{"label": "file-untracked-2", "mode": "untracked", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.3, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 9432}
+{"label": "file-untracked-3", "mode": "untracked", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.4, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 6468}
+{"label": "file-untracked-4", "mode": "untracked", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.3, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 7522}
+{"label": "file-untracked-5", "mode": "untracked", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.3, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 6770}
+{"label": "file-new1-1", "mode": "new1", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.3, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 10387}
+{"label": "file-new1-2", "mode": "new1", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.9, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 9221}
+{"label": "file-new1-3", "mode": "new1", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.7, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 3963}
+{"label": "file-new1-4", "mode": "new1", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.4, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 6600}
+{"label": "file-new1-5", "mode": "new1", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.4, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 9174}
+{"label": "file-new2-1", "mode": "new2", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.1, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8823}
+{"label": "file-new2-2", "mode": "new2", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.1, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8462}
+{"label": "file-new2-3", "mode": "new2", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.0, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8298}
+{"label": "file-new2-4", "mode": "new2", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.1, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8760}
+{"label": "file-new2-5", "mode": "new2", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.2, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 9090}
+{"label": "file-main-1", "mode": "main", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.3, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 9138}
+{"label": "file-main-2", "mode": "main", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.3, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 9097}
+{"label": "file-main-3", "mode": "main", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.4, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 9008}
+{"label": "file-main-4", "mode": "main", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.2, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8956}
+{"label": "file-main-5", "mode": "main", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.2, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8651}
+{"label": "file-pr13-1", "mode": "pr13", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.0, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8669}
+{"label": "file-pr13-2", "mode": "pr13", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.1, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8134}
+{"label": "file-pr14-1", "mode": "pr14", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.1, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8061}
+{"label": "file-pr14-2", "mode": "pr14", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.2, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8527}
+{"label": "file-pr15-1", "mode": "pr15", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.1, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8443}
+{"label": "file-pr15-2", "mode": "pr15", "kind": "file", "cache_in": null, "rc": 0, "wall": 6.1, "tests": "Tests  41 passed (41)", "overlap_pos": 1, "nfiles": 1, "nfail": 0, "memavail_mb": 8329}
+{"label": "full-untracked-0", "mode": "untracked", "kind": "full", "cache_in": null, "rc": 0, "wall": 424.0, "tests": "Tests  783 passed (783)", "overlap_pos": 6, "nfiles": 54, "nfail": 0, "memavail_mb": 9217}
+{"label": "full-new2-P", "mode": "new2", "kind": "full", "cache_in": "cacheP", "rc": 1, "wall": 435.9, "tests": "Tests  4 failed | 779 passed (783)", "overlap_pos": 14, "nfiles": 54, "nfail": 4, "memavail_mb": 8643}
+{"label": "full-new1-P", "mode": "new1", "kind": "full", "cache_in": "cacheP", "rc": 1, "wall": 423.5, "tests": "Tests  4 failed | 779 passed (783)", "overlap_pos": 14, "nfiles": 54, "nfail": 4, "memavail_mb": 8134}
+{"label": "full-untracked-P", "mode": "untracked", "kind": "full", "cache_in": "cacheP", "rc": 1, "wall": 429.4, "tests": "Tests  4 failed | 779 passed (783)", "overlap_pos": 14, "nfiles": 54, "nfail": 3, "memavail_mb": 9175}
+{"label": "full-main-P", "mode": "main", "kind": "full", "cache_in": "cacheP", "rc": 1, "wall": 428.3, "tests": "Tests  4 failed | 779 passed (783)", "overlap_pos": 14, "nfiles": 54, "nfail": 3, "memavail_mb": 9282}
+{"label": "full-new2-F", "mode": "new2", "kind": "full", "cache_in": "cacheF", "rc": 0, "wall": 425.0, "tests": "Tests  783 passed (783)", "overlap_pos": 4, "nfiles": 54, "nfail": 0, "memavail_mb": 9510}
+{"label": "full-new1-F", "mode": "new1", "kind": "full", "cache_in": "cacheF", "rc": 1, "wall": 1.1, "tests": "Tests  no tests", "overlap_pos": null, "nfiles": 0, "nfail": 0, "memavail_mb": 9049}
+{"label": "full-untracked-F", "mode": "untracked", "kind": "full", "cache_in": "cacheF", "rc": 1, "wall": 0.9, "tests": "Tests  no tests", "overlap_pos": null, "nfiles": 0, "nfail": 0, "memavail_mb": 8908}
+{"label": "full-new1-F2", "mode": "new1", "kind": "full", "cache_in": "cacheF", "rc": 0, "wall": 430.4, "tests": "Tests  783 passed (783)", "overlap_pos": 4, "nfiles": 54, "nfail": 0, "memavail_mb": 10571}
+{"label": "full-untracked-F2", "mode": "untracked", "kind": "full", "cache_in": "cacheF", "rc": 0, "wall": 429.7, "tests": "Tests  783 passed (783)", "overlap_pos": 4, "nfiles": 54, "nfail": 0, "memavail_mb": 9239}

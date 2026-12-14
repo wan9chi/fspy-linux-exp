@@ -1,0 +1,137 @@
+{
+ "generated": "final: waves 1+2, VM (trimmed queue, lanes finished 02:52Z), triage runs 49037204731/49037212074/49037901974/49038419096/49053977462; 2026-12-13T03:15Z",
+ "verdicts": {
+  "2 (no NEW2 BREAK/CRASH_SIG)": {
+   "verdict": "PASS",
+   "why": "every NEW2 BREAK/CRASH_SIG is an excluded class, identical under NEW1: S1 sudo under NO_NEW_PRIVS (fetchlet c6 on vm/x86/arm, zintl c2, myslides c5), D2 K1 (eta c4/c5), D3 i386 (asm-editor c5); the rest is drift with untracked_r failing too (section 3.2)"
+  },
+  "3 (no FIX_REGRESSION)": {
+   "verdict": "PASS",
+   "why": "5 FIX_REGRESSION cases (squircle, discordkit, vinext, threadlines FLAKY; trpc-nuxt MAPS), each rerun in isolation 5-10x with every mode: 0 NEW2 failures / no growth; causes: repo race, drift, 2 timing flakes, M1 bimodality"
+  },
+  "4 (NEW1 = NEW2 access sets)": {
+   "verdict": "PASS",
+   "why": "seed 20261213, 100 cases: 88 identical after normalisation and round-1 same-build noise; 12 residuals all run state or nondeterminism (both directions); #1113 paths: none in the sample; sample drawn from wave 1 (pool 1,528) and kept frozen"
+  },
+  "5 (every MISS explained)": {
+   "verdict": "PASS",
+   "why": "all MISS_NEW/MISS_CANDIDATE cases grouped (section 3.4); new group R2-O1 (harness order, main is the second run) confirmed by the campdotdev order test"
+  },
+  "7 (no repo depends on D1 residual)": {
+   "verdict": "PASS",
+   "why": "proc-scan: depends_on_d1_residual empty; sweep: no bad case of the 78 flagged repos relates to process lookups"
+  },
+  "10 (no MAPS growth)": {
+   "verdict": "PASS",
+   "why": "every NEW2 MAPS case rerun or matched: ethercalc c3 (5x, M6), trpc-nuxt c2 (10x, M1), erd-editor c6 (3x, M7 Chrome), boilerplate_solidjs (M4), relayit (M4), AReaL (M2); untracked spans the same range each time"
+  },
+  "12 (>= 30 passing repos per arch)": {
+   "verdict": "PASS",
+   "why": "aarch64 163 (union of VM 127 and arm Actions 163), x86-64 289; 1,066 x86 and 1,095 aarch64 PASS cases"
+  },
+  "A5": {
+   "verdict": "PASS (boardsesh, mdx-marimo covered by arm)",
+   "why": "a5-from-sweep: 28 PASS; FAIL discordkit c3 = drift (untracked fails too, triage 0/8); INCONCLUSIVE: boardsesh c1 and mdx-marimo c2 (VM SKIPPED_DISK, VM reruns dropped by supervisor: covered by arm, where both PASS; boardsesh A5 rechecked in the NEW3 differential on arm), dify c6 (VM OOM, PASS on arm), noxaur/finite (repo gone)"
+  }
+ },
+ "collect": [
+  {
+   "machine": "arm (ubuntu-24.04-arm, Neoverse-N2)",
+   "source": "Actions",
+   "runs": "49002076746 (6 shards, wave 1) + 49036683993 (3 shards, wave 2: 56 leftover entries)",
+   "dirs": "133 + 56 = 189"
+  },
+  {
+   "machine": "x86 (ubuntu-24.04)",
+   "source": "Actions",
+   "runs": "49002089329 (12 shards, wave 1; shards 5/6 hit the 335-min step timeout, artefacts uploaded) + 49036674742 (5 shards, wave 2: 95 leftover entries incl. erd-editor and justus)",
+   "dirs": "262 - 2 partial (moved to r2/x86-aside-wave1) + 95 = 355"
+  },
+  {
+   "machine": "vm (rwo, aarch64, kernel 7.0)",
+   "source": "rsync of ~/exp/r2/results",
+   "runs": "lanes v1, v2 (v3 removed for disk); queue trimmed 02:33Z",
+   "dirs": "153 at 03:15Z (lanes finished 02:52Z; 60 trimmed repos arm-only; boardsesh's aborted rerun excluded, original SKIPPED_DISK dir kept)"
+  }
+ ],
+ "collect_notes": [
+  "x86 shards 5/6: dineug/erd-editor c6-test (untracked 1119 s, main 1143 s, NEW1 killed after ~12 min) and AndersCan/justus c2-test (untracked 1075 s, main killed): long cases, not hangs (every finished mode of these cases took 18-19 min). Both are in wave 2.",
+  "Raw downloads pruned after merging (round2/results/harness/dl/<run>/a, x).",
+  "Wave 2 (same exp2.yml, queues harness2/queues/{x86,arm}-wave2.jsonl): every entry not finished in wave 1. Setup failures that failed again are counted as `fail` in coverage (x86 31, arm 16)."
+ ],
+ "fix_regression": [
+  {
+   "machine": "arm",
+   "case": "klink-ing/squircle c1-ready",
+   "sweep": "NEW2 FLAKY (failed once, passed on rerun)",
+   "reps": "untracked 0/10, NEW2 0/10, NEW1 0/10 (arm, run 49037204731)",
+   "cause": "race in the repo's own `ready` task: `tsx scripts/build.ts` writes package/src/stylex.ts while `vp test run stylex` reads it; the failing run finished in 1.97 s with empty compiled code",
+   "verdict": "not NEW2 (repo race)"
+  },
+  {
+   "machine": "x86",
+   "case": "discordkit/discordkit c3-e2e",
+   "sweep": "NEW2, main and untracked_r failed",
+   "reps": "untracked 0/8, NEW2 0/8, NEW1 0/8 (x86, run 49037212074)",
+   "cause": "Playwright 'Timed out waiting 120000ms from config.webServer' in untracked_r as well as NEW2 and main",
+   "verdict": "not NEW2 (drift)"
+  },
+  {
+   "machine": "vm",
+   "case": "cloudflare/vinext c4-cloudflare-workers-response-s",
+   "sweep": "NEW2 FLAKY (failed once, passed on rerun)",
+   "reps": "untracked 0/10, NEW2 0/10, NEW1 0/10 (arm, run 49037204731)",
+   "cause": "one timing test ('overlapping first writes can be coalesced without an edge purge', edgePurgeAccepted false); never reproduced in 30 isolated runs",
+   "verdict": "not NEW2 (timing flake)"
+  },
+  {
+   "machine": "x86",
+   "case": "wobsoriano/trpc-nuxt c2-test-types",
+   "sweep": "NEW2 MAPS (3223 vs ~2000 in the other modes)",
+   "reps": "10 reps, all four modes: NEW2 1977-2039, untracked 1972-2058 (x86, run 49053977462)",
+   "cause": "round-1 M1: the repo's runs are bimodal (~2000/~3100 maps); one high NEW2 sample",
+   "verdict": "not NEW2 (sampling, M1)"
+  },
+  {
+   "machine": "arm",
+   "case": "Threadlines/threadlines c6-test",
+   "sweep": "NEW2 FLAKY (failed once, passed on rerun)",
+   "reps": "untracked 0/5, NEW2 0/5, NEW1 0/5 (arm, run 49037204731)",
+   "cause": "one timer-based test ('EventNdjsonLogger flushes after the batch window', 2007 ms); never reproduced in 15 isolated runs",
+   "verdict": "not NEW2 (timing flake)"
+  }
+ ],
+ "identity_notes": [
+  "#1113 paths: no sampled case read another process's /proc/<pid>/exe (fspy drops /proc/<pid>/... rows by design, analyze.py PSEUDO), so #1113 changes nothing in the sets. The exclusion regex matched 2 rows: 'Read $TMP/fspy/fspy_preload_*.dylib' in d4research c6 and goat c5, the repo-local vite-plus's own fspy library (its name and first materialisation differ by run), not #1113.",
+  "88 of 100 identical after normalisation; the 12 residual cases are listed below, each explained by run state or nondeterminism. In 9 of the 12 the difference runs both ways or NEW2 has the extra rows; where NEW1 alone has rows (halo, goat, kaneo, quendor/esbuild-node-externals, d4research, zintl) the cause is shown by the case's own logs or cache state.",
+  "Result: identical apart from explained per-run noise; no path NEW2 consistently fails to record."
+ ],
+ "identity_residual": {
+  "arm cloudflare__cloudflare-os-workshop c2-test": "Vite SSR temp file ($TMP/*/ssr/.tmp*) written and read in one run only; the same pair appears NEW1-only in esbuild-node-externals c2 and quendor c3 (both directions)",
+  "arm pradel__esbuild-node-externals c2-test": "same Vite SSR temp file, NEW1-only here",
+  "x86 jeffnyman__quendor c3-test": "same Vite SSR temp file, NEW1-only here",
+  "arm nightire__ainotation c4-ainotation-mcp-test": "per-test mkdtemp fixture dirs collapsed to $TMP/*: each mode's row counts per file are equal (6 dist/cli.mjs, 1035 feedback.json rows in main, NEW1, NEW2); only which random dir holds which fixture differs",
+  "arm vite-hub__vitehub c4-build": "NEW2 extra: 10 probes of vite-plus-core's optional packages (@arethetypeswrong/core, @typescript/native-preview, @vitejs/devtools, less) loaded lazily in that run",
+  "vm halo-dev__halo c1-api-client-gen": "JVM hsperfdata file /tmp/hsperfdata_<user>/<pid> read by one JVM only (pid-named, run-dependent)",
+  "vm jamiedavenport__stet c1-cf-typegen": "NEW2 read wrangler's log from the earlier NEW1 run ($HOME/.config/.wrangler/logs accumulate across runs)",
+  "x86 Moltenship__time c4-build": "Next.js turbopack cache entries (.next/cache/turbopack) differ by run: cache state",
+  "x86 usekaneo__kaneo c1-build": "Next.js turbopack cache blobs read by NEW1 only: cache state (NEW1 ran first)",
+  "x86 dimaggi-ai__d4research c6-typecheck": "nested vp task cache: NEW1 executed 2 tasks (oxlint-plugin-t3code, scripts: 'effect-tsgo tsrs --noEmit') that NEW2 replayed from the nested cache (41 vs 43 'cache hit' lines), hence 3,043 more rows in NEW1",
+  "x86 goat-si__goat c5-typecheck": "one upper-cased path probe (tsgo case-sensitivity check of its own binary path) in one run only",
+  "x86 zintljs__zintl c5-smoke": "npm _cacache content-addressed dirs created by whichever run fetched first: cache state, both directions"
+ },
+ "crit7_notes": [
+  "Static scan (`round2/results/scans/proc-scan.json`, 332 of 335 repos scanned; 3 clones failed): `depends_on_d1_residual_in_round1_cases` is empty. Every exe-based lookup a corpus case can run targets processes the code itself started, so the observer is traced (#1113); exe-based outside-tree files are only bundled/imported (ScoreSaber/encore, d4research, houston) or run against the test's own child with a mocked readlink (palot).",
+  "Sweep evidence: the one real exe-lookup case, ItsWendell/palot c2-test (x86), is FIXED: round 1 BREAK, round 2 NEW2 PASS with NEW1 still BREAK in the same run. NEW2 records 'Read /proc' in mantaq c2/c3 and palot c2, as NEW1 does. No case of a flagged repo BREAKs, CRASHes or FLAKYs because of a process lookup (list below)."
+ ],
+ "a5_notes": [
+  "discordkit/discordkit c3-e2e: the tool's FAIL is drift: Playwright webServer timeout in untracked_r as well; isolated triage 0/8 failures in every mode.",
+  "langgenius/dify c6-e2e-web-build: VM OOM in untracked (ENV_FAIL), PASS on arm.",
+  "noxaur/finite c2/c4: the repository no longer exists (clone fails).",
+  "boardsesh/boardsesh c1-typecheck (B6): covered by arm: NEW2 PASS with no CRASH_SIG on arm and x86. The VM rerun was dropped (supervisor, 03:10Z); boardsesh's A5 moves to the NEW3 differential on arm Actions.",
+  "marimo-team/mdx-marimo c2-build: covered by arm (PASS); VM rerun dropped."
+ ],
+ "open": [
+  "None for NEW2. The boardsesh rerun on the VM was aborted at the 02:59Z pause (partial dir ~/exp/r2/results/boardsesh__boardsesh, original in ~/exp/r2/tmp/sweep/aside/); not redone, by decision."
+ ]
+}

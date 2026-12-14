@@ -1,0 +1,11 @@
+G7 — theogmiguel/houston c3-build MISS 2 (VM, aarch64) → nondeterminism: the root postcss.config.* probes happen in some runs only
+
+Case: `vp run --filter @houston-app/marketing build`. MISS rows: main `Read $REPO/postcss.config.{cjs,mjs}`.
+Soak: main probed all 6 root postcss.config.* names, new1 4 of them (js, cts, mts, ts), new2 none; all three probe the
+same `.postcssrc*` names and the apps/ and apps/server/ variants.
+Triage (lane t2, CPUs 6-7, ~/exp/triage/vm-th-run.sh), 3 rounds of new1, main, new2; root postcss.config.* probes:
+  round 1: new1 6 | main 0 | new2 6
+  round 2: new1 6 | main 6 | new2 6
+  round 3: new1 0 | main 6 | new2 6
+Verdict: the config search stops early in some runs (async lookups), in any mode. new records all 6 whenever the program
+makes them (5 of 6 rerun runs). Not a tracker MISS.

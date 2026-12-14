@@ -1,0 +1,10 @@
+# decisions-b9 (B9 boehm-gc-altstack triage)
+- 10:05Z arm64 not rerun — coordinator relayed envs-ctr's arm result (run 49094902808: NEW2 13/300, NEW3 23/300, untracked/main 0); scope question for arm is answered by it.
+- 10:05Z attribution builds taken from NEW3's linear ancestry: pre-#1106 = 76905b9f (#1105 head), #1106 first commit d5738b87, #1106 head 651953ef; NEW1 e6699521 and NEW3 fb9b87d8 as references — #1106's current PR head equals 651953ef, so it is also the NEW3-ancestry commit.
+- 10:05Z own workflow b9.yml + b9/ scripts in the public repo instead of editing envs-ctr's job; reuses gateb/build-fspy.sh read-only.
+- 10:05Z instrumented variant (b9/src/boehm-var.c) records only the handler's own sp (no syscall in the handler) so it perturbs timing as little as possible.
+- 10:07Z smoke run 49096200013 passed (sp variant: 3/100 SEGV under NEW3, all 3 cores analysed); fanned out 6 jobs (attr-a, attr-b, mech, variants, bare x86, bare arm) — bare arm added since the arm container result exists but bare-vs-container on arm is cheap to add; ctr-unconfined skipped because the bare runner already removes Docker's seccomp.
+- 10:16Z B10 (NEW3 off-stack handlers without sigaltstack) messaged to main at once (variants job: NEW3 5/300 SEGV and 8960/10620 handlers off-stack vs NEW2 0/300, 1200 main-thread only); attribution run inside NEW3: 651953ef (#1106 rework), 0f5b5292 (#1118 head, no #1117), 3344ca65 (#1117 commit 1), fb9b87d8, NEW2, n=600 each — crash counts alone are weak, so the handler-placement counters are the primary attribution signal.
+- 10:16Z coordinator's (b) impact check done with Go (pure + cgo) and HotSpot (Temurin 21) on the bare x86 runner, 100 runs per mode — JVM via setup-java rather than the image's default to pin a version.
+- 10:24Z 38 cores from d5738b87/651953ef stayed unsymbolized (gdb resolved no shared libs); not re-run with extra symbol work because 112 symbolized cores from other builds already show the mechanism and those two builds' outcome counts carry the attribution.
+- 10:24Z fix direction written as a paragraph per bug (B9 and B10); no vite-task code changed.

@@ -1,0 +1,73 @@
+Fixer round 1 (2026-12-12) -- ENV_FAIL repos made runnable with per-repo overrides
+Overrides: overrides/<slug>.json (synced to the VM and the codespace). Tested untracked only, in lane f1,
+EXP_RESULTS=~/exp/fixer/results. No tracer code, harness code or soak state touched.
+
+1. halo-dev/halo -- FIXED, requeued
+   Root cause: c1 `vp run api-client:gen` runs openapi-generator-cli, which needs `java` (CI: setup-java
+   temurin 21). Without it c1 first ran `rimraf ./src/**` in ui/packages/api-client and then failed, so
+   every later case (they run in the same copy) failed with "Could not resolve '../src'" in entry/index.ts.
+   Override: pre_install downloads Temurin JDK 21 for `uname -m` (Adoptium API) into $TOOLS/jdk-21 when
+   missing; env sets JAVA_HOME and puts $TOOLS/jdk-21/bin on PATH. The cases are unchanged.
+   Untracked: 6/6 PASS (c1 11 s, c2 25 s, c3 7 s, c4 103 s, c5 22 s, c6 7 s). After c1 the regenerated
+   api-client source matches the committed source (git status clean).
+
+2. allure-framework/allure3 -- FIXED, requeued
+   Root cause: the vp:build tasks (from common-config's defaultTasksConfig) split each package's `build`
+   script, which contains `run clean && tsc ...`. `run` is the wrapper (`yarn run`) that Yarn 2+ adds to
+   PATH for scripts. CI goes through `yarn build`; vp runs the command directly -> "Failed to find
+   executable run".
+   Override: pre_install writes $TOOLS/yarn-berry-run/run (`exec yarn run "$@"`, the same thing Yarn's
+   wrapper does); env puts it on PATH. The case is unchanged.
+   Untracked: c1-vp-build PASS (108 s, 83 tasks).
+
+3. soybeanjs/vean-ui -- FIXED (repo config patched), requeued
+   Root cause: the repo's own vite.config.ts is broken at this commit and on HEAD: task build-ui has
+   dependsOn ['build-aria'], but no such task exists (the root script is `build:aria`). vp 1.6 fails to
+   load the task graph, so every `vp run` fails. With that fixed, @vean/ui's `unocss --minify` also needs
+   @vean/unocss and @vean/theme built (root `build` runs build:libs first; the vp graph doesn't).
+   Override: post_install seds dependsOn ['build-aria'] -> ['build:aria'] in vite.config.ts (and checks
+   the edit applied); both cases get pre step `pnpm build:libs` (untracked setup).
+   Untracked: c1-build-ui PASS (26 s), c2-build-docs PASS (67 s). build-docs ends with `vp fmt`, which
+   rewrites apps/docs/public/r/ui/*.json.
+
+4. boardsesh/boardsesh -- FIXED (cases replaced), requeued
+   Root cause: the discovered cases needed things we can't provide: c1/c2 need an Android/R8 build
+   output, c3 needs `gh` and repo credentials, c4 needs Docker plus a dev database, and c6 runs an x86-64
+   hermesc binary (fails on aarch64). c5 typecheck was OOM-killed (exit 137) during the soak; CI notes it
+   needs about 6 GB.
+   Override: `cases` replaced with vp run steps from ci.yml jobs that need no services: typecheck,
+   check:public-api-openapi, check:docs, check:i18n, check:velvet-tokens, check:board-render-version.
+   check:static-assets was tried and dropped: on aarch64 it reports the committed webp images as stale
+   (the image encoder output differs).
+   Untracked: 6/6 PASS (typecheck 396 s, 66 tasks, with 7 GB available; the check:* cases take 0.3-3 s).
+   Caveat: typecheck can be OOM-killed again when the VM is short of memory. That's an environment
+   failure, not a tracker one.
+
+5. nkzw-tech/codiff -- FIXED, requeued
+   Root cause: native-keymap's node-gyp build needs the xkbfile headers ("Package 'xkbfile' not found").
+   CI runs `sudo apt-get install libx11-dev libxkbfile-dev`.
+   Override: pre_install runs `sudo -n apt-get install -y libx11-dev libxkbfile-dev` unless dpkg says
+   they're installed (now installed on the VM; the codespace installs them on first prep). `cases` =
+   the discovered list minus c4-test-all.
+   Untracked: c1, c2, c3, c5, c6 PASS. c4-test-all is flaky: run 1 failed with 1369 tests passed plus
+   1 unhandled EPIPE (core/__tests__/gitlab.test.ts: the fake glab exits before
+   electron/git-state/merge-request.cjs writes its stdin), and run 2 passed. Dropped so it doesn't
+   produce false BREAK/FLAKY results. Re-add it if nondeterminism triage is wanted.
+
+6. areal-project/AReaL-Harness -- FIXED, requeued
+   Root cause: the vp project is clients/gui (its own pnpm workspace, pnpm@11.7.0). The repo root only
+   has a small npm package, so the harness ran `npm ci` at the root and found no vp.
+   Override: js_root "clients/gui", install `pnpm install --frozen-lockfile`. The discovered cases
+   (cwd clients/gui) are unchanged.
+   Untracked: 6/6 PASS (desktop-build 1 s, build-suite 13 s, types-suite 9 s, verify-suite 90 s,
+   verify-ci-suite 8 s, design-build 6 s).
+
+Requeued (appended to the VM's ~/exp/requeue.txt): halo-dev/halo, allure-framework/allure3,
+soybeanjs/vean-ui, boardsesh/boardsesh, nkzw-tech/codiff, areal-project/AReaL-Harness.
+
+New shared tools: ~/exp/tools/jdk-21 (347 MB, VM; the codespace downloads it in halo's pre_install)
+and ~/exp/tools/yarn-berry-run/run. System package: libxkbfile-dev (apt, VM).
+Cleanup: each repo's lanes/f1/work/<slug> was deleted when I finished with it, as the driver asked,
+and lanes/f1/pmcache (1.7 GB) too. I didn't run clean-triage.sh f1, because the driver said to leave
+lanes/f1/work/halo-dev__halo alone; that directory is already gone and lanes/f1/work is empty.
+Fixer helper scripts and results: ~/exp/fixer/ (VM).

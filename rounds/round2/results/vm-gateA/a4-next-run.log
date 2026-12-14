@@ -1,0 +1,6 @@
+next untracked run 1: exit status: 0 13.5s | ✓ Compiled successfully in 858ms   Generating static pages using 6 workers (0/4) ...   Generating static pages using 6 workers (1/4)  
+next new1 run 1: status: signal: 11 (SIGSEGV) (core dumped) 12.4s | ✓ Compiled successfully in 889ms   Generating static pages using 6 workers (0/4) ...   Generating static pages using 6 workers (1/4)  
+next new2 run 1: status: exit status: 0 13.6s | ✓ Compiled successfully in 982ms   Generating static pages using 6 workers (0/4) ...   Generating static pages using 6 workers (1/4)  
+next new2 run 2: status: exit status: 0 13.6s | ✓ Compiled successfully in 922ms   Generating static pages using 6 workers (0/4) ...   Generating static pages using 6 workers (1/4)  
+next new2 run 3: status: exit status: 0 13.5s | ✓ Compiled successfully in 881ms   Generating static pages using 6 workers (0/4) ...   Generating static pages using 6 workers (1/4)  
+next main run 1: status: exit status: 0 13.7s | ✓ Compiled successfully in 966ms   Generating static pages using 6 workers (0/4) ...   Generating static pages using 6 workers (1/4)  

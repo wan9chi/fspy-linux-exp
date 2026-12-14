@@ -1,0 +1,12 @@
+NEW4 teardown, done 2026-12-14 about 00:15–00:25Z (supervisor):
+- Codespace `fspy-exp4-ppw6wgx66vc579` (x86 timing): deleted. The unrelated codespace on `wan9chi/fspy` was not touched.
+- VM `rwo` (shared; not restarted or resized):
+  - Mac home remounted read-only (`virtiofs lima-<tag> on $MAC_HOME (ro)`).
+  - `kernel.apparmor_restrict_unprivileged_userns` restored to 1; `USERNS_ZERO` flag removed.
+  - Deleted: `~/exp/r2/tmp` (timing work dirs, incl. `timing4`); download caches `~/exp/tools/{bun-cache,pnpm-store,corepack,npm-cache,ms-playwright}`. `~/e2e-src`/`~/e2e-target` did not exist. Disk went from 12 GB to 26 GB free.
+  - Kept: `~/exp` (3.6 GB of results, harness and toolchains). No containers remained.
+  - Other sessions' dirs, `~/edge-research`, the musl dirs, `~/.cache/ms-playwright`, `/var/tmp/x` and a running process from another session's musl test build were not touched.
+- Lima VMs `r2-rocky8` (4.18) and `r2-u2204` (5.15): stopped, not deleted; disks in `~/.lima/r2-rocky8` and `~/.lima/r2-u2204`.
+- Mac: keep-awake `keepalive2.sh` (pid 17288) stopped (`KEEPALIVE_STOP` touched, process killed because it sleeps 600 s between checks); machine monitor stopped. A `caffeinate -d` (pid 80864) predates round 2 and is not ours; left alone. No untrusted download dirs remained in /tmp.
+- vite-plus PR 3113: left pinned to NEW4 (`c2045d23`), as after the NEW2/NEW3 rounds.
+- Public repo `wan9chi/fspy-linux-exp`: kept.

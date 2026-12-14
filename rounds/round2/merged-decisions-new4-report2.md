@@ -1,0 +1,13 @@
+# Decisions: report-new4, round 2 of edits (VERDICT-CHECK-NEW4.md disagreements, teardown)
+
+- 2026-12-14T00:30Z D1: the verdict now gives boardsesh on glibc as 2/2 first builds and 0/8 later builds (2/10), with "cold" labelled a hypothesis, plus A4's 100% real-tool rows (Jest 20/20 Next 16 and 15, `next build` 3/3). Why: the raw A3 logs show only `new2_1` crashing, and R6/E3 passed. A4 counts as a real project under the blocker rule.
+- 2026-12-14T00:30Z D2: the signature claim now says 16 gdb-analysed cores have the full signature, the other 92 records are comm/tid/non-initial only, and both A3 boardsesh crashes are core-meta only. Why: `b6-reach.md` says only that the 108 "name a non-initial thread".
+- 2026-12-14T00:30Z D3: "none on glibc < 2.34" and "glibc ≥ 2.34 and musl only" replaced by "observed on glibc ≥ 2.34 and musl; not observed on glibc 2.28 (one real trigger, one aarch64 Rocky 8 VM)". The README draft now says "seen with glibc 2.34 or newer and with musl". Why: one trigger on one VM can't support a rule.
+- 2026-12-14T00:30Z D4: E1 x86 boardsesh is now "failed 6/6, 4 × rc 139 and 2 × rc 1"; the 2 cores (third job) have no siginfo. Why: raw exit codes in the three `cases-n22.log` files.
+- 2026-12-14T00:30Z D5: criterion 10 wording now states the generator's actual test (NEW4 ≤ max(untracked, main) × 1.15 + 50, maps only) with the above-range examples and the untested RSS. The verdict stays PASS on the MAPS bound.
+- 2026-12-14T00:30Z D6: B6 is named runtime-agnostic, with Wasmtime < 48 (Next 16) and Wasmer 6.1 (Next 15), in the report, the README draft and ROUND-2.md §10's limits list. Why: Next 15.5.29 crashes 20/20 and runs Wasmer.
+- 2026-12-14T00:30Z D7: criterion 4 now says 3 of the 11 cases (Threadlines c6 arm, marimohub c2 x86, samebase c6 x86) are explained only by their tmp tag, not by a rerun.
+- 2026-12-14T00:30Z D8: open item 2 closed; DECISIONS.md ~16:50Z now has the user's B6/B8 entries. ROUND-2.md's D4 row and amendments block now credit D4 obsolete to the supervisor's inference, not to the user.
+- 2026-12-14T00:30Z D9: the verdict lists two coverage gaps as conditions: no real cases on old kernels at NEW4 (x86 old kernels never), and x86-64 musl with AMX unmeasured.
+- 2026-12-14T00:30Z E3/E1 contradiction: the report says boardsesh c1-typecheck runs `next build` with `swcPlugins` (E1 x86 log) and that `results/envs/E3-x86_64.md`'s "does not run SWC wasm plugins" is wrong; E3 just didn't crash. The envs file wasn't edited, since it belongs to another agent.
+- 2026-12-14T00:30Z Teardown: `teardown-new4.md` inserted verbatim at the top of §N12, above round 2's teardown, which is kept as history; NEW4 open item 5 marked done.

@@ -1,0 +1,626 @@
+{
+ "machines": {
+  "x86": {
+   "cases": 210,
+   "selected": 95,
+   "ran": 195,
+   "selected_ran": 94,
+   "env_fail": 15,
+   "other": 0
+  },
+  "arm": {
+   "cases": 148,
+   "selected": 76,
+   "ran": 139,
+   "selected_ran": 74,
+   "env_fail": 9,
+   "other": 0
+  }
+ },
+ "class_changes": [
+  {
+   "case": "x86 AndersCan__mantaq c1-ready",
+   "new3": [
+    "FLAKY",
+    "MAIN_FAIL"
+   ],
+   "new2_same": [
+    "FLAKY"
+   ],
+   "new2_r2": [
+    "FLAKY",
+    "MAIN_FAIL"
+   ],
+   "verdict": "KNOWN",
+   "why": "FLAKY as round 1 and 2 (F3): the first run generates .d.ts files that fail vp check in every later run; NEW2 the same."
+  },
+  {
+   "case": "x86 Koutaro-Hanabusa__myslides c5-setup-browser",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "S1: sudo under NO_NEW_PRIVS (setuid out of scope), as round 2; NEW2 the same."
+  },
+  {
+   "case": "x86 Lingwcy__eta c4-eta-bot-test",
+   "new3": [
+    "BREAK",
+    "SLOW"
+   ],
+   "new2_same": [
+    "BREAK",
+    "SLOW"
+   ],
+   "new2_r2": [
+    "BREAK",
+    "SLOW"
+   ],
+   "verdict": "KNOWN",
+   "why": "K1 (D2): Landlock FS_EXECUTE denies the launcher, as round 1 and 2; NEW2 the same."
+  },
+  {
+   "case": "x86 Lingwcy__eta c5-eta-bot-verify-package",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "K1 (D2), as round 1 and 2; NEW2 the same."
+  },
+  {
+   "case": "x86 Moltenship__time c2-a11y",
+   "new3": [
+    "BREAK",
+    "MAIN_FAIL"
+   ],
+   "new2_same": [
+    "PASS"
+   ],
+   "new2_r2": [
+    "ENV_FAIL"
+   ],
+   "verdict": "KNOWN (FIX_REGRESSION shape)",
+   "why": "KNOWN B3 (findings/moltenship-overlap-hover.md): Vitest's file order comes from the previous run's results cache; every run after a passing run fails (main, NEW3, NEW3_r), every run after a failing one passes (NEW2, untracked_r, NEW2_r): the same alternation and the same 4 hover assertions as round 2, where the new2 slot (NEW2) failed with NEW1 passing."
+  },
+  {
+   "case": "x86 SegaraRai__fetchlet c6-setup-browser",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "S1: sudo under NO_NEW_PRIVS, as round 2; NEW2 the same."
+  },
+  {
+   "case": "x86 Specy__asm-editor c5-asm-editor-runtime-test-nativ",
+   "new3": [
+    "BREAK",
+    "CRASH_SIG",
+    "MAIN_FAIL"
+   ],
+   "new2_same": [
+    "BREAK",
+    "CRASH_SIG"
+   ],
+   "new2_r2": [
+    "BREAK",
+    "CRASH_SIG",
+    "MAIN_FAIL"
+   ],
+   "verdict": "KNOWN",
+   "why": "D3 (B2): i386 test binaries get ENOEXEC, as round 1 and 2; CRASH_SIG is the expected-output text in the diff; NEW2 the same."
+  },
+  {
+   "case": "x86 audreyt__ethercalc c3-ethercalc-worker-test-coverag",
+   "new3": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA",
+    "MAPS"
+   ],
+   "new2_same": [
+    "PASS"
+   ],
+   "new2_r2": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA",
+    "MAPS"
+   ],
+   "verdict": "KNOWN (FIX_REGRESSION shape)",
+   "why": "KNOWN M6 sampling, as round 2: NEW3 8622 peak maps vs untracked 5343 in this run; 6 isolated reps (triage2 49114905408): untracked 7149-8269, main 6821-8306, NEW2 5425-8672, NEW3 5637-8645, so NEW3 sits in the same range and NEW2 reached 8672 in one rep. Not NEW3."
+  },
+  {
+   "case": "x86 chlbri__new-package c6-rm",
+   "new3": [
+    "FLAKY",
+    "MAIN_FAIL"
+   ],
+   "new2_same": [
+    "FLAKY"
+   ],
+   "new2_r2": [
+    "FLAKY",
+    "MAIN_FAIL"
+   ],
+   "verdict": "KNOWN",
+   "why": "FLAKY as round 1 and 2 (F3): the task deletes node_modules; NEW2 the same."
+  },
+  {
+   "case": "x86 dineug__erd-editor c6-test",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA",
+    "MAPS"
+   ],
+   "verdict": "KNOWN",
+   "why": "KNOWN timing artefact: NEW2 and NEW3 both killed by the harness's 1200 s per-mode timeout (and again on rerun) while untracked took 1145 s and main 1167 s; this runner was ~2x slower than round 2 wave 2 (c1-build 77 s vs 40 s). Round 2 wave 1 saw the same: NEW1 killed mid-mode. Same outcome for both builds."
+  },
+  {
+   "case": "x86 everton-dgn__boilerplate_solidjs c6-build",
+   "new3": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA",
+    "MAPS"
+   ],
+   "new2_same": [
+    "PASS",
+    "MAPS"
+   ],
+   "new2_r2": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA",
+    "MAPS"
+   ],
+   "verdict": "KNOWN",
+   "why": "M4 as round 1 and 2: MAPS under NEW2 and NEW3 alike (untracked's sample misses the short-lived bun.native process)."
+  },
+  {
+   "case": "x86 ltruchot__seed-pixi-typescript c2-ready",
+   "new3": [
+    "PASS"
+   ],
+   "new2_same": [
+    "FLAKY"
+   ],
+   "new2_r2": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "verdict": "NOISE",
+   "why": "NEW2-side FLAKY (failed once, passed on rerun); NEW3 PASS; round 2 PASS. Not a NEW3 change."
+  },
+  {
+   "case": "x86 ted-too__relayit c3-build",
+   "new3": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "new2_same": [
+    "PASS"
+   ],
+   "new2_r2": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA",
+    "MAPS"
+   ],
+   "verdict": "NOISE",
+   "why": "Round-2 NEW2 MAPS was M4 sampling (untracked missed bun.native); this run's untracked sample caught it, so no MAPS in any mode."
+  },
+  {
+   "case": "x86 wobsoriano__trpc-nuxt c2-test-types",
+   "new3": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "new2_same": [
+    "PASS"
+   ],
+   "new2_r2": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA",
+    "MAPS"
+   ],
+   "verdict": "NOISE",
+   "why": "Round-2 NEW2 MAPS was M1 (bimodal ~2000/~3100 maps; round-2 triage 10 reps all ~2000); no MAPS in any mode here."
+  },
+  {
+   "case": "x86 zintljs__zintl c2-browsers",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "S1: sudo under NO_NEW_PRIVS, as round 2; NEW2 the same."
+  },
+  {
+   "case": "arm AndersCan__mantaq c1-ready",
+   "new3": [
+    "FLAKY",
+    "MAIN_FAIL"
+   ],
+   "new2_same": [
+    "FLAKY"
+   ],
+   "new2_r2": [
+    "FLAKY",
+    "MAIN_FAIL"
+   ],
+   "verdict": "KNOWN",
+   "why": "FLAKY as round 1 and 2 (F3); NEW2 the same."
+  },
+  {
+   "case": "arm Koutaro-Hanabusa__myslides c5-setup-browser",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "S1: sudo under NO_NEW_PRIVS, as round 2; NEW2 the same."
+  },
+  {
+   "case": "arm SegaraRai__fetchlet c6-setup-browser",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "S1: sudo under NO_NEW_PRIVS, as round 2; NEW2 the same."
+  },
+  {
+   "case": "arm Threadlines__threadlines c6-test",
+   "new3": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "new2_same": [
+    "PASS"
+   ],
+   "new2_r2": [
+    "FLAKY"
+   ],
+   "verdict": "NOISE",
+   "why": "Round-2 NEW2 FLAKY (triaged in round 2: 0 NEW2 failures in isolation); NEW2 and NEW3 PASS here."
+  },
+  {
+   "case": "arm areal-project__AReaL-Harness c5-verify-ci-suite",
+   "new3": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "new2_same": [
+    "PASS"
+   ],
+   "new2_r2": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA",
+    "MAPS"
+   ],
+   "verdict": "NOISE",
+   "why": "Round-2 MAPS was M2 sampling (short-lived processes); none here."
+  },
+  {
+   "case": "arm chlbri__new-package c6-rm",
+   "new3": [
+    "FLAKY",
+    "MAIN_FAIL"
+   ],
+   "new2_same": [
+    "FLAKY"
+   ],
+   "new2_r2": [
+    "FLAKY",
+    "MAIN_FAIL"
+   ],
+   "verdict": "KNOWN",
+   "why": "FLAKY as round 1 and 2 (F3); NEW2 the same."
+  },
+  {
+   "case": "arm halo-dev__halo c3-app-build",
+   "new3": [
+    "PASS",
+    "MAIN_FAIL"
+   ],
+   "new2_same": [
+    "PASS",
+    "MAPS",
+    "SLOW"
+   ],
+   "new2_r2": [
+    "PASS",
+    "MAIN_FAIL"
+   ],
+   "verdict": "NOISE",
+   "why": "NEW2 (new1 slot) alone MAPS+SLOW, as NEW1 had in the same slot in round 2: the slot's run rebuilt nested vp tasks that the later NEW3 run replayed from the nested task cache (NEW3 printed 5 'cache hit, replaying' lines, main and NEW2 3). Run state, not NEW3."
+  },
+  {
+   "case": "arm klink-ing__squircle c1-ready",
+   "new3": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "new2_same": [
+    "PASS"
+   ],
+   "new2_r2": [
+    "FLAKY"
+   ],
+   "verdict": "NOISE",
+   "why": "Round-2 NEW2 FLAKY was the repo's own ready-task race (round-2 triage 0/10); PASS in every mode here."
+  },
+  {
+   "case": "arm marimo-team__marimohub c2-test",
+   "new3": [
+    "FLAKY",
+    "MAIN_FAIL"
+   ],
+   "new2_same": [
+    "FLAKY"
+   ],
+   "new2_r2": [
+    "FLAKY",
+    "MAIN_FAIL"
+   ],
+   "verdict": "KNOWN",
+   "why": "FLAKY under NEW2 and NEW3 alike, as round 2 (DRIFT there: untracked_r failed too)."
+  }
+ ],
+ "fix_regression": [],
+ "break_crash": [
+  {
+   "case": "x86 Koutaro-Hanabusa__myslides c5-setup-browser",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "S1: sudo under NO_NEW_PRIVS (setuid out of scope), as round 2; NEW2 the same."
+  },
+  {
+   "case": "x86 Lingwcy__eta c4-eta-bot-test",
+   "new3": [
+    "BREAK",
+    "SLOW"
+   ],
+   "new2_same": [
+    "BREAK",
+    "SLOW"
+   ],
+   "new2_r2": [
+    "BREAK",
+    "SLOW"
+   ],
+   "verdict": "KNOWN",
+   "why": "K1 (D2): Landlock FS_EXECUTE denies the launcher, as round 1 and 2; NEW2 the same."
+  },
+  {
+   "case": "x86 Lingwcy__eta c5-eta-bot-verify-package",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "K1 (D2), as round 1 and 2; NEW2 the same."
+  },
+  {
+   "case": "x86 Moltenship__time c2-a11y",
+   "new3": [
+    "BREAK",
+    "MAIN_FAIL"
+   ],
+   "new2_same": [
+    "PASS"
+   ],
+   "new2_r2": [
+    "ENV_FAIL"
+   ],
+   "verdict": "KNOWN (FIX_REGRESSION shape)",
+   "why": "KNOWN B3 (findings/moltenship-overlap-hover.md): Vitest's file order comes from the previous run's results cache; every run after a passing run fails (main, NEW3, NEW3_r), every run after a failing one passes (NEW2, untracked_r, NEW2_r): the same alternation and the same 4 hover assertions as round 2, where the new2 slot (NEW2) failed with NEW1 passing."
+  },
+  {
+   "case": "x86 SegaraRai__fetchlet c6-setup-browser",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "S1: sudo under NO_NEW_PRIVS, as round 2; NEW2 the same."
+  },
+  {
+   "case": "x86 Specy__asm-editor c5-asm-editor-runtime-test-nativ",
+   "new3": [
+    "BREAK",
+    "CRASH_SIG",
+    "MAIN_FAIL"
+   ],
+   "new2_same": [
+    "BREAK",
+    "CRASH_SIG"
+   ],
+   "new2_r2": [
+    "BREAK",
+    "CRASH_SIG",
+    "MAIN_FAIL"
+   ],
+   "verdict": "KNOWN",
+   "why": "D3 (B2): i386 test binaries get ENOEXEC, as round 1 and 2; CRASH_SIG is the expected-output text in the diff; NEW2 the same."
+  },
+  {
+   "case": "x86 dineug__erd-editor c6-test",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA",
+    "MAPS"
+   ],
+   "verdict": "KNOWN",
+   "why": "KNOWN timing artefact: NEW2 and NEW3 both killed by the harness's 1200 s per-mode timeout (and again on rerun) while untracked took 1145 s and main 1167 s; this runner was ~2x slower than round 2 wave 2 (c1-build 77 s vs 40 s). Round 2 wave 1 saw the same: NEW1 killed mid-mode. Same outcome for both builds."
+  },
+  {
+   "case": "x86 zintljs__zintl c2-browsers",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "S1: sudo under NO_NEW_PRIVS, as round 2; NEW2 the same."
+  },
+  {
+   "case": "arm Koutaro-Hanabusa__myslides c5-setup-browser",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "S1: sudo under NO_NEW_PRIVS, as round 2; NEW2 the same."
+  },
+  {
+   "case": "arm SegaraRai__fetchlet c6-setup-browser",
+   "new3": [
+    "BREAK"
+   ],
+   "new2_same": [
+    "BREAK"
+   ],
+   "new2_r2": [
+    "BREAK"
+   ],
+   "verdict": "KNOWN",
+   "why": "S1: sudo under NO_NEW_PRIVS, as round 2; NEW2 the same."
+  }
+ ],
+ "identity": {
+  "diff_exact": 41,
+  "diff_after_1113": 41,
+  "diff_after_generic": 78,
+  "diff_after_hexdigits": 241,
+  "diff_after_r1_noise": 245,
+  "cases": 318,
+  "residual": 73
+ },
+ "maps": {
+  "maps_ratio_new3_new2": {
+   "n": 332,
+   "median": 1.006,
+   "p90": 1.06,
+   "max": 4.842
+  },
+  "tree_rss_ratio_new3_new2": {
+   "n": 332,
+   "median": 1.001,
+   "p90": 1.049,
+   "max": 52.377
+  },
+  "maxrss_ratio_new3_new2": {
+   "n": 331,
+   "median": 1.001,
+   "p90": 1.037,
+   "max": 1.995
+  },
+  "maps_ratio_new3_new2_maps_ge_1000": {
+   "n": 172,
+   "median": 1.002,
+   "p90": 1.052,
+   "max": 1.546
+  },
+  "maps_delta_new3_minus_new2_maps_ge_1000": {
+   "median": 3.0
+  },
+  "thread-heavy": {
+   "n": 245,
+   "median_delta": 4,
+   "mean_delta": 4.5,
+   "n_up": 146,
+   "n_down": 95
+  },
+  "other": {
+   "n": 87,
+   "median_delta": 4,
+   "mean_delta": -24.0,
+   "n_up": 53,
+   "n_down": 28
+  }
+ }
+}

@@ -1,0 +1,38 @@
+B6 — A thread that frees its alternate signal stack without disabling it dies with SIGSEGV under new
+(boardsesh/boardsesh c1-typecheck, codespace, x86-64: Next.js 16 build with Wasmtime inside @next/swc)
+
+Case: `vp run --no-cache typecheck`; the step `next build` (Next 16.4.6, Turbopack, Node 22) in packages/web.
+Soak: CRASH_SIG in new1 (exit 139). Quiet codespace (~/exp/triage/cs-post-soak.sh): new 4/4 crash
+("Segmentation fault (core dumped)", at "Collecting page data using 3 workers"); untracked 3/3 and main 2/2 pass.
+VM (aarch64) passed every mode in the soak.
+
+What crashes: the `node next build` process. One `tokio-rt-worker` thread takes two SIGSEGVs with si_code SI_KERNEL,
+si_addr NULL, then the whole process dumps core.
+lldb attached as root (~/exp/triage/cs-lldb.sh, round 2): stop in thread `tokio-rt-worker` at libc+0x9c8f6, the
+instruction after the `syscall` at 0x9c8f4 (rax 0xe = rt_sigprocmask, rdi 0 = SIG_BLOCK, mask 0xfffffffeffffffff).
+That is glibc 2.39's start_thread exit path: block every signal except SIGSETXID, then set pd->exiting.
+rax still holds 14 (seccomp's trap rolled the syscall back, and no handler result was written). rsp lies in the
+thread's own valid stack, and no new signal frame appears below it.
+strace (-e trace=sigaltstack,exit -e signal=SIGSEGV,SIGSYS,SIGBUS; ~/exp/triage/cs-bs-strace.sh), crashing tid:
+  sigaltstack(NULL, {ss_flags=SS_DISABLE}) = 0
+  sigaltstack({ss_sp=0x7c18059c0000, ss_flags=0, ss_size=262144}, NULL) = 0      <- thread installs a 256 KiB alt stack
+  ... 11k SIGSYS (openat, ..., rt_sigprocmask from pthread_create+1425) ...
+  --- SIGSYS {si_syscall=__NR_rt_sigprocmask, si_call_addr=libc+0x9c8f6} ---    <- thread exit
+  --- SIGSEGV {si_code=SI_KERNEL, si_addr=NULL} ---  (twice), +++ killed by SIGSEGV (core dumped) +++
+It never calls sigaltstack(SS_DISABLE).
+
+Who owns that stack: Wasmtime, which @next/swc-linux-x64-gnu 16.4.6 embeds (the binary contains wasmtime-38.0.4).
+Wasmtime's per-thread trap handling (crates/wasmtime/src/runtime/vm/sys/unix/signals.rs, v38.0.4) maps
+`MIN_STACK_SIZE = 64 * 4096` (256 KiB), registers it with sigaltstack, and keeps it in a thread-local `Stack` whose
+Drop only munmaps it, without SS_DISABLE. Natively nothing is delivered after that TLS destructor, so the dangling
+alt stack is never used. Under new, glibc's exit-time rt_sigprocmask is trapped. The SIGSYS handler is installed with
+SA_ONSTACK, so the kernel builds the frame on the freed stack, fails, and forces SIGSEGV. V8's SIGSEGV handler fails
+the same way, and the default action kills the process. main uses no signals and is unaffected.
+Why only some runs and arches: the thread must have run Wasmtime code and then exit (tokio's blocking-pool threads
+exit after 10 s idle) while the process still runs.
+
+Minimal repro (findings/B6-freed-altstack.c), on the codespace:
+  gcc -O2 -pthread -o b6 B6-freed-altstack.c
+  ./b6                                   # ok, rc 0
+  fspy-cli-new  -o /dev/null ./b6        # fspy: ... status: signal: 11 (SIGSEGV) (core dumped)
+  fspy-cli-main -o /dev/null ./b6        # ok, exit status 0

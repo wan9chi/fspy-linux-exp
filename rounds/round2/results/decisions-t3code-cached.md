@@ -1,0 +1,1 @@
+- 2026-12-13 08:39Z Resumed; wrote results/p4/t3code-cached.md and the ROUND-2-REPORT.md P4 subsection from the finished runs, with no new runs. Why: supervisor resume instruction.

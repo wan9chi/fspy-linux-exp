@@ -1,0 +1,1111 @@
+{
+ "verdicts": {
+  "2 (no NEW2 BREAK/CRASH_SIG)": {
+   "verdict": "PASS",
+   "why": "every NEW2 BREAK/CRASH_SIG is an excluded class, identical under NEW1: S1 sudo under NO_NEW_PRIVS (fetchlet c6 on vm/x86/arm, zintl c2, myslides c5), D2 K1 (eta c4/c5), D3 i386 (asm-editor c5); the rest is drift with untracked_r failing too (section 3.2)"
+  },
+  "3 (no FIX_REGRESSION)": {
+   "verdict": "PASS",
+   "why": "5 FIX_REGRESSION cases (squircle, discordkit, vinext, threadlines FLAKY; trpc-nuxt MAPS), each rerun in isolation 5-10x with every mode: 0 NEW2 failures / no growth; causes: repo race, drift, 2 timing flakes, M1 bimodality"
+  },
+  "4 (NEW1 = NEW2 access sets)": {
+   "verdict": "PASS",
+   "why": "seed 20261213, 100 cases: 88 identical after normalisation and round-1 same-build noise; 12 residuals all run state or nondeterminism (both directions); #1113 paths: none in the sample; sample drawn from wave 1 (pool 1,528) and kept frozen"
+  },
+  "5 (every MISS explained)": {
+   "verdict": "PASS",
+   "why": "all MISS_NEW/MISS_CANDIDATE cases grouped (section 3.4); new group R2-O1 (harness order, main is the second run) confirmed by the campdotdev order test"
+  },
+  "7 (no repo depends on D1 residual)": {
+   "verdict": "PASS",
+   "why": "proc-scan: depends_on_d1_residual empty; sweep: no bad case of the 78 flagged repos relates to process lookups"
+  },
+  "10 (no MAPS growth)": {
+   "verdict": "PASS",
+   "why": "every NEW2 MAPS case rerun or matched: ethercalc c3 (5x, M6), trpc-nuxt c2 (10x, M1), erd-editor c6 (3x, M7 Chrome), boilerplate_solidjs (M4), relayit (M4), AReaL (M2); untracked spans the same range each time"
+  },
+  "12 (>= 30 passing repos per arch)": {
+   "verdict": "PASS",
+   "why": "aarch64 163 (union of VM 127 and arm Actions 163), x86-64 289; 1,066 x86 and 1,095 aarch64 PASS cases"
+  },
+  "A5": {
+   "verdict": "PASS (boardsesh, mdx-marimo covered by arm)",
+   "why": "a5-from-sweep: 28 PASS; FAIL discordkit c3 = drift (untracked fails too, triage 0/8); INCONCLUSIVE: boardsesh c1 and mdx-marimo c2 (VM SKIPPED_DISK, VM reruns dropped by supervisor: covered by arm, where both PASS; boardsesh A5 rechecked in the NEW3 differential on arm), dify c6 (VM OOM, PASS on arm), noxaur/finite (repo gone)"
+  }
+ },
+ "coverage": {
+  "machines": {
+   "vm": {
+    "queue": "harness2/queues/vm.jsonl",
+    "entries": 209,
+    "totals": {
+     "done": 149,
+     "trimmed (arm-only on aarch64)": 60
+    },
+    "by_prio": {
+     "done/prio0": 55,
+     "done/prio1": 35,
+     "done/prio2": 39,
+     "trimmed (arm-only on aarch64)/prio2": 43,
+     "done/prio3": 20,
+     "trimmed (arm-only on aarch64)/prio4": 17
+    },
+    "unfinished": []
+   },
+   "arm": {
+    "queue": "harness2/queues/arm.jsonl",
+    "entries": 189,
+    "totals": {
+     "done": 173,
+     "fail": 16
+    },
+    "by_prio": {
+     "done/prio0": 55,
+     "done/prio1": 35,
+     "done/prio2": 82,
+     "done/prio4": 1,
+     "fail/prio4": 16
+    },
+    "unfinished": []
+   },
+   "x86": {
+    "queue": "harness2/queues/x86.jsonl",
+    "entries": 355,
+    "totals": {
+     "done": 324,
+     "fail": 31
+    },
+    "by_prio": {
+     "done/prio0": 92,
+     "fail/prio0": 1,
+     "done/prio1": 77,
+     "done/prio2": 132,
+     "done/prio3": 20,
+     "done/prio4": 3,
+     "fail/prio4": 30
+    },
+    "unfinished": []
+   }
+  },
+  "notes": []
+ },
+ "compare_counts": {
+  "vm|same": 592,
+  "vm|ENV_FAIL_NEW": 8,
+  "vm|MAIN_FAIL_NEW": 7,
+  "vm|MISS_NEW": 9,
+  "vm|FIXED": 7,
+  "vm|NOT_RUN": 13,
+  "vm|MAIN_FAIL_GONE": 1,
+  "vm|FIX_REGRESSION": 1,
+  "vm|DRIFT": 1,
+  "vm|MISS_MATCHED": 1,
+  "x86|same": 1247,
+  "x86|ENV_FAIL_NEW": 13,
+  "x86|MAIN_FAIL_NEW": 10,
+  "x86|NOT_RUN": 12,
+  "x86|MISS_CANDIDATE": 17,
+  "x86|FIXED": 5,
+  "x86|MISS_MATCHED": 9,
+  "x86|MISS_NEW": 23,
+  "x86|DRIFT": 3,
+  "x86|NEW_COVERAGE": 27,
+  "x86|FIX_REGRESSION": 2,
+  "arm|same": 702,
+  "arm|MISS_CANDIDATE": 10,
+  "arm|ENV_FAIL_NEW": 2,
+  "arm|MAIN_FAIL_NEW": 6,
+  "arm|MISS_NEW": 16,
+  "arm|NEW_COVERAGE": 16,
+  "arm|FIXED": 6,
+  "arm|FIX_REGRESSION": 2,
+  "arm|MAIN_FAIL_GONE": 2,
+  "arm|MISS_MATCHED": 5,
+  "arm|DRIFT": 1,
+  "arm|NOT_RUN": 3
+ },
+ "fix_regression": [
+  {
+   "machine": "arm",
+   "case": "klink-ing/squircle c1-ready",
+   "sweep": "NEW2 FLAKY (failed once, passed on rerun)",
+   "reps": "untracked 0/10, NEW2 0/10, NEW1 0/10 (arm, run 49037204731)",
+   "cause": "race in the repo's own `ready` task: `tsx scripts/build.ts` writes package/src/stylex.ts while `vp test run stylex` reads it; the failing run finished in 1.97 s with empty compiled code",
+   "verdict": "not NEW2 (repo race)"
+  },
+  {
+   "machine": "x86",
+   "case": "discordkit/discordkit c3-e2e",
+   "sweep": "NEW2, main and untracked_r failed",
+   "reps": "untracked 0/8, NEW2 0/8, NEW1 0/8 (x86, run 49037212074)",
+   "cause": "Playwright 'Timed out waiting 120000ms from config.webServer' in untracked_r as well as NEW2 and main",
+   "verdict": "not NEW2 (drift)"
+  },
+  {
+   "machine": "vm",
+   "case": "cloudflare/vinext c4-cloudflare-workers-response-s",
+   "sweep": "NEW2 FLAKY (failed once, passed on rerun)",
+   "reps": "untracked 0/10, NEW2 0/10, NEW1 0/10 (arm, run 49037204731)",
+   "cause": "one timing test ('overlapping first writes can be coalesced without an edge purge', edgePurgeAccepted false); never reproduced in 30 isolated runs",
+   "verdict": "not NEW2 (timing flake)"
+  },
+  {
+   "machine": "x86",
+   "case": "wobsoriano/trpc-nuxt c2-test-types",
+   "sweep": "NEW2 MAPS (3223 vs ~2000 in the other modes)",
+   "reps": "10 reps, all four modes: NEW2 1977-2039, untracked 1972-2058 (x86, run 49053977462)",
+   "cause": "round-1 M1: the repo's runs are bimodal (~2000/~3100 maps); one high NEW2 sample",
+   "verdict": "not NEW2 (sampling, M1)"
+  },
+  {
+   "machine": "arm",
+   "case": "Threadlines/threadlines c6-test",
+   "sweep": "NEW2 FLAKY (failed once, passed on rerun)",
+   "reps": "untracked 0/5, NEW2 0/5, NEW1 0/5 (arm, run 49037204731)",
+   "cause": "one timer-based test ('EventNdjsonLogger flushes after the batch window', 2007 ms); never reproduced in 15 isolated runs",
+   "verdict": "not NEW2 (timing flake)"
+  }
+ ],
+ "identity": {
+  "seed": 20261213,
+  "pool": 1528,
+  "n": 100,
+  "identical_exact": 21,
+  "identical_after_1113": 21,
+  "identical_after_generic": 42,
+  "identical_after_hexdigits": 87,
+  "identical_after_r1_noise": 88
+ },
+ "identity_residual": {
+  "arm cloudflare__cloudflare-os-workshop c2-test": "Vite SSR temp file ($TMP/*/ssr/.tmp*) written and read in one run only; the same pair appears NEW1-only in esbuild-node-externals c2 and quendor c3 (both directions)",
+  "arm pradel__esbuild-node-externals c2-test": "same Vite SSR temp file, NEW1-only here",
+  "x86 jeffnyman__quendor c3-test": "same Vite SSR temp file, NEW1-only here",
+  "arm nightire__ainotation c4-ainotation-mcp-test": "per-test mkdtemp fixture dirs collapsed to $TMP/*: each mode's row counts per file are equal (6 dist/cli.mjs, 1035 feedback.json rows in main, NEW1, NEW2); only which random dir holds which fixture differs",
+  "arm vite-hub__vitehub c4-build": "NEW2 extra: 10 probes of vite-plus-core's optional packages (@arethetypeswrong/core, @typescript/native-preview, @vitejs/devtools, less) loaded lazily in that run",
+  "vm halo-dev__halo c1-api-client-gen": "JVM hsperfdata file /tmp/hsperfdata_<user>/<pid> read by one JVM only (pid-named, run-dependent)",
+  "vm jamiedavenport__stet c1-cf-typegen": "NEW2 read wrangler's log from the earlier NEW1 run ($HOME/.config/.wrangler/logs accumulate across runs)",
+  "x86 Moltenship__time c4-build": "Next.js turbopack cache entries (.next/cache/turbopack) differ by run: cache state",
+  "x86 usekaneo__kaneo c1-build": "Next.js turbopack cache blobs read by NEW1 only: cache state (NEW1 ran first)",
+  "x86 dimaggi-ai__d4research c6-typecheck": "nested vp task cache: NEW1 executed 2 tasks (oxlint-plugin-t3code, scripts: 'effect-tsgo tsrs --noEmit') that NEW2 replayed from the nested cache (41 vs 43 'cache hit' lines), hence 3,043 more rows in NEW1",
+  "x86 goat-si__goat c5-typecheck": "one upper-cased path probe (tsgo case-sensitivity check of its own binary path) in one run only",
+  "x86 zintljs__zintl c5-smoke": "npm _cacache content-addressed dirs created by whichever run fetched first: cache state, both directions"
+ },
+ "crit7": {
+  "flagged_repos": 78,
+  "flagged_repos_with_r2_results": 78,
+  "cases": 801,
+  "verdicts": {
+   "same": 705,
+   "MAIN_FAIL_NEW": 19,
+   "MISS_NEW": 10,
+   "FIXED": 6,
+   "NOT_RUN": 22,
+   "ENV_FAIL_NEW": 5,
+   "MAIN_FAIL_GONE": 3,
+   "FIX_REGRESSION": 2,
+   "DRIFT": 2,
+   "MISS_MATCHED": 6,
+   "MISS_CANDIDATE": 9,
+   "NEW_COVERAGE": 12
+  },
+  "bad_cases": [
+   {
+    "machine": "vm",
+    "repo": "AndersCan/mantaq",
+    "case": "c1-ready",
+    "r1_classes": "FLAKY|MAIN_FAIL",
+    "r2_classes": "FLAKY|MAIN_FAIL",
+    "new1_classes": "FLAKY",
+    "verdict": "same"
+   },
+   {
+    "machine": "vm",
+    "repo": "cloudflare/vinext",
+    "case": "c4-cloudflare-workers-response-s",
+    "r1_classes": "PASS|MISS_KIND|EXTRA",
+    "r2_classes": "FLAKY",
+    "new1_classes": "PASS",
+    "verdict": "FIX_REGRESSION"
+   },
+   {
+    "machine": "vm",
+    "repo": "halo-dev/halo",
+    "case": "c4-app-test-unit",
+    "r1_classes": "BREAK|MAIN_FAIL",
+    "r2_classes": "FLAKY|MAIN_FAIL",
+    "new1_classes": "FLAKY",
+    "verdict": "DRIFT"
+   },
+   {
+    "machine": "x86",
+    "repo": "AndersCan/mantaq",
+    "case": "c1-ready",
+    "r1_classes": "FLAKY|MAIN_FAIL",
+    "r2_classes": "FLAKY|MAIN_FAIL",
+    "new1_classes": "FLAKY",
+    "verdict": "same"
+   },
+   {
+    "machine": "x86",
+    "repo": "Lingwcy/eta",
+    "case": "c4-eta-bot-test",
+    "r1_classes": "BREAK|SLOW",
+    "r2_classes": "BREAK|SLOW",
+    "new1_classes": "BREAK|SLOW",
+    "verdict": "same"
+   },
+   {
+    "machine": "x86",
+    "repo": "Lingwcy/eta",
+    "case": "c5-eta-bot-verify-package",
+    "r1_classes": "BREAK",
+    "r2_classes": "BREAK",
+    "new1_classes": "BREAK",
+    "verdict": "same"
+   },
+   {
+    "machine": "arm",
+    "repo": "AndersCan/mantaq",
+    "case": "c1-ready",
+    "r1_classes": "FLAKY|MAIN_FAIL",
+    "r2_classes": "FLAKY|MAIN_FAIL",
+    "new1_classes": "FLAKY",
+    "verdict": "same"
+   },
+   {
+    "machine": "arm",
+    "repo": "Threadlines/threadlines",
+    "case": "c6-test",
+    "r1_classes": "ENV_FAIL",
+    "r2_classes": "FLAKY",
+    "new1_classes": "PASS",
+    "verdict": "FIX_REGRESSION"
+   },
+   {
+    "machine": "arm",
+    "repo": "marimo-team/marimohub",
+    "case": "c2-test",
+    "r1_classes": "PASS|MISS_KIND|EXTRA",
+    "r2_classes": "FLAKY|MAIN_FAIL",
+    "new1_classes": "FLAKY",
+    "verdict": "DRIFT"
+   }
+  ]
+ },
+ "crit12": {
+  "vm": {
+   "n_repos": 127,
+   "pass_cases": 492
+  },
+  "arm": {
+   "n_repos": 163,
+   "pass_cases": 603
+  },
+  "x86": {
+   "n_repos": 289,
+   "pass_cases": 1066
+  },
+  "aarch64": 163,
+  "x86-64": 289
+ },
+ "a5": {
+  "overall": "FAIL",
+  "rows": [
+   {
+    "repo": "Moltenship/time",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c4-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS",
+     "SLOW"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "Moltenship/time",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c4-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "TypeCellOS/BlockNote",
+    "r1_machine": "cs",
+    "r2_machine": "x86",
+    "case": "c5-build-site",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "TypeCellOS/BlockNote",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c5-build-site",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "aidenybai/cnfast",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c4-cnfast-benchmark-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "aidenybai/tailwind-stylex",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c2-demo-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "boardsesh/boardsesh",
+    "r1_machine": "cs",
+    "r2_machine": "x86",
+    "case": "c1-typecheck",
+    "status": "PASS",
+    "r1_classes": [
+     "FLAKY",
+     "CRASH_SIG",
+     "MAIN_FAIL"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "NEW2 must PASS (B6)"
+   },
+   {
+    "repo": "boardsesh/boardsesh",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c1-typecheck",
+    "status": "INCONCLUSIVE",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "SKIPPED_DISK"
+    ],
+    "new1_classes": [],
+    "rule": "NEW2 must PASS (B6)"
+   },
+   {
+    "repo": "cascivo/cascivo",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c1-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "cascivo/cascivo",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c1-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "discordkit/discordkit",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c3-e2e",
+    "status": "FAIL",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "FLAKY",
+     "MAIN_FAIL"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "garden-co/jazz",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c5-build-vercel-docs",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "jamiedavenport/stet",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c3-tc",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "jamiedavenport/stet",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c4-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "jamiedavenport/stet",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c3-tc",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "jamiedavenport/stet",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c4-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "langgenius/dify",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c6-e2e-web-build",
+    "status": "INCONCLUSIVE",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "ENV_FAIL"
+    ],
+    "new1_classes": [],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "marimo-team/mdx-marimo",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c2-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "marimo-team/mdx-marimo",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c2-build",
+    "status": "INCONCLUSIVE",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "SKIPPED_DISK"
+    ],
+    "new1_classes": [],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "noxaur/finite",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c2-build",
+    "status": "INCONCLUSIVE",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "SETUP_FAIL:clone"
+    ],
+    "new1_classes": [],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "noxaur/finite",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c4-build",
+    "status": "INCONCLUSIVE",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "SETUP_FAIL:clone"
+    ],
+    "new1_classes": [],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "pkc918/mpc-plus",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c1-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "pkc918/mpc-plus",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c2-docs-types-check",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "pkc918/mpc-plus",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c4-docs-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "pkc918/mpc-plus",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c1-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "pkc918/mpc-plus",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c2-docs-types-check",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "pkc918/mpc-plus",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c4-docs-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "pradel/stackspulse",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c1-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "pradel/stackspulse",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c1-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "stefvw93/wych",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c1-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "usekaneo/kaneo",
+    "r1_machine": "cs",
+    "r2_machine": "x86",
+    "case": "c1-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "usekaneo/kaneo",
+    "r1_machine": "vm",
+    "r2_machine": "vm",
+    "case": "c1-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "x-ryoppippi/nishiki",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c3-bench",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   },
+   {
+    "repo": "yangshun/tilery",
+    "r1_machine": "gha",
+    "r2_machine": "x86",
+    "case": "c2-build",
+    "status": "PASS",
+    "r1_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "r2_classes": [
+     "PASS",
+     "MISS_KIND",
+     "EXTRA"
+    ],
+    "new1_classes": [
+     "PASS"
+    ],
+    "rule": "same classes as round 1"
+   }
+  ]
+ },
+ "miss_groups": {
+  "_doc": "Round-2 MISS groups for MISS_NEW / MISS_CANDIDATE cases (rows main recorded and neither NEW1 nor NEW2 did). A MISS can't be a NEW1->NEW2 regression (both builds lack the row); these explain new-backend-vs-main differences new to round 2. Row categories from bin/misstriage_all.py (miss-triage.json).",
+  "groups": {
+   "R2-O1": "harness order: round 2 runs untracked, main, new1, new2 (round 1: untracked, new1, main, new2), so main is now the second run and does the work the first run leaves behind (cargo rebuilds a napi/cdylib crate once more and links with gcc; jiti transpiles a config whose cache entry the first run didn't write; a test installs a package into the store). NEW1 and NEW2 run later and find it done. Evidence: round 1's second run (new1, the new backend) recorded the same paths (stonecrop jiti/dist/babel.cjs, liangmi and solyx cargo/gcc paths, kaneo MCP package.json probes); main's log shows the extra compile (intlify 2 crates, liangmi 1, solyx 1; new runs 0); main wrote 2 jiti cache entries the new runs then read (stonecrop). Order test (triage2 run 49038419096, campdotdev/bones c5-build, ubuntu-24.04): in the sweep's order the second run (main) loaded caniuse-lite's feature DB; with modes ordered untracked, new2, new1, main the second run is NEW2, and NEW2 then recorded the same 1,177 caniuse-lite rows and 10 browserslist-stats.json lookups while main (last) recorded 8.",
+   "G13+": "per-run random names, as round 1's G13: mkdtemp/mkstemp suffixes, git tmp_objdir-incoming-*, bundle chunk hashes (Nuxt/SvelteKit/Vite chunks read while cleaning the previous run's output), atomic-write temp names with pid, snapshot ids. Matched by bin/identity_norm.py's random-token collapse or by eye (mixed-case hashes with '-', lowercase random tokens).",
+   "STATE": "tool state that changes per run: cargo target/ fingerprints and temp archives, npm _cacache, .pnpm-task-run-state, Playwright test-results/.playwright-artifacts, JVM hsperfdata, tsx IPC pipes, rename targets *.previous-<time>-<rand>.",
+   "G2/G7/G9/G10-like": "nondeterministic resolver probes, same mechanisms as round 1's groups: video.js TypeScript presets probes (G2 race; NEW2 recorded 12-15 of the same paths in the same case on another machine), houston postcss/.postcssrc probes (G7; NEW2 recorded all 10 on another machine), pkc918 one dist/node_modules probe of 33 (G10), nuxt-layerscope optional package.json probes (G9).",
+   "RUN-DEP": "work only one run did: aspicio Playwright retry (main 15 retry rows, new1 3, new2 0) incl. the 'project#chromium' path; d4research TLS store loads and Azure CLI telemetry (round 1: all modes recorded .azure/logs); sigle 'Read /proc' (NEW2 records Read /proc in other cases: mantaq c2/c3, palot c2); b2b-saas temp fixture contents per random dir (new recorded 3299 rows in those dirs, main 2026); ainotation c5 main's '(deleted)' fd path spelling.",
+   "DRIFT-NET": "mangowm c3-showcase-generate (arm): GitHub API rate limit; untracked wrote 25 entries, main 23, new1/new2 0 ('could not list <repo>'), so only main wrote the webp files; x86 run of the same case PASS without MISS."
+  },
+  "cases": {
+   "agritheory/stonecrop c1-build": "R2-O1 (vm, x86, arm)",
+   "intlify/intlify c1-build": "R2-O1 + STATE (x86; round 1 ENV_FAIL)",
+   "liangmiQwQ/vue-oxlint-toolkit c1-vue-oxlint-toolkit-build-debug": "R2-O1 + STATE (x86)",
+   "Chia1104/solyx c1-solyx-kernel-build": "R2-O1 + STATE (arm)",
+   "usekaneo/kaneo c2-test": "R2-O1 (x86, arm)",
+   "SegaraRai/fetchlet c3-test-conformance": "STATE + R2-O1 (x86, arm; round 1 ENV_FAIL)",
+   "ubugeeei-prod/oxlint-plugins c3-build-workspace": "STATE (cargo temp archives; x86, arm)",
+   "SegaraRai/stillwind c3-stillwind-native-test": "STATE (cargo fingerprints; vm, x86, arm)",
+   "markdown-confluence/markdown-confluence c6-test-integration": "R2-O1 (pnpm store content dir created by the first tracked run; x86)",
+   "UnDuoMe/unduo.me c6-check-plugin": "STATE (x86)",
+   "PluxelJS/pluxel c4-workspace-build": "STATE (rename targets; arm)",
+   "PluxelJS/pluxel c6-workspace-typecheck": "STATE (arm)",
+   "videojs/video.js c5-site-api-docs-generate": "G2 + G13+ (vm)",
+   "videojs/video.js c1-videojs-e2e-prepare-player": "G2 (x86, arm)",
+   "theogmiguel/houston c3-build": "G7 (vm, arm)",
+   "pkc918/mpc-plus c1-build": "G10 (arm)",
+   "hamedniroomand/nuxt-layerscope c6-ready": "G13+ + G9 (x86)",
+   "frontsail-ai/aspicio c3-aspicio-demo-e2e": "STATE + RUN-DEP (arm; round 1 ENV_FAIL)",
+   "dimaggi-ai/d4research c3-test-ui-regressions": "G13+ + RUN-DEP (x86)",
+   "dimaggi-ai/d4research c4-test-ui-regression-guards": "G13+ + RUN-DEP (x86)",
+   "sigle/sigle c2-e2e": "G13+ + RUN-DEP (vm; round 1 ENV_FAIL)",
+   "brandhaug/b2b-saas-starter c6-test": "G13+ + RUN-DEP (arm; round 1 ENV_FAIL)",
+   "nightire/ainotation c5-ainotation-vite-test": "RUN-DEP (x86)",
+   "mangowm/mangowm.github.io c3-showcase-generate": "DRIFT-NET (arm)",
+   "OrbisK/vue-use-barcode-detection c3-docs-generate": "G13+ (bundle hashes; x86)",
+   "diegoavalon/pulse c3-build": "G13+ (x86)",
+   "diegoavalon/pulse c4-frontend-build": "G13+ (x86)",
+   "antdv-next/x c1-docs-build": "G13+ (x86)",
+   "unplugin/unplugin-turbo-console c1-build": "G13+ (x86)",
+   "Threadlines/threadlines c6-test": "G13+ (git tmp_objdir, mkstemp; x86)",
+   "jamiedavenport/policystack c3-test": "G13+ (x86)",
+   "marimo-team/marimohub c2-test": "G13+ (x86)",
+   "vuejs-ai/vue-tui c1-check": "G13+ (x86)",
+   "SegaraRai/fraci c1-check": "G13+ (x86, arm)",
+   "evcc-io/evcc c4-lint-i18n": "G13+ (tsx pipe pid; x86, arm)",
+   "gajus/zod-compiler c1-ci": "G13+ (x86, arm)",
+   "halo-dev/halo c1-api-client-gen": "G13+ (hsperfdata pid; x86, arm)",
+   "langgenius/dify c5-knip": "G13+ (x86, arm)",
+   "langgenius/dify c6-e2e-web-build": "G13+ (x86, arm)",
+   "nkzw-tech/fate c2-build-docs": "G13+ (.pnpm-task-run-state; x86, arm)",
+   "nkzw-tech/fate c3-build-api-docs": "G13+ (x86, arm)",
+   "campdotdev/bones c5-build": "R2-O1 (x86), confirmed by the mode-order test",
+   "aybinv7/capubridge c6-test-all": "R2-O1 (vm): main (second run) compiled the tauri app crate (cargo 'Compiling app', 44 s) and ran it from target/debug/build; NEW1/NEW2 found it built (0.16 s / 0.34 s). Sampled rows: build-state 122, in round-1 new-backend traces 78",
+   "chlbri/new-package c5-ci": "G2/G7/G9/G10-like (x86): postcss/.postcssrc config probes under packages/ (G7 mechanism); all 12 rows are recorded by NEW2 for the same case on another machine or in its rerun",
+   "hyfdev/taffyjs c1-check-test": "R2-O1 + STATE (x86): main (second run) compiled the napi binding crate ('Compiling', release 14.8 s; NEW1/NEW2 0.02 s), cargo temp archives; 157 of the sampled rows are in round 1's new-backend traces",
+   "lcweden/loudness-worklet c4-application-build": "G13+ (x86): one SvelteKit chunk with a content hash in its name (build/_app/immutable/chunks/<hash>.js), read only in main's run",
+   "qntx/nostr c2-build": "G2/G7/G9/G10-like (x86): TypeScript resolver probes (@types/qntx__nostr, dist/core.mts); round 1's new backend recorded all 3 for the same case",
+   "soybeanjs/vean-ui c1-build-ui": "STATE (x86): pnpm .pnpm-task-run-state-v1 files named by pid, per run",
+   "soybeanjs/vean-ui c2-build-docs": "STATE (x86): pnpm .pnpm-task-run-state-v1 files named by pid, per run",
+   "load-game/gamedev c6-test": "G13+ (arm): random conflict-file names in a per-test temp dir (.lobby/conflicts/<random>.json and its .tmp-<random> atomic-write names)",
+   "silen-z/fiveway c2-ci": "G2/G7/G9/G10-like (arm): resolver probes for @fiveway/core and its .jsx dist entries; round 1's new backend recorded all 5 for the same case",
+   "stefvw93/weft c5-build-static": "G13+ (vm): one hashed declaration chunk (dist/outlet-<hash>.d.ts); round 1's new backend recorded it for the same case"
+  }
+ },
+ "drift": {
+  "_doc": "Drift list: cases whose round-2 result changed for reasons outside fspy (the untracked run failed, a setup step failed, an external service, or every mode incl. an untracked rerun failed). Key: 'machine repo case'.",
+  "vm braintrustdata/braintrust-sdk-javascript c1-build": "untracked failed: rolldown [UNHANDLEABLE_ERROR] internal panic",
+  "vm kenn-io/forge c1-check": "untracked failed: vite-plus native binding missing ('Cannot find native binding', npm optional-dependencies bug)",
+  "vm langgenius/dify c6-e2e-web-build": "untracked failed: 'pnpm run build' killed (exit 137, OOM on the 11 GB VM with two lanes); PASS on arm and x86",
+  "vm tedix-hq/tedix c3-type-check": "untracked failed in 'cf workers types --mode production' (network/Cloudflare API)",
+  "vm usekaneo/kaneo c2-test": "untracked failed: vitest uncaught 'ReferenceError: window is not defined' after jsdom teardown (task-description.test.tsx); PASS on arm and x86",
+  "x86 2234839/silkpulse~node26 c1-build": "untracked failed: uWebSockets.js has no binary for Node 26's ABI (uws_linux_x64_147.node missing)",
+  "x86 All-Of-Us-Mods/Moondark c2-build": "untracked failed: round 1's F4 race between two concurrent apps/dashboard builds on .svelte-kit/output",
+  "x86 Moltenship/time c2-a11y": "untracked failed: B3 vitest file-order artefact (findings/moltenship-overlap-hover.md)",
+  "arm Moltenship/time c2-a11y": "untracked failed: B3 vitest file-order artefact",
+  "x86 jamiedavenport/stet c6-docs-size": "untracked failed: size-limit can't find dist/_astro/**/*.js (the docs build output it measures was not there)",
+  "x86 noxaur/finite (repo)": "setup failed: clone (the repository is no longer reachable; the scans agent's clone failed too)",
+  "x86 shiguredo/media-processors c1-build": "untracked failed: rustc E0463 can't find crate for 'core' (wasm target std not installed by the repo's toolchain step)",
+  "x86 shiguredo/media-processors c5-build": "untracked failed: same E0463",
+  "x86 shiguredo/media-processors c6-build": "untracked failed: same E0463",
+  "x86 yuichkun/unworklet c6-test": "untracked failed: 'real DevTools' and 'real Vite' browser tests fail untracked",
+  "arm aybinv7/capubridge c6-test-all": "untracked failed: glib-sys build script, pkg-config can't find glib-2.0 (system library missing on the runner)",
+  "arm mangowm/mangowm.github.io c3-showcase-generate": "GitHub API rate limit: untracked wrote 25 entries, main 23, NEW1/NEW2 0 ('could not list <repo>'); classes PASS, only the MISS changed",
+  "x86 discordkit/discordkit c3-e2e": "Playwright webServer timeout (120 s) in new2, main and untracked_r alike; 8 triage repetitions all pass",
+  "arm marimo-team/marimohub c2-test": "FLAKY under NEW2 and NEW1; untracked_r failed too",
+  "vm halo-dev/halo c4-app-test-unit": "FLAKY under NEW2 and NEW1: round 1's B1 jsdom teardown error",
+  "x86 Chia1104/solyx c3-build": "untracked failed: 'GitHub releases: 403 API rate limit exceeded' during the build (network)",
+  "x86 Chia1104/solyx c5-solyx-website-build": "untracked failed: same GitHub API rate limit",
+  "x86 pondorasti/pondorasti~node26 c2-build": "untracked failed: '~/' imports unresolved (No such file or directory) in the node26 variant's bun install (vite-plus-core 1.3.0); the default variant PASS",
+  "x86 trident-rm/herkules c3-test": "untracked failed: 'Hook timed out in 10000ms' in tests/flow.test.ts and oauth-query.test.ts (web against the auth service)",
+  "x86 dineug/erd-editor c6-test": "round 1 ENV_FAIL, now PASS (new coverage); its MAPS tag is MAPS sampling noise (new group M7, Chrome renderer maps): 3 isolated reps with all four modes (triage2 run 49053977462, ubuntu-24.04): peak maps (chrome-headless) untracked 9822-16142, main 10361-12528, NEW1 10425-11239, NEW2 9417-11080; untracked alone spans the sweep's NEW2 value range. No growth.",
+  "vm 2234839/silkpulse~node26 c1-build": "untracked failed: uWebSockets.js has no binary for Node 26's ABI (uws_linux_arm64_147.node missing), as on x86",
+  "vm besscroft/etf~node26 c2-build": "untracked failed: ENOTEMPTY removing apps/website/build/client/assets (concurrent build steps on the same output dir)",
+  "vm pondorasti/pondorasti~node26 c2-build": "untracked failed: '~/' imports unresolved in the node26 variant's install, as on x86"
+ },
+ "open": [
+  "None for NEW2. The boardsesh rerun on the VM was aborted at the 02:59Z pause (partial dir ~/exp/r2/results/boardsesh__boardsesh, original in ~/exp/r2/tmp/sweep/aside/); not redone, by decision."
+ ]
+}

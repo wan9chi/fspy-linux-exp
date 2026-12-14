@@ -1,0 +1,6 @@
+G12 — eliesgalvira/celda c4-resistencia, c5-deriva MISS 1 each (Actions) → main's own preload library
+
+MISS: Read $TMP/vp_run-1001/fspy_preload_<hash>.dylib. That file is main's LD_PRELOAD library, which fspy-cli-main
+materializes in the user's vp_run temp dir (crates/fspy uses the .dylib suffix there on Linux too). A program in these
+tasks opened it (it appears in main's own trace only). Under new there is no preload library; the launcher replaces
+it. An artefact of main, not a lost access.

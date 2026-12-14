@@ -1,0 +1,14 @@
+G10 — cabinet-fe/ultra-ui c1-build MISS 3 (VM, aarch64) → nondeterminism (timing-dependent); new records exactly the syscalls made
+
+Case: `vp run --filter '@veltra/*' build` (~12 s). MISS rows: main `Read $REPO/packages/utils/src/{ai,reactive,shared}/node_modules`.
+Soak: main probed src/{ai,dom,helper,reactive,shared,types}/node_modules; new1 and new2 only src/{dom,helper,types}.
+Triage (lane t2, CPUs 6-7):
+- ~/exp/triage/ultra-run.sh, 3 rounds of untracked under strace, then new1, main, new2. All 6 dirs probed by untracked 3/3,
+  main 3/3, new1 3/3, new2 2/3 (round 2: dom, helper, types only).
+- ~/exp/triage/ultra-newstrace.sh: 8 runs of fspy-cli-new inside strace -f; per run, the probes strace saw vs the probes in
+  new's CSV for the same run:
+    runs 2, 3, 6: strace [ai dom helper reactive shared types]  csv [ai dom helper reactive shared types]
+    runs 1, 4, 5, 7, 8: strace [dom helper types]               csv [dom helper types]
+  Identical in all 8 runs.
+Verdict: whether the build probes the three extra dirs depends on timing (more often skipped under tracking and strace
+overhead). In every traced run new recorded exactly the probes the program made. Not a tracker MISS.

@@ -1,0 +1,21 @@
+G13 — Actions MISS made of per-run random names the normalizer doesn't fold (reclassified on the codespace, 2026-12-12)
+
+In each case the MISS paths are names a program generates fresh in every run (mkdtemp suffixes, Rust tempfile
+`.tmpXXXXXX.temp-archive`, git `tmp_objdir-incoming-XXXXXX` and `bulk_fsync_XXXXXX`, electron-builder `st<random>`,
+upload cache names, pid/timestamp log names, bundler content hashes). main's run used names the new runs never saw, and
+the new runs recorded the same kind of path under their own names. Counted in the raw traces (main / new1 / new2):
+  AndersCan/justus c1-test (158)                   $TMP/*/cache/upload-<random>.jpg      589 / 589 / 589
+  SegaraRai/stillwind c4-...-build-bindin (4)      .tmpXXXXXX.temp-archive (in target/)    36 / 36 / 36
+  UnDuoMe/unduo.me c6-check-plugin (8)             .tmpXXXXXX.temp-archive                272 / 272 / 272
+  Threadlines/threadlines c6-test (329)            git tmp_objdir-incoming-XXXXXX        7253 / 8208 / 8208
+  dimaggi-ai/d4research c3, c4 (22, 3)             ~/.azure/commands/<time>.<cmd>.<pid>.log 22/22/21, 3/3/3
+  jamiedavenport/policystack c3-test (1)           policystack.gen.ts.<pid>-<random>.tmp  179 / 179 / 179
+  marimo-team/marimohub c2-test (1)                git objects/*/bulk_fsync_XXXXXX         29 / 29 / 29
+  garden-co/jazz c5-build-vercel-docs (20)         .next/server/chunks/<hash>._.js        596 / 596 / 600
+  vaebe/ccui c2-docs-build (22)                    vitepress assets/*.md.<hash>.lean.js    same count per name
+  yuichkun/unworklet c6-test (317)                 packages/lang/.container-export-XXXXXX  48 / 92 / 92
+Shape-matched by miss-shape.py (random tokens folded, the same shape in new1/new2): ItsWendell/palot c6-package and
+dillionverma/bitlatch c5 (electron-builder release/st<random>), PluxelJS/pluxel c6 ($TMP/pluxel-control-<random>,
+.previous-<ts>-<random>), brandhaug/b2b-saas-starter c3 (.fallow-verify-probe-<pid>-<ts>),
+hamedniroomand/nuxt-layerscope c6 (a program upper-cased $TMP/layerscope-watch-<random>), zintljs/zintl c1-verify
+($REPO/.tmp/w1/<name>-<random>/...). Normalizer gap in the harness, not lost accesses.

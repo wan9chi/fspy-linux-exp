@@ -1,0 +1,7424 @@
+{
+ "generated": "2026-12-13",
+ "scan_run": "https://github.com/wan9chi/fspy-linux-exp/actions/runs/48999326584",
+ "scanner": "wan9chi/fspy-linux-exp scan/scan.py",
+ "corpus_repos": 335,
+ "scan_status": {
+  "ok": 332,
+  "clone_failed": 3
+ },
+ "failed_clones": [
+  "Self-Engine/self-engine",
+  "noxaur/finite",
+  "ottertrail/ottertrail"
+ ],
+ "definitions": {
+  "ran_next16_strict": "round-1 trace (main/new1/new2) Reads node_modules/next/dist/bin/next AND a @next/swc native binding (next-swc.*.node), with Next 16 by store path or the lockfile; this is when Next\u2019s SWC (and its Wasmtime plugin runner) is loaded",
+  "ran_next16_broad": "round-1 trace Reads any JS under node_modules/next/dist/ of Next 16 (includes knip/eslint/typecheck/vitest loading next modules in-process without @next/swc)",
+  "b6_flagged": "swcPlugins in a Next config, experimental.plugins in .swcrc or swc options in jest/vite/webpack/vitest configs, a direct @swc/plugin-* or @swc-contrib/* dependency, or Jest workerThreads: true"
+ },
+ "summary": {
+  "next16_strict_cases": 34,
+  "next16_strict_repo_machine_pairs": 27,
+  "next16_strict_repos": 18,
+  "next16_broad_cases": 76,
+  "next16_broad_repo_machine_pairs": 39,
+  "next16_broad_repos": 24,
+  "next15_with_swc_binding_cases": 2,
+  "round1_stated": "39 cases on 30 repo-machine pairs",
+  "b6_flagged_repos": [
+   "boardsesh/boardsesh"
+  ],
+  "b6_transitive_only_repos": [
+   "SegaraRai/stillwind",
+   "zintljs/zintl"
+  ],
+  "swc_wasm_plugin_loaded_in_round1": [
+   "cs:boardsesh/boardsesh:c1-typecheck",
+   "vm:boardsesh/boardsesh:c1-typecheck"
+  ],
+  "jest_workerThreads_true": [],
+  "next_jest_in_source": [],
+  "a5_case_list_size": 34
+ },
+ "a5_cases": [
+  {
+   "repo": "Moltenship/time",
+   "machine": "gha",
+   "case": "c4-build"
+  },
+  {
+   "repo": "Moltenship/time",
+   "machine": "vm",
+   "case": "c4-build"
+  },
+  {
+   "repo": "TypeCellOS/BlockNote",
+   "machine": "cs",
+   "case": "c5-build-site"
+  },
+  {
+   "repo": "TypeCellOS/BlockNote",
+   "machine": "vm",
+   "case": "c5-build-site"
+  },
+  {
+   "repo": "aidenybai/cnfast",
+   "machine": "gha",
+   "case": "c4-cnfast-benchmark-build"
+  },
+  {
+   "repo": "aidenybai/tailwind-stylex",
+   "machine": "gha",
+   "case": "c2-demo-build"
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "cs",
+   "case": "c1-typecheck"
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "vm",
+   "case": "c1-typecheck"
+  },
+  {
+   "repo": "cascivo/cascivo",
+   "machine": "gha",
+   "case": "c1-build"
+  },
+  {
+   "repo": "cascivo/cascivo",
+   "machine": "vm",
+   "case": "c1-build"
+  },
+  {
+   "repo": "discordkit/discordkit",
+   "machine": "gha",
+   "case": "c3-e2e"
+  },
+  {
+   "repo": "garden-co/jazz",
+   "machine": "gha",
+   "case": "c5-build-vercel-docs"
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "machine": "gha",
+   "case": "c3-tc"
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "machine": "gha",
+   "case": "c4-build"
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "machine": "vm",
+   "case": "c3-tc"
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "machine": "vm",
+   "case": "c4-build"
+  },
+  {
+   "repo": "langgenius/dify",
+   "machine": "vm",
+   "case": "c6-e2e-web-build"
+  },
+  {
+   "repo": "marimo-team/mdx-marimo",
+   "machine": "gha",
+   "case": "c2-build"
+  },
+  {
+   "repo": "marimo-team/mdx-marimo",
+   "machine": "vm",
+   "case": "c2-build"
+  },
+  {
+   "repo": "noxaur/finite",
+   "machine": "gha",
+   "case": "c2-build"
+  },
+  {
+   "repo": "noxaur/finite",
+   "machine": "gha",
+   "case": "c4-build"
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "gha",
+   "case": "c1-build"
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "gha",
+   "case": "c2-docs-types-check"
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "gha",
+   "case": "c4-docs-build"
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "vm",
+   "case": "c1-build"
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "vm",
+   "case": "c2-docs-types-check"
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "vm",
+   "case": "c4-docs-build"
+  },
+  {
+   "repo": "pradel/stackspulse",
+   "machine": "gha",
+   "case": "c1-build"
+  },
+  {
+   "repo": "pradel/stackspulse",
+   "machine": "vm",
+   "case": "c1-build"
+  },
+  {
+   "repo": "stefvw93/wych",
+   "machine": "gha",
+   "case": "c1-build"
+  },
+  {
+   "repo": "usekaneo/kaneo",
+   "machine": "cs",
+   "case": "c1-build"
+  },
+  {
+   "repo": "usekaneo/kaneo",
+   "machine": "vm",
+   "case": "c1-build"
+  },
+  {
+   "repo": "x-ryoppippi/nishiki",
+   "machine": "gha",
+   "case": "c3-bench"
+  },
+  {
+   "repo": "yangshun/tilery",
+   "machine": "gha",
+   "case": "c2-build"
+  }
+ ],
+ "next16_strict": [
+  {
+   "repo": "Moltenship/time",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c4-build",
+   "dir": "vm/Moltenship__time/c4-build",
+   "command": "vp run -r build",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "Moltenship/time",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c4-build",
+   "dir": "gha/Moltenship__time/c4-build",
+   "command": "vp run -r build",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "TypeCellOS/BlockNote",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c5-build-site",
+   "dir": "vm/TypeCellOS__BlockNote/c5-build-site",
+   "command": "vp run -r build:site",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "TypeCellOS/BlockNote",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c5-build-site",
+   "dir": "cs/TypeCellOS__BlockNote/c5-build-site",
+   "command": "vp run -r build:site",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "aidenybai/cnfast",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c4-cnfast-benchmark-build",
+   "dir": "gha/aidenybai__cnfast/c4-cnfast-benchmark-build",
+   "command": "vp run @cnfast/benchmark#build",
+   "next_versions": [
+    "16.3.3"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "aidenybai/tailwind-stylex",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c2-demo-build",
+   "dir": "gha/aidenybai__tailwind-stylex/c2-demo-build",
+   "command": "vp run tailwind-stylex#build && vp run demo#build",
+   "next_versions": [
+    "16.3.1"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c1-typecheck",
+   "dir": "vm/boardsesh__boardsesh/c1-typecheck",
+   "command": null,
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [
+    "@swc-contrib/plugin-graphql-codegen-client-preset"
+   ],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c1-typecheck",
+   "dir": "cs/boardsesh__boardsesh/c1-typecheck",
+   "command": null,
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [
+    "@swc-contrib/plugin-graphql-codegen-client-preset"
+   ],
+   "round1_classes": [
+    "FLAKY",
+    "CRASH_SIG",
+    "MAIN_FAIL"
+   ]
+  },
+  {
+   "repo": "cascivo/cascivo",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c1-build",
+   "dir": "vm/cascivo__cascivo/c1-build",
+   "command": "pnpm exec vp run -r build",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cascivo/cascivo",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c1-build",
+   "dir": "gha/cascivo__cascivo/c1-build",
+   "command": "pnpm exec vp run -r build",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "discordkit/discordkit",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c3-e2e",
+   "dir": "gha/discordkit__discordkit/c3-e2e",
+   "command": "vp run e2e",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "lockfile",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "garden-co/jazz",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c5-build-vercel-docs",
+   "dir": "gha/garden-co__jazz/c5-build-vercel-docs",
+   "command": "pnpm --filter docs build",
+   "next_versions": [
+    "16.2.11"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c3-tc",
+   "dir": "vm/jamiedavenport__stet/c3-tc",
+   "command": "vp run -r tc",
+   "next_versions": [
+    "16.2.12"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c4-build",
+   "dir": "vm/jamiedavenport__stet/c4-build",
+   "command": "vp run -r build",
+   "next_versions": [
+    "16.2.12"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c3-tc",
+   "dir": "gha/jamiedavenport__stet/c3-tc",
+   "command": "vp run -r tc",
+   "next_versions": [
+    "16.2.12"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c4-build",
+   "dir": "gha/jamiedavenport__stet/c4-build",
+   "command": "vp run -r build",
+   "next_versions": [
+    "16.2.12"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "langgenius/dify",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c6-e2e-web-build",
+   "dir": "vm/langgenius__dify/c6-e2e-web-build",
+   "command": "vp run e2e:web:build",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "marimo-team/mdx-marimo",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c2-build",
+   "dir": "vm/marimo-team__mdx-marimo/c2-build",
+   "command": "vp run -r build",
+   "next_versions": [
+    "16.2.11"
+   ],
+   "version_source": "lockfile",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "marimo-team/mdx-marimo",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c2-build",
+   "dir": "gha/marimo-team__mdx-marimo/c2-build",
+   "command": "vp run -r build",
+   "next_versions": [
+    "16.2.11"
+   ],
+   "version_source": "lockfile",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "noxaur/finite",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c2-build",
+   "dir": "gha/noxaur__finite/c2-build",
+   "command": "vp run -r build",
+   "next_versions": [
+    "16.4.3"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "noxaur/finite",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c4-build",
+   "dir": "gha/noxaur__finite/c4-build",
+   "command": "vp run -F web... -F desktop build",
+   "next_versions": [
+    "16.4.3"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c1-build",
+   "dir": "vm/pkc918__mpc-plus/c1-build",
+   "command": "npm exec -- vp run -r build",
+   "next_versions": [
+    "16.3.3"
+   ],
+   "version_source": "lockfile",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c2-docs-types-check",
+   "dir": "vm/pkc918__mpc-plus/c2-docs-types-check",
+   "command": "vp run docs#types:check && vp run docs#lint",
+   "next_versions": [
+    "16.3.3"
+   ],
+   "version_source": "lockfile",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c4-docs-build",
+   "dir": "vm/pkc918__mpc-plus/c4-docs-build",
+   "command": "vp run docs#build",
+   "next_versions": [
+    "16.3.3"
+   ],
+   "version_source": "lockfile",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c1-build",
+   "dir": "gha/pkc918__mpc-plus/c1-build",
+   "command": "npm exec -- vp run -r build",
+   "next_versions": [
+    "16.3.3"
+   ],
+   "version_source": "lockfile",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c2-docs-types-check",
+   "dir": "gha/pkc918__mpc-plus/c2-docs-types-check",
+   "command": "vp run docs#types:check && vp run docs#lint",
+   "next_versions": [
+    "16.3.3"
+   ],
+   "version_source": "lockfile",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c4-docs-build",
+   "dir": "gha/pkc918__mpc-plus/c4-docs-build",
+   "command": "vp run docs#build",
+   "next_versions": [
+    "16.3.3"
+   ],
+   "version_source": "lockfile",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "pradel/stackspulse",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c1-build",
+   "dir": "vm/pradel__stackspulse/c1-build",
+   "command": "vp run build",
+   "next_versions": [
+    "16.4.2"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "pradel/stackspulse",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c1-build",
+   "dir": "gha/pradel__stackspulse/c1-build",
+   "command": "vp run build",
+   "next_versions": [
+    "16.4.2"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "stefvw93/wych",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c1-build",
+   "dir": "gha/stefvw93__wych/c1-build",
+   "command": "vpr -r build",
+   "next_versions": [
+    "16.3.3"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "usekaneo/kaneo",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c1-build",
+   "dir": "vm/usekaneo__kaneo/c1-build",
+   "command": "vp run -r build",
+   "next_versions": [
+    "16.4.3"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "usekaneo/kaneo",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c1-build",
+   "dir": "cs/usekaneo__kaneo/c1-build",
+   "command": "vp run -r build",
+   "next_versions": [
+    "16.4.3"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "x-ryoppippi/nishiki",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c3-bench",
+   "dir": "gha/x-ryoppippi__nishiki/c3-bench",
+   "command": "bench",
+   "next_versions": [
+    "16.4.5"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "yangshun/tilery",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c2-build",
+   "dir": "gha/yangshun__tilery/c2-build",
+   "command": "vp run --filter @tilery/docs build",
+   "next_versions": [
+    "16.3.8"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  }
+ ],
+ "next16_broad_only": [
+  {
+   "repo": "awaiden/dialex",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c1-build",
+   "dir": "vm/awaiden__dialex/c1-build",
+   "command": "vp run --filter './packages/*' build && bun install --frozen-lockfile",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "awaiden/dialex",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c2-test",
+   "dir": "vm/awaiden__dialex/c2-test",
+   "command": "bun run build:packages && bun run typegen:examples && vp check && vp run -r test && vp run -r build",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "awaiden/dialex",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c1-build",
+   "dir": "gha/awaiden__dialex/c1-build",
+   "command": "vp run --filter './packages/*' build && bun install --frozen-lockfile",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "awaiden/dialex",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c2-test",
+   "dir": "gha/awaiden__dialex/c2-test",
+   "command": "bun run build:packages && bun run typegen:examples && vp check && vp run -r test && vp run -r build",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cascivo/cascivo",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c4-check",
+   "dir": "vm/cascivo__cascivo/c4-check",
+   "command": "pnpm exec vp run -r --no-cache check",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cascivo/cascivo",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c4-check",
+   "dir": "gha/cascivo__cascivo/c4-check",
+   "command": "pnpm exec vp run -r --no-cache check",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c1-build",
+   "dir": "vm/cloudflare__vinext/c1-build",
+   "command": "vp run build",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c2-check",
+   "dir": "vm/cloudflare__vinext/c2-check",
+   "command": "vp run check",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c3-knip",
+   "dir": "vm/cloudflare__vinext/c3-knip",
+   "command": "vp run knip",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c4-cloudflare-workers-response-s",
+   "dir": "vm/cloudflare__vinext/c4-cloudflare-workers-response-s",
+   "command": "vp run @cloudflare/workers-response-store#test",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c5-vinext-cloudflare-test",
+   "dir": "vm/cloudflare__vinext/c5-vinext-cloudflare-test",
+   "command": "vp run @vinext/cloudflare#test",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c6-vinext-build",
+   "dir": "vm/cloudflare__vinext/c6-vinext-build",
+   "command": "vp run vinext#build",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c1-build",
+   "dir": "cs/cloudflare__vinext/c1-build",
+   "command": "vp run build",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c2-check",
+   "dir": "cs/cloudflare__vinext/c2-check",
+   "command": "vp run check",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c3-knip",
+   "dir": "cs/cloudflare__vinext/c3-knip",
+   "command": "vp run knip",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c4-cloudflare-workers-response-s",
+   "dir": "cs/cloudflare__vinext/c4-cloudflare-workers-response-s",
+   "command": "vp run @cloudflare/workers-response-store#test",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c5-vinext-cloudflare-test",
+   "dir": "cs/cloudflare__vinext/c5-vinext-cloudflare-test",
+   "command": "vp run @vinext/cloudflare#test",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c6-vinext-build",
+   "dir": "cs/cloudflare__vinext/c6-vinext-build",
+   "command": "vp run vinext#build",
+   "next_versions": [
+    "16.2.7"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "discordkit/discordkit",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c6-lint",
+   "dir": "vm/discordkit__discordkit/c6-lint",
+   "command": "vp run lint --fix",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "discordkit/discordkit",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c6-lint",
+   "dir": "gha/discordkit__discordkit/c6-lint",
+   "command": "vp run lint --fix",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "gajus/zod-compiler",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c1-ci",
+   "dir": "vm/gajus__zod-compiler/c1-ci",
+   "command": "vp run ci",
+   "next_versions": [
+    "16.2.6"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "gajus/zod-compiler",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c1-ci",
+   "dir": "cs/gajus__zod-compiler/c1-ci",
+   "command": "vp run ci",
+   "next_versions": [
+    "16.2.6"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c2-knip",
+   "dir": "vm/jamiedavenport__stet/c2-knip",
+   "command": "vp run knip",
+   "next_versions": [
+    "16.2.12"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c2-knip",
+   "dir": "gha/jamiedavenport__stet/c2-knip",
+   "command": "vp run knip",
+   "next_versions": [
+    "16.2.12"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "langgenius/dify",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c4-lint-tss",
+   "dir": "vm/langgenius__dify/c4-lint-tss",
+   "command": "vp run lint:tss",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "langgenius/dify",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c5-knip",
+   "dir": "vm/langgenius__dify/c5-knip",
+   "command": "vp run knip",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "langgenius/dify",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c4-lint-tss",
+   "dir": "cs/langgenius__dify/c4-lint-tss",
+   "command": "vp run lint:tss",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "langgenius/dify",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c5-knip",
+   "dir": "cs/langgenius__dify/c5-knip",
+   "command": "vp run knip",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "lyufan610610-cpu/dify-showcase",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c1-lint-tss",
+   "dir": "gha/lyufan610610-cpu__dify-showcase/c1-lint-tss",
+   "command": "vp run lint:tss",
+   "next_versions": [
+    "16.3.2"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "lyufan610610-cpu/dify-showcase",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c2-knip",
+   "dir": "gha/lyufan610610-cpu__dify-showcase/c2-knip",
+   "command": "vp run knip",
+   "next_versions": [
+    "16.3.2"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "lyufan610610-cpu/dify-showcase",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c3-knip-production",
+   "dir": "gha/lyufan610610-cpu__dify-showcase/c3-knip-production",
+   "command": "vp run knip:production",
+   "next_versions": [
+    "16.3.2"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "lyufan610610-cpu/dify-showcase",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c4-knip-production-unused-check",
+   "dir": "gha/lyufan610610-cpu__dify-showcase/c4-knip-production-unused-check",
+   "command": "vp run knip:production-unused-check",
+   "next_versions": [
+    "16.3.2"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "marimo-team/mdx-marimo",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c5-typecheck",
+   "dir": "vm/marimo-team__mdx-marimo/c5-typecheck",
+   "command": "vp run --filter=!@marimo-team/mdx-marimo-workspace --fail-if-no-match typecheck",
+   "next_versions": [
+    "16.2.11"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "marimo-team/mdx-marimo",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c5-typecheck",
+   "dir": "gha/marimo-team__mdx-marimo/c5-typecheck",
+   "command": "vp run --filter=!@marimo-team/mdx-marimo-workspace --fail-if-no-match typecheck",
+   "next_versions": [
+    "16.2.11"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c3-docs-lint",
+   "dir": "vm/pkc918__mpc-plus/c3-docs-lint",
+   "command": "vp run docs#types:check && vp run docs#lint",
+   "next_versions": [
+    "16.3.3"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c3-docs-lint",
+   "dir": "gha/pkc918__mpc-plus/c3-docs-lint",
+   "command": "vp run docs#types:check && vp run docs#lint",
+   "next_versions": [
+    "16.3.3"
+   ],
+   "version_source": "lockfile",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "sigle/sigle",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c3-test",
+   "dir": "vm/sigle__sigle/c3-test",
+   "command": "turbo test",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "sigle/sigle",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c3-test",
+   "dir": "cs/sigle__sigle/c3-test",
+   "command": "turbo test",
+   "next_versions": [
+    "16.4.6"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "usekaneo/kaneo",
+   "machine": "vm",
+   "arch": "aarch64",
+   "case": "c4-typecheck",
+   "dir": "vm/usekaneo__kaneo/c4-typecheck",
+   "command": "vp run -r typecheck",
+   "next_versions": [
+    "16.4.3"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "usekaneo/kaneo",
+   "machine": "cs",
+   "arch": "x86_64",
+   "case": "c4-typecheck",
+   "dir": "cs/usekaneo__kaneo/c4-typecheck",
+   "command": "vp run -r typecheck",
+   "next_versions": [
+    "16.4.3"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "x-ryoppippi/nishiki",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c1-check",
+   "dir": "gha/x-ryoppippi__nishiki/c1-check",
+   "command": "check",
+   "next_versions": [
+    "16.4.5"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "zintljs/zintl",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c1-verify",
+   "dir": "gha/zintljs__zintl/c1-verify",
+   "command": "vp run verify",
+   "next_versions": [
+    "16.3.2"
+   ],
+   "version_source": "store path",
+   "next_cli": false,
+   "next_swc_binding_loaded": false,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  }
+ ],
+ "next15_with_swc_binding": [
+  {
+   "repo": "campdotdev/bones",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c5-build",
+   "dir": "gha/campdotdev__bones/c5-build",
+   "command": "vp run --filter bones-demo build",
+   "next_versions": [
+    "15.5.15"
+   ],
+   "version_source": "store path",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  },
+  {
+   "repo": "kirill-konshin/next-electron-rsc",
+   "machine": "gha",
+   "arch": "x86_64",
+   "case": "c1-build",
+   "dir": "gha/kirill-konshin__next-electron-rsc/c1-build",
+   "command": "vp run -r build",
+   "next_versions": [
+    "15.3.3"
+   ],
+   "version_source": "lockfile",
+   "next_cli": true,
+   "next_swc_binding_loaded": true,
+   "swc_wasm_plugins_loaded": [],
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ]
+  }
+ ],
+ "flagged_repos": [
+  {
+   "repo": "SegaraRai/stillwind",
+   "commit": "e41ecf72e614d49115ced1c1cc325458d6c06728",
+   "b6_flagged": false,
+   "flags": {
+    "swc_plugin_pkgs_transitive": [
+     "pnpm-lock.yaml: @swc/plugin-prefresh@13.0.0"
+    ]
+   },
+   "next_lock_versions": [
+    "16.4.5",
+    "16.4.6"
+   ],
+   "next_direct": [
+    "e2e/frameworks/next16-react19/package.json: 16.4.5",
+    "packages/integration/package.json: ^16.4.6"
+   ]
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "commit": "d78d5dd4e26f9abd2be5637c997a6796c8f857da",
+   "b6_flagged": true,
+   "flags": {
+    "swcPlugins": [
+     "packages/web/next.config.mjs:488"
+    ],
+    "swc_plugin_deps_direct": [
+     "packages/web/package.json: @swc-contrib/plugin-graphql-codegen-client-preset@0.34.0"
+    ]
+   },
+   "next_lock_versions": [
+    "16.4.6"
+   ],
+   "next_direct": [
+    "packages/web/package.json: ^16.4.6"
+   ]
+  },
+  {
+   "repo": "zintljs/zintl",
+   "commit": "ee046d6b1fc8637fe0d7b0f49c2f31ff7f04e273",
+   "b6_flagged": false,
+   "flags": {
+    "swc_plugin_pkgs_transitive": [
+     "pnpm-lock.yaml: @swc/plugin-prefresh@12.19.0"
+    ]
+   },
+   "next_lock_versions": [
+    "16.2.9",
+    "16.3.2"
+   ],
+   "next_direct": [
+    "examples/vinext-basic/package.json: catalog:"
+   ]
+  }
+ ],
+ "flagged_cases": [
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "vm",
+   "case": "c1-test-browser",
+   "command": "vp run --concurrency-limit 1 test:browser",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "ENV_FAIL"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "vm",
+   "case": "c2-test-wasm",
+   "command": "vp run --concurrency-limit 1 test:wasm",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "ENV_FAIL"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "vm",
+   "case": "c3-stillwind-native-test",
+   "command": "vp run @stillwind/native#test",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "vm",
+   "case": "c4-stillwind-native-build-bindin",
+   "command": "vp run @stillwind/native#build:binding",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "vm",
+   "case": "c5-stillwind-vscode-extension-pa",
+   "command": "vp run --concurrency-limit 1 @stillwind/vscode-extension#package:web",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "ENV_FAIL"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "vm",
+   "case": "c6-stillwind-internal-tools-site",
+   "command": "vp run --ignore-depends-on @stillwind-internal/tools-sites#check:production:website",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "ENV_FAIL"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "gha",
+   "case": "c1-test-browser",
+   "command": "vp run --concurrency-limit 1 test:browser",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "ENV_FAIL"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "gha",
+   "case": "c2-test-wasm",
+   "command": "vp run --concurrency-limit 1 test:wasm",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "ENV_FAIL"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "gha",
+   "case": "c3-stillwind-native-test",
+   "command": "vp run @stillwind/native#test",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "gha",
+   "case": "c4-stillwind-native-build-bindin",
+   "command": "vp run @stillwind/native#build:binding",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "gha",
+   "case": "c5-stillwind-vscode-extension-pa",
+   "command": "vp run --concurrency-limit 1 @stillwind/vscode-extension#package:web",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "ENV_FAIL"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "machine": "gha",
+   "case": "c6-stillwind-internal-tools-site",
+   "command": "vp run --ignore-depends-on @stillwind-internal/tools-sites#check:production:website",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "ENV_FAIL"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "vm",
+   "case": "c1-typecheck",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [
+    "@swc-contrib/plugin-graphql-codegen-client-preset"
+   ],
+   "next16": true,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": true
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "vm",
+   "case": "c2-check-public-api-openapi",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "vm",
+   "case": "c3-check-docs",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "vm",
+   "case": "c4-check-i18n",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "vm",
+   "case": "c5-check-velvet-tokens",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "vm",
+   "case": "c6-check-board-render-version",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "cs",
+   "case": "c1-typecheck",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [
+    "@swc-contrib/plugin-graphql-codegen-client-preset"
+   ],
+   "next16": true,
+   "round1_classes": [
+    "FLAKY",
+    "CRASH_SIG",
+    "MAIN_FAIL"
+   ],
+   "a5_relevant": true
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "cs",
+   "case": "c2-check-public-api-openapi",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "cs",
+   "case": "c3-check-docs",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "cs",
+   "case": "c4-check-i18n",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "cs",
+   "case": "c5-check-velvet-tokens",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "machine": "cs",
+   "case": "c6-check-board-render-version",
+   "command": null,
+   "flags": [
+    "swcPlugins",
+    "swc_plugin_deps_direct"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "zintljs/zintl",
+   "machine": "gha",
+   "case": "c1-verify",
+   "command": "vp run verify",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": true,
+   "round1_classes": [
+    "PASS",
+    "MISS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "zintljs/zintl",
+   "machine": "gha",
+   "case": "c2-browsers",
+   "command": "vp run browsers",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "BREAK"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "zintljs/zintl",
+   "machine": "gha",
+   "case": "c3-build-examples",
+   "command": "vp run build:examples",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "zintljs/zintl",
+   "machine": "gha",
+   "case": "c4-build",
+   "command": "vp run build",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "zintljs/zintl",
+   "machine": "gha",
+   "case": "c5-smoke",
+   "command": "vp run smoke",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "PASS",
+    "MISS_KIND",
+    "EXTRA"
+   ],
+   "a5_relevant": false
+  },
+  {
+   "repo": "zintljs/zintl",
+   "machine": "gha",
+   "case": "c6-test-contracts",
+   "command": "vpr test:contracts",
+   "flags": [
+    "swc_plugin_pkgs_transitive"
+   ],
+   "swc_wasm_plugins_loaded": [],
+   "next16": false,
+   "round1_classes": [
+    "ENV_FAIL"
+   ],
+   "a5_relevant": false
+  }
+ ],
+ "repos_with_next": [
+  {
+   "repo": "10xdev4u-alt/openbuff",
+   "commit": "8411e346ab97407ef899a809cbd3f6bddc8f0a72",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.3.5"
+   ],
+   "next_direct": [],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-icons-check",
+     "command": "node scripts/export-brand-icons.ts --check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "pnpm --filter './apps/*' --filter './packages/*' --filter './oxlint-plugin-t3code' --filter './scripts' run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-build-resource-monitor",
+     "command": "cargo build --locked --release --manifest-path native/resource-monitor/Cargo.toml",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-typecheck",
+     "command": "pnpm -r typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test",
+     "command": "pnpm -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-test-resource-monitor",
+     "command": "cargo test --locked --manifest-path native/resource-monitor/Cargo.toml",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "Absterrg0/Kurambit",
+   "commit": "0d3a170c3d3b5fe95703493e39bc3de840f389ac",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.10"
+   ],
+   "next_direct": [
+    ".repos/alchemy-effect/examples/prisma-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/railway-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/aws-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/fly-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/hetzner-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs-preview/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/gcp-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/neon-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs-isr/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/test/Cloudflare/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/test/Cloudflare/Website/fixtures/nextjs-isr-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/test/Prisma/fixtures/website-artifact/next/package.json: 16.2.10",
+    ".repos/alchemy-effect/packages/alchemy/test/AWS/Website/fixtures/nextjs-app/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-ensure-electron",
+     "command": "vp run --filter @kurambit/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-knip-check",
+     "command": "vp run knip:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build-desktop",
+     "command": "vp run build:desktop",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test",
+     "command": "vp run --filter @kurambit/web test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-build",
+     "command": "vp run --filter './apps/*' build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "AnthonyFangqing/agentic-ctf-solver-public",
+   "commit": "22b5f2cf13e49272601771923cc4e9440f9d824e",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "15.1.6"
+   ],
+   "next_direct": [
+    "test-challenges/lactf-archive/lactf-2025/web/old-site/package.json: 15.1.6"
+   ],
+   "next_majors": [
+    "15"
+   ],
+   "cases": []
+  },
+  {
+   "repo": "Koutaro-Hanabusa/myslides",
+   "commit": "4afff2d4b536315d8a4bcabe8e4eaa94a60815b2",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.3.7"
+   ],
+   "next_direct": [
+    "apps/web/package.json: 16.3.7"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-cf-typegen",
+     "command": "vp run -F server cf-typegen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-cf-typegen",
+     "command": "vp run -F web cf-typegen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-build",
+     "command": "vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-slides-test",
+     "command": "vp run slides:test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-setup-browser",
+     "command": "vp run -F @mySlides/decks setup:browser",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-check-types",
+     "command": "vp run -F server cf-typegen && vp run -F web cf-typegen && vp run -r --cache check-types",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-cf-typegen",
+     "command": "vp run -F server cf-typegen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-cf-typegen",
+     "command": "vp run -F web cf-typegen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-build",
+     "command": "vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-slides-test",
+     "command": "vp run slides:test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-setup-browser",
+     "command": "vp run -F @mySlides/decks setup:browser",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-check-types",
+     "command": "vp run -F server cf-typegen && vp run -F web cf-typegen && vp run -r --cache check-types",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "Moltenship/time",
+   "commit": "716049050d57aa7ac007a2e50864a756a57781e5",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.6"
+   ],
+   "next_direct": [
+    "apps/showcase/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-ready-checks",
+     "command": "vp run ready:checks",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-a11y",
+     "command": "vp run a11y",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-registry-e2e",
+     "command": "vp run registry:e2e",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-build",
+     "command": "vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c1-ready-checks",
+     "command": "vp run ready:checks",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-a11y",
+     "command": "vp run a11y",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-registry-e2e",
+     "command": "vp run registry:e2e",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build",
+     "command": "vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": true
+    }
+   ]
+  },
+  {
+   "repo": "Mr-Dark-debug/Moonfold",
+   "commit": "5f076301e420630638ce37977e4ec04cad498d59",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.3"
+   ],
+   "next_direct": [
+    ".repos/alchemy-effect/examples/prisma-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/railway-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/aws-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/fly-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/hetzner-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs-preview/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/gcp-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/neon-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Cloudflare/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Cloudflare/Website/fixtures/nextjs-isr-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Prisma/fixtures/website-artifact/next/package.json: 16.2.10",
+    ".repos/alchemy-effect/packages/integration-tests/test/AWS/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs-isr/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-ensure-electron",
+     "command": "vp run --filter @moonfold/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-knip-check",
+     "command": "vp run knip:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-build-desktop",
+     "command": "vp run build:desktop",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-test",
+     "command": "vp run --parallel --concurrency-limit 4 --filter '!moonfold' --filter '!@moonfold/monorepo' --filter '!@moonfold/web' test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-test",
+     "command": "vp run --filter @moonfold/web test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-ensure-electron",
+     "command": "vp run --filter @moonfold/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-knip-check",
+     "command": "vp run knip:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build-desktop",
+     "command": "vp run build:desktop",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test",
+     "command": "vp run --parallel --concurrency-limit 4 --filter '!moonfold' --filter '!@moonfold/monorepo' --filter '!@moonfold/web' test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-test",
+     "command": "vp run --filter @moonfold/web test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "PluxelJS/pluxel",
+   "commit": "bca0610a58e290cfc985028f515f3047a3828578",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.3.1"
+   ],
+   "next_direct": [],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-pluxel-internal-plugin-market",
+     "command": "vp run @pluxel-internal/plugin-market#check-tests",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-pluxel-internal-plugin-market",
+     "command": "vp run @pluxel-internal/plugin-market#sandbox:verify",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-tegami",
+     "command": "vp run tegami ci",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-workspace-build",
+     "command": "vp run workspace:build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-workspace-test",
+     "command": "vp run workspace:test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-workspace-typecheck",
+     "command": "vp run workspace:typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-pluxel-internal-plugin-market",
+     "command": "vp run @pluxel-internal/plugin-market#check-tests",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-pluxel-internal-plugin-market",
+     "command": "vp run @pluxel-internal/plugin-market#sandbox:verify",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-tegami",
+     "command": "vp run tegami ci",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-workspace-build",
+     "command": "vp run workspace:build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-workspace-test",
+     "command": "vp run workspace:test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-workspace-typecheck",
+     "command": "vp run workspace:typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "Rykuno/holy-stack",
+   "commit": "ce4310c93215d8dfe97a76d7f5eee61e1d9caa0c",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.3.3"
+   ],
+   "next_direct": [],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-test",
+     "command": "vp check && vp run -r test && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "vp check && vp run -r test && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "SegaraRai/stillwind",
+   "commit": "e41ecf72e614d49115ced1c1cc325458d6c06728",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.5",
+    "16.4.6"
+   ],
+   "next_direct": [
+    "e2e/frameworks/next16-react19/package.json: 16.4.5",
+    "packages/integration/package.json: ^16.4.6"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-test-browser",
+     "command": "vp run --concurrency-limit 1 test:browser",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-test-wasm",
+     "command": "vp run --concurrency-limit 1 test:wasm",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-stillwind-native-test",
+     "command": "vp run @stillwind/native#test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-stillwind-native-build-bindin",
+     "command": "vp run @stillwind/native#build:binding",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-stillwind-vscode-extension-pa",
+     "command": "vp run --concurrency-limit 1 @stillwind/vscode-extension#package:web",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-stillwind-internal-tools-site",
+     "command": "vp run --ignore-depends-on @stillwind-internal/tools-sites#check:production:website",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-test-browser",
+     "command": "vp run --concurrency-limit 1 test:browser",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-test-wasm",
+     "command": "vp run --concurrency-limit 1 test:wasm",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-stillwind-native-test",
+     "command": "vp run @stillwind/native#test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-stillwind-native-build-bindin",
+     "command": "vp run @stillwind/native#build:binding",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-stillwind-vscode-extension-pa",
+     "command": "vp run --concurrency-limit 1 @stillwind/vscode-extension#package:web",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-stillwind-internal-tools-site",
+     "command": "vp run --ignore-depends-on @stillwind-internal/tools-sites#check:production:website",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "TypeCellOS/BlockNote",
+   "commit": "8b3c94ec557ee8997348481cfb38082d334ff14f",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.6"
+   ],
+   "next_direct": [
+    "tests/nextjs-test-app/package.json: 16.4.6",
+    "docs/package.json: ^16.4.6"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-lint",
+     "command": "vp run lint",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-test",
+     "command": "vp run --no-cache test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-build",
+     "command": "vp run --filter @blocknote/xl-typst-compiler build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-build-site",
+     "command": "vp run -r build:site",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-gen",
+     "command": "vp run --filter @blocknote/dev-scripts gen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-lint",
+     "command": "vp run lint",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-test",
+     "command": "vp run --no-cache test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-build",
+     "command": "vp run --filter @blocknote/xl-typst-compiler build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-build-site",
+     "command": "vp run -r build:site",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "vm",
+     "case": "c6-gen",
+     "command": "vp run --filter @blocknote/dev-scripts gen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-build",
+     "command": "vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-lint",
+     "command": "vp run lint",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-test",
+     "command": "vp run --no-cache test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-build",
+     "command": "vp run --filter @blocknote/xl-typst-compiler build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-build-site",
+     "command": "vp run -r build:site",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "cs",
+     "case": "c6-gen",
+     "command": "vp run --filter @blocknote/dev-scripts gen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "ZelinZhu-Richard/z9code",
+   "commit": "36529fffddb6a9a056f3089d985428de3a77773d",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.3"
+   ],
+   "next_direct": [
+    ".repos/alchemy-effect/examples/prisma-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/railway-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/aws-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/fly-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/hetzner-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs-preview/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/gcp-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/neon-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Cloudflare/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Cloudflare/Website/fixtures/nextjs-isr-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Prisma/fixtures/website-artifact/next/package.json: 16.2.10",
+    ".repos/alchemy-effect/packages/integration-tests/test/AWS/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs-isr/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-knip-check",
+     "command": "pnpm exec vp run knip:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-i18n-check",
+     "command": "pnpm exec vp run i18n:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-typecheck",
+     "command": "pnpm exec vp run typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build",
+     "command": "vp run --filter './apps/*' build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-scenarios",
+     "command": "vp run --filter @z9code/scripts scenarios",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-test",
+     "command": "vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "aidenybai/cnfast",
+   "commit": "06263fb062aa755959ee06d9fb1b8d021d8052b8",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.3.3"
+   ],
+   "next_direct": [
+    "packages/benchmark/package.json: 16.3.3"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-cnfast-build",
+     "command": "vp run cnfast#build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-cnfast-test",
+     "command": "vp run cnfast#test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-cnfast-typecheck",
+     "command": "vp run cnfast#typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-cnfast-benchmark-build",
+     "command": "vp run @cnfast/benchmark#build",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.3"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c5-cnfast-benchmark-doctor",
+     "command": "vp run @cnfast/benchmark#doctor",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-cnfast-publint",
+     "command": "vp run cnfast#publint",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "aidenybai/tailwind-stylex",
+   "commit": "47aa279959ab539ff837384d6cafa41e86296cb5",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.3.1"
+   ],
+   "next_direct": [
+    "packages/demo/package.json: ^16.3.1"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-tailwind-stylex-build",
+     "command": "vp run tailwind-stylex#build && vp run demo#build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-demo-build",
+     "command": "vp run tailwind-stylex#build && vp run demo#build",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.1"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c3-tailwind-stylex-publint",
+     "command": "vp run tailwind-stylex#publint",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "awaiden/dialex",
+   "commit": "1963abce0cef1998cda2e9ff43d8fc12c62e1d67",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.6"
+   ],
+   "next_direct": [
+    "examples/next/package.json: ^16.4.0",
+    "packages/core/package.json: ^16.4.0",
+    "packages/core/package.json: >=13.0.0"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "vp run --filter './packages/*' build && bun install --frozen-lockfile",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-test",
+     "command": "bun run build:packages && bun run typegen:examples && vp check && vp run -r test && vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-build",
+     "command": "bun run build:packages && bun run typegen:examples && vp check && vp run -r test && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "vp run --filter './packages/*' build && bun install --frozen-lockfile",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-test",
+     "command": "bun run build:packages && bun run typegen:examples && vp check && vp run -r test && vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-build",
+     "command": "bun run build:packages && bun run typegen:examples && vp check && vp run -r test && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "aybinv7/capubridge",
+   "commit": "c07410707b4677a4e3f6c1c9abefcdb41508fc1a",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.2"
+   ],
+   "next_direct": [],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-capubridge-cdp-protocol-build",
+     "command": "vp run \"@capubridge/cdp-protocol#build\"",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-check-versions",
+     "command": "vp run check:versions",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-check-modules",
+     "command": "vp run check:modules",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-check-ipc-boundary",
+     "command": "vp run check:ipc-boundary",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-check-vue-types",
+     "command": "vp run check:vue-types",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-test-all",
+     "command": "vp run test:all",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-capubridge-cdp-protocol-build",
+     "command": "vp run \"@capubridge/cdp-protocol#build\"",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-check-versions",
+     "command": "vp run check:versions",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-check-modules",
+     "command": "vp run check:modules",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-check-ipc-boundary",
+     "command": "vp run check:ipc-boundary",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-check-vue-types",
+     "command": "vp run check:vue-types",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-test-all",
+     "command": "vp run test:all",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "commit": "d78d5dd4e26f9abd2be5637c997a6796c8f857da",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.6"
+   ],
+   "next_direct": [
+    "packages/web/package.json: ^16.4.6"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-typecheck",
+     "command": null,
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "vm",
+     "case": "c2-check-public-api-openapi",
+     "command": null,
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-check-docs",
+     "command": null,
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-check-i18n",
+     "command": null,
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-check-velvet-tokens",
+     "command": null,
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-check-board-render-version",
+     "command": null,
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-typecheck",
+     "command": null,
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "cs",
+     "case": "c2-check-public-api-openapi",
+     "command": null,
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-check-docs",
+     "command": null,
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-check-i18n",
+     "command": null,
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-check-velvet-tokens",
+     "command": null,
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c6-check-board-render-version",
+     "command": null,
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "borrowdev/borrow",
+   "commit": "34f29f23eb7b63536f2dd9b79957977dc070c07f",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.1"
+   ],
+   "next_direct": [
+    "apps/docs/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "vp run -F limiter -F ms build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "vp run build && pnpm publish --access public --provenance",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-build",
+     "command": "vp run build && pnpm publish --access public --provenance",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build",
+     "command": "vp run build && pnpm publish --access public --provenance",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "braintrustdata/braintrust-sdk-javascript",
+   "commit": "3dce425ca2c6f4325f073abe38e42d759d62b3da",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "14.2.34",
+    "14.2.35",
+    "16.2.11",
+    "16.3.8"
+   ],
+   "next_direct": [
+    "integrations/templates-nunjucks/smoke/scenarios/nextjs/package.json: ^15.1.4",
+    "e2e/scenarios/nextjs-auto-instrumentation/versions/next-14/package.json: 14.2.35",
+    "e2e/scenarios/nextjs-auto-instrumentation/versions/next-16/package.json: 16.2.11",
+    "e2e/scenarios/nextjs-auto-instrumentation/versions/next-16-latest/package.json: 16.3.8",
+    "e2e/scenarios/nextjs-auto-instrumentation/versions/next-14-latest/package.json: 14.2.35",
+    "e2e/scenarios/nextjs-instrumentation/package.json: 14.2.34",
+    "e2e/scenarios/nextjs-instrumentation/versions/next-14-latest/package.json: 14.2.35"
+   ],
+   "next_majors": [
+    "14",
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-check-typings",
+     "command": "vp run -r check:typings",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-test",
+     "command": "vp run --filter='*' --filter='@braintrust/*' --filter='!braintrust-sdk-js' --filter='!@braintrust/otel' test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-test-e2e",
+     "command": "vp run --filter=@braintrust/js-e2e-tests test:e2e",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-test-e2e-update",
+     "command": "vp run --filter=@braintrust/js-e2e-tests test:e2e:update",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-playground",
+     "command": "vp run --filter=braintrust playground",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-check-typings",
+     "command": "vp run -r check:typings",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-test",
+     "command": "vp run --filter='*' --filter='@braintrust/*' --filter='!braintrust-sdk-js' --filter='!@braintrust/otel' test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-test-e2e",
+     "command": "vp run --filter=@braintrust/js-e2e-tests test:e2e",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test-e2e-update",
+     "command": "vp run --filter=@braintrust/js-e2e-tests test:e2e:update",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-playground",
+     "command": "vp run --filter=braintrust playground",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "brandhaug/b2b-saas-starter",
+   "commit": "f9053a4022a4c4b70527552015107bd6cb83e8e8",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.6"
+   ],
+   "next_direct": [],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-typecheck",
+     "command": "vp run typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-lint",
+     "command": "vp run lint",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-dead-code",
+     "command": "vp run dead-code",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-build",
+     "command": "vp run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-build",
+     "command": "pnpm run infra:check && pnpm -C packages/i18n generate && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-test",
+     "command": "pnpm -C packages/i18n generate && vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-typecheck",
+     "command": "vp run typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-lint",
+     "command": "vp run lint",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-dead-code",
+     "command": "vp run dead-code",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-build",
+     "command": "vp run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-build",
+     "command": "pnpm run infra:check && pnpm -C packages/i18n generate && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c6-test",
+     "command": "pnpm -C packages/i18n generate && vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-typecheck",
+     "command": "vp run typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-lint",
+     "command": "vp run lint",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-dead-code",
+     "command": "vp run dead-code",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build",
+     "command": "vp run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-build",
+     "command": "pnpm run infra:check && pnpm -C packages/i18n generate && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-test",
+     "command": "pnpm -C packages/i18n generate && vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "campdotdev/bones",
+   "commit": "812e3e67d9817f3dd9be11f3b73e75e086f57621",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "15.5.15",
+    "16.2.4"
+   ],
+   "next_direct": [
+    "apps/docs/package.json: ^16.2.3",
+    "apps/demo/package.json: ^15.3.1"
+   ],
+   "next_majors": [
+    "15",
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-check",
+     "command": "vp run --filter @camp.dev/bones check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-test",
+     "command": "vp run --filter @camp.dev/bones test -- --run --project unit",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-test",
+     "command": "vp run --filter @camp.dev/bones test -- --run --project browser",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-check",
+     "command": "vp run --filter bones-demo check",
+     "ran_next": true,
+     "next_versions": [
+      "15.5.15"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-build",
+     "command": "vp run --filter bones-demo build",
+     "ran_next": true,
+     "next_versions": [
+      "15.5.15"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c6-test",
+     "command": "vp run --filter bones-demo test -- --run",
+     "ran_next": true,
+     "next_versions": [
+      "15.5.15"
+     ],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "cascivo/cascivo",
+   "commit": "85337616e58afa86b0a64dda0484432d7bd834b6",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.7"
+   ],
+   "next_direct": [
+    "apps/examples/react-next/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "pnpm exec vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "vm",
+     "case": "c2-cascivo-json-playground-build",
+     "command": "pnpm exec vp run @cascivo/json-playground#build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-cascivo-app-build",
+     "command": "pnpm exec vp run @cascivo/app#build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-check",
+     "command": "pnpm exec vp run -r --no-cache check",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-test",
+     "command": "pnpm exec vp run -r --no-cache test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-cascivo-site-build",
+     "command": "pnpm exec vp run @cascivo/site#build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "pnpm exec vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c2-cascivo-json-playground-build",
+     "command": "pnpm exec vp run @cascivo/json-playground#build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-cascivo-app-build",
+     "command": "pnpm exec vp run @cascivo/app#build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-check",
+     "command": "pnpm exec vp run -r --no-cache check",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test",
+     "command": "pnpm exec vp run -r --no-cache test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-cascivo-site-build",
+     "command": "pnpm exec vp run @cascivo/site#build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "commit": "eb205cb37567659050200a8f3822e7b0aac72c19",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.7"
+   ],
+   "next_direct": [
+    "package.json: catalog:",
+    "benchmarks/nextjs/package.json: 16.2.7",
+    "examples/fumadocs-docs-template/package.json: catalog:",
+    "examples/pages-router-complex/package.json: catalog:",
+    "tests/fixtures/init-react-upgrade/package.json: 16.1.6",
+    "tests/e2e/sentry-nextjs-16-static/fixture/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "vp run build",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-check",
+     "command": "vp run check",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-knip",
+     "command": "vp run knip",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-cloudflare-workers-response-s",
+     "command": "vp run @cloudflare/workers-response-store#test",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-vinext-cloudflare-test",
+     "command": "vp run @vinext/cloudflare#test",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-vinext-build",
+     "command": "vp run vinext#build",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-build",
+     "command": "vp run build",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-check",
+     "command": "vp run check",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-knip",
+     "command": "vp run knip",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-cloudflare-workers-response-s",
+     "command": "vp run @cloudflare/workers-response-store#test",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-vinext-cloudflare-test",
+     "command": "vp run @vinext/cloudflare#test",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c6-vinext-build",
+     "command": "vp run vinext#build",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.7"
+     ],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "danestves/outlayr",
+   "commit": "ef23ed1b80d6215129654e0e134ba8a3f1bd1461",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.6"
+   ],
+   "next_direct": [
+    "apps/screenshots/package.json: 16.4.6"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-i18n-test",
+     "command": "vp run --filter @outlayr/native i18n:test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-i18n-build",
+     "command": "vp run i18n:build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-build",
+     "command": "vp run -r --cache build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-check-types",
+     "command": "vp run -r --cache check-types",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-test",
+     "command": "vp run -r --cache test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-i18n-test",
+     "command": "vp run --filter @outlayr/native i18n:test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-i18n-build",
+     "command": "vp run i18n:build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-build",
+     "command": "vp run -r --cache build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-check-types",
+     "command": "vp run -r --cache check-types",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-test",
+     "command": "vp run -r --cache test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-i18n-test",
+     "command": "vp run --filter @outlayr/native i18n:test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-i18n-build",
+     "command": "vp run i18n:build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-build",
+     "command": "vp run -r --cache build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-check-types",
+     "command": "vp run -r --cache check-types",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test",
+     "command": "vp run -r --cache test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "deathemperor/infinitus",
+   "commit": "4a03ab116ec28b9cd30911967fda5704a7043778",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.3"
+   ],
+   "next_direct": [
+    ".repos/alchemy-effect/examples/prisma-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/railway-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/aws-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/fly-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/hetzner-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs-preview/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/gcp-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/neon-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Cloudflare/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Cloudflare/Website/fixtures/nextjs-isr-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Prisma/fixtures/website-artifact/next/package.json: 16.2.10",
+    ".repos/alchemy-effect/packages/integration-tests/test/AWS/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs-isr/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-ensure-electron",
+     "command": "vp run --filter @infinitus/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-knip-check",
+     "command": "vp run knip:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-generate",
+     "command": "vp run --filter @infinitus/source-control-github generate --check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-build-desktop",
+     "command": "vp run build:desktop",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-test",
+     "command": "vp run --parallel --concurrency-limit 4 --filter '!t3' --filter '!@infinitus/monorepo' --filter '!@infinitus/web' test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-ensure-electron",
+     "command": "vp run --filter @infinitus/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-knip-check",
+     "command": "vp run knip:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-generate",
+     "command": "vp run --filter @infinitus/source-control-github generate --check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-build-desktop",
+     "command": "vp run build:desktop",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-test",
+     "command": "vp run --parallel --concurrency-limit 4 --filter '!t3' --filter '!@infinitus/monorepo' --filter '!@infinitus/web' test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "dimaggi-ai/d4research",
+   "commit": "779a2d6e8ecb3433cc47e713778fd8bc9e641b02",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.3"
+   ],
+   "next_direct": [
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs-isr/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Prisma/fixtures/website-artifact/next/package.json: 16.2.10",
+    ".repos/alchemy-effect/packages/integration-tests/test/Cloudflare/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Cloudflare/Website/fixtures/nextjs-isr-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/AWS/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/package.json: catalog:",
+    ".repos/alchemy-effect/examples/hetzner-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/fly-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/aws-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/prisma-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/gcp-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs-preview/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/railway-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/neon-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-nextjs/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-icons-check",
+     "command": "vp run icons:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-build",
+     "command": "vp run --filter d4research build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-test-ui-regressions",
+     "command": "vp run test:ui-regressions",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-test-ui-regression-guards",
+     "command": "vp run test:ui-regression-guards",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-ensure-electron",
+     "command": "vp run --filter @d4research/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-icons-check",
+     "command": "vp run icons:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "vp run --filter d4research build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-test-ui-regressions",
+     "command": "vp run test:ui-regressions",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-test-ui-regression-guards",
+     "command": "vp run test:ui-regression-guards",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-ensure-electron",
+     "command": "vp run --filter @d4research/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "discordkit/discordkit",
+   "commit": "b688d63acfb240a71e94986cdd41a52bfc95bc56",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.6"
+   ],
+   "next_direct": [
+    "examples/with-nextjs-better-auth/package.json: catalog:",
+    "examples/with-nextjs/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "vp run --concurrency-limit 1 -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-typegen",
+     "command": "vp run --concurrency-limit 1 -r typegen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-e2e",
+     "command": "vp run e2e",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-smoke",
+     "command": "vp run smoke",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-build",
+     "command": "vp run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-lint",
+     "command": "vp run lint --fix",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "vp run --concurrency-limit 1 -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-typegen",
+     "command": "vp run --concurrency-limit 1 -r typegen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-e2e",
+     "command": "vp run e2e",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c4-smoke",
+     "command": "vp run smoke",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-build",
+     "command": "vp run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-lint",
+     "command": "vp run lint --fix",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "dmmulroy/overseer",
+   "commit": "9810d13bb930144ba92a00bc99401fcb886cb8e7",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.10"
+   ],
+   "next_direct": [
+    "repos/alchemy/examples/cloudflare-website-nextjs/package.json: catalog:frontend",
+    "repos/alchemy/examples/railway-website-nextjs/package.json: catalog:frontend",
+    "repos/alchemy/examples/aws-website-nextjs/package.json: catalog:frontend",
+    "repos/alchemy/examples/fly-website-nextjs/package.json: catalog:frontend",
+    "repos/alchemy/examples/hetzner-website-nextjs/package.json: catalog:frontend",
+    "repos/alchemy/fixtures/nextjs/package.json: catalog:frontend",
+    "repos/alchemy/fixtures/nextjs-isr/package.json: catalog:frontend",
+    "repos/alchemy/packages/alchemy/package.json: catalog:frontend",
+    "repos/alchemy/packages/alchemy/test/Cloudflare/Website/fixtures/nextjs-app/package.json: catalog:frontend",
+    "repos/alchemy/packages/alchemy/test/Cloudflare/Website/fixtures/nextjs-isr-app/package.json: catalog:frontend",
+    "repos/alchemy/packages/alchemy/test/AWS/Website/fixtures/nextjs-app/package.json: catalog:frontend"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-overseer-api-plan-production",
+     "command": "vp run @overseer/api#plan:production",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-overseer-api-destroy-producti",
+     "command": "vp run @overseer/api#destroy:production",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-overseer-shared-infrastructur",
+     "command": "vp run @overseer/shared-infrastructure#destroy:production",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-overseer-shared-infrastructur",
+     "command": "vp run @overseer/shared-infrastructure#plan:production",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-check",
+     "command": "vp run check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-overseer-api-test-e2e-deploye",
+     "command": "vp run --no-cache @overseer/api#test:e2e:deployed",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-overseer-api-plan-production",
+     "command": "vp run @overseer/api#plan:production",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-overseer-api-destroy-producti",
+     "command": "vp run @overseer/api#destroy:production",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-overseer-shared-infrastructur",
+     "command": "vp run @overseer/shared-infrastructure#destroy:production",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-overseer-shared-infrastructur",
+     "command": "vp run @overseer/shared-infrastructure#plan:production",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-check",
+     "command": "vp run check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c6-overseer-api-test-e2e-deploye",
+     "command": "vp run --no-cache @overseer/api#test:e2e:deployed",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "gajus/zod-compiler",
+   "commit": "523bad3bae98ded8cd84fe89022769f4ee0b968f",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.6"
+   ],
+   "next_direct": [
+    "apps/nextjs/package.json: ^16.2.6"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-ci",
+     "command": "vp run ci",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-size-cli",
+     "command": "vp run --filter @zod-compiler/benchmarks size:cli",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-size-unplugin",
+     "command": "vp run --filter @zod-compiler/benchmarks size:unplugin",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-startup-unplugin",
+     "command": "vp pack && vp run --filter @zod-compiler/benchmarks startup:unplugin",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-ci",
+     "command": "vp run ci",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-size-cli",
+     "command": "vp run --filter @zod-compiler/benchmarks size:cli",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-size-unplugin",
+     "command": "vp run --filter @zod-compiler/benchmarks size:unplugin",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-startup-unplugin",
+     "command": "vp pack && vp run --filter @zod-compiler/benchmarks startup:unplugin",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "garden-co/jazz",
+   "commit": "b894d4f7092f39649d7c4cdc8622ddd64b78622d",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.11",
+    "16.4.6"
+   ],
+   "next_direct": [
+    "package.json: catalog:default",
+    "examples/nextjs-csr-ssr/package.json: catalog:default",
+    "examples/wequencer/apps/next-betterauth/package.json: catalog:default",
+    "examples/music-agent/apps/nextjs/package.json: catalog:default",
+    "examples/big-label/package.json: catalog:default",
+    "examples/band-chat/apps/nextjs-betterauth/package.json: catalog:default",
+    "examples/jamazon/apps/nextjs-betterauth/package.json: catalog:default",
+    "examples/band-book/apps/nextjs-betterauth/package.json: catalog:default",
+    "examples/record-player/apps/next-betterauth/package.json: catalog:default",
+    "examples/jamazon-warehouse/package.json: catalog:default",
+    "examples/poster-shop/apps/nextjs-betterauth/package.json: catalog:default",
+    "examples/auth-betterauth-chat/package.json: catalog:default",
+    "dev/adopter-gate/t4/app67/package.json: 16.4.6",
+    "dev/adopter-gate/t4/app64/package.json: 16.4.6",
+    "docs/package.json: catalog:default"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-format",
+     "command": "vp fmt .",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-format-check",
+     "command": "vp fmt --check . && cargo fmt --check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-lint",
+     "command": "vp lint . && pnpm lint:rust",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-test-tooling",
+     "command": "node --test dev/gates/test/lint-hook-parity.test.mjs && node --test dev/scripts/check-lockstep-versions.test.mjs dev/scripts/renumber-prerelease.test.mjs dev/scripts/check-kotlin-sources-jar.test.mjs dev/scripts/kotlin-maven-zip.test.mjs && node --test dev/release-publish/release-publish.test.mjs de",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-build-vercel-docs",
+     "command": "pnpm --filter docs build",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.11"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c6-test-typescript-consumers",
+     "command": "node dev/gates/run-ts-consumers.mjs",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "goat-si/goat",
+   "commit": "ef346cef7d764a57c9ad35b2e408eb655c809fda",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.10"
+   ],
+   "next_direct": [
+    ".repos/alchemy-effect/examples/prisma-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/railway-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/aws-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/fly-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/hetzner-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs-preview/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/gcp-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/neon-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs-isr/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/test/Cloudflare/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/test/Cloudflare/Website/fixtures/nextjs-isr-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/test/Prisma/fixtures/website-artifact/next/package.json: 16.2.10",
+    ".repos/alchemy-effect/packages/alchemy/test/AWS/Website/fixtures/nextjs-app/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "vp run --filter @goat/web build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-ensure-electron",
+     "command": "vp run --filter @goat/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-agent-surface-check",
+     "command": "vp run agent-surface:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-agent-surface-context-budget-c",
+     "command": "vp run agent-surface:context-budget-check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-test",
+     "command": "vp run --filter goat-relay test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-build",
+     "command": "vp run --filter @goat/web build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-ensure-electron",
+     "command": "vp run --filter @goat/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-agent-surface-check",
+     "command": "vp run agent-surface:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-agent-surface-context-budget-c",
+     "command": "vp run agent-surface:context-budget-check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c6-test",
+     "command": "vp run --filter goat-relay test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "vp run --filter @goat/web build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-ensure-electron",
+     "command": "vp run --filter @goat/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-agent-surface-check",
+     "command": "vp run agent-surface:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-agent-surface-context-budget-c",
+     "command": "vp run agent-surface:context-budget-check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-test",
+     "command": "vp run --filter goat-relay test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "commit": "206d0b912aa8ed4ceeff65a584f0e3f643f2ff6e",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.12"
+   ],
+   "next_direct": [
+    "examples/nextjs/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-cf-typegen",
+     "command": "vp run cf-typegen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-knip",
+     "command": "vp run knip",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.12"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-tc",
+     "command": "vp run -r tc",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.12"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "vm",
+     "case": "c4-build",
+     "command": "vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.12"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "vm",
+     "case": "c5-test",
+     "command": "vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-docs-size",
+     "command": "vp run docs#size",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-cf-typegen",
+     "command": "vp run cf-typegen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-knip",
+     "command": "vp run knip",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.12"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-tc",
+     "command": "vp run -r tc",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.12"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build",
+     "command": "vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.12"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test",
+     "command": "vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-docs-size",
+     "command": "vp run docs#size",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "jamiedavenport/tanstack",
+   "commit": "b57de0404dcb2a60792dcb8b085d1b67609bc35b",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.6"
+   ],
+   "next_direct": [],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-test",
+     "command": "vp fmt && vp lint && vp run -r test && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "kirill-konshin/next-electron-rsc",
+   "commit": "e7f18a8d340a374d3a60d66443c919a4b32ec522",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "15.3.3"
+   ],
+   "next_direct": [
+    "demo/package.json: ^15.3.3",
+    "pkg/package.json: ^15.3.3",
+    "sea/package.json: ^15.3.3",
+    "lib/package.json: ^15.3.3",
+    "lib/package.json: >=14"
+   ],
+   "next_majors": [
+    "15"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "15.3.3"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c2-test",
+     "command": "vp run -r test",
+     "ran_next": true,
+     "next_versions": [
+      "15.3.3"
+     ],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "langgenius/dify",
+   "commit": "b2cfc31292a179801a02e89d97397d610da62e35",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.6"
+   ],
+   "next_direct": [
+    "web/package.json: catalog:",
+    "packages/nuqs-jotai/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-i18n-check-types",
+     "command": "vp run i18n:check-types",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-gen-doc-paths",
+     "command": "vp run gen-doc-paths",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-lint-browser-spec-policy",
+     "command": "vp run lint:browser-spec-policy",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-lint-tss",
+     "command": "vp run lint:tss",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-knip",
+     "command": "vp run knip",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-e2e-web-build",
+     "command": "vp run e2e:web:build",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "cs",
+     "case": "c1-i18n-check-types",
+     "command": "vp run i18n:check-types",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-gen-doc-paths",
+     "command": "vp run gen-doc-paths",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-lint-browser-spec-policy",
+     "command": "vp run lint:browser-spec-policy",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-lint-tss",
+     "command": "vp run lint:tss",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-knip",
+     "command": "vp run knip",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c6-e2e-web-build",
+     "command": "vp run e2e:web:build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "lyufan610610-cpu/dify-showcase",
+   "commit": "9bb6a476697c046cb3dfd3dfe25f3f08d68e5846",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.3.2"
+   ],
+   "next_direct": [
+    "web/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-lint-tss",
+     "command": "vp run lint:tss",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.2"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-knip",
+     "command": "vp run knip",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.2"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-knip-production",
+     "command": "vp run knip:production",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.2"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-knip-production-unused-check",
+     "command": "vp run knip:production-unused-check",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.2"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test-unit",
+     "command": "vp run test:unit",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-e2e-full",
+     "command": "vp run e2e:full",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "marimo-team/mdx-marimo",
+   "commit": "18498807f001670da02f3537bb7a4d2baa733ced",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.11"
+   ],
+   "next_direct": [
+    "examples/with-next/package.json: 16.2.11"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-test",
+     "command": "vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-build",
+     "command": "vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.11"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "vm",
+     "case": "c3-marimo-team-mdx-marimo-docs-b",
+     "command": "vp run -t @marimo-team/mdx-marimo-docs#build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-test",
+     "command": "vp run --filter=!@marimo-team/mdx-marimo-workspace --fail-if-no-match test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-typecheck",
+     "command": "vp run --filter=!@marimo-team/mdx-marimo-workspace --fail-if-no-match typecheck",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.11"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-test",
+     "command": "vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.11"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c3-marimo-team-mdx-marimo-docs-b",
+     "command": "vp run -t @marimo-team/mdx-marimo-docs#build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-test",
+     "command": "vp run --filter=!@marimo-team/mdx-marimo-workspace --fail-if-no-match test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-typecheck",
+     "command": "vp run --filter=!@marimo-team/mdx-marimo-workspace --fail-if-no-match typecheck",
+     "ran_next": true,
+     "next_versions": [
+      "16.2.11"
+     ],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "mubeda/BibCode",
+   "commit": "b85871770bf3c80db310fc3a3701d1db10107ee3",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.10"
+   ],
+   "next_direct": [
+    ".repos/alchemy-effect/examples/prisma-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/railway-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/aws-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/fly-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/hetzner-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs-preview/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/gcp-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/neon-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs-isr/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/test/Cloudflare/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/test/Cloudflare/Website/fixtures/nextjs-isr-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/test/Prisma/fixtures/website-artifact/next/package.json: 16.2.10",
+    ".repos/alchemy-effect/packages/alchemy/test/AWS/Website/fixtures/nextjs-app/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-check-markdown-links",
+     "command": "vp run check:markdown-links",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-test",
+     "command": "vp run -r --concurrency-limit 1 test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build",
+     "command": "vp run --filter @bibcode/web build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test",
+     "command": "vp run --filter @bibcode/desktop test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-test-ui-build",
+     "command": "vp run --filter @bibcode/desktop test:ui:build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "onmax/comark-ui",
+   "commit": "5d5382cdb6fbbc108e9331657b294031212e6247",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.0"
+   ],
+   "next_direct": [],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-packages-build",
+     "command": "vp run packages:build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-packages-build",
+     "command": "vp run packages:build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "openstatusHQ/health",
+   "commit": "dd98e237d9336b5f603fd60e7c07c1c19e74d65d",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "15.5.27"
+   ],
+   "next_direct": [
+    "examples/package.json: ^15.0.0",
+    "packages/next/package.json: ^15.0.0",
+    "packages/next/package.json: ^14.0.0 || ^15.0.0"
+   ],
+   "next_majors": [
+    "15"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-check-versions",
+     "command": "vp run check:versions",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-test-dist",
+     "command": "vp run test:dist",
+     "ran_next": true,
+     "next_versions": [
+      "15.5.27"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-check-treeshake",
+     "command": "vp run check:treeshake",
+     "ran_next": true,
+     "next_versions": [
+      "15.5.27"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build",
+     "command": "vp run build",
+     "ran_next": true,
+     "next_versions": [
+      "15.5.27"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test-all",
+     "command": "vp run test-all",
+     "ran_next": true,
+     "next_versions": [
+      "15.5.27"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-build",
+     "command": "vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "15.5.27"
+     ],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "orval-labs/orval",
+   "commit": "9d483e7066e2fc222f1595350f74127451d33977",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "15.5.28"
+   ],
+   "next_direct": [
+    "samples/fetch-app/next-app-with-fetch/package.json: 15.5.29",
+    "samples/hono/hono-with-fetch-client/next-app/package.json: ^15.5.21"
+   ],
+   "next_majors": [
+    "15"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-lint",
+     "command": "vp run -w lint",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-lint-samples",
+     "command": "vp run -w lint:samples",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-lint-tests",
+     "command": "vp run -w lint:tests",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-typecheck",
+     "command": "vp run -w typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-build",
+     "command": "vp run -F orval-tests build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-nuke",
+     "command": "vp run -r nuke && rimraf node_modules",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "owocc/OpenScene",
+   "commit": "bd22d8b55175fcec0f45bb4b269f2d62871515ae",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.3.1"
+   ],
+   "next_direct": [
+    "apps/admin/package.json: 16.3.1"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "cd packages/constants && vp run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-test",
+     "command": "vp check && vp run -r test && vp run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build",
+     "command": "vp check && vp run -r test && vp run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "phthalo-dev/typestyles",
+   "commit": "b314900deb6f2874fa3901a5044744d5a4be10fd",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "14.2.0",
+    "14.2.35"
+   ],
+   "next_direct": [
+    "examples/next-app/package.json: 14.2.0",
+    "packages/next/package.json: ^14.0.0",
+    "packages/next/package.json: >=13.0.0"
+   ],
+   "next_majors": [
+    "14"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-ci",
+     "command": "vp run ci",
+     "ran_next": true,
+     "next_versions": [
+      "14.2.35"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-build",
+     "command": "vp run -F typestyles build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-bench-ci",
+     "command": "vp run -F @typestyles/benchmarks bench:ci",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-build",
+     "command": "vp run -F \"./packages/*\" build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-test",
+     "command": "vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-ci",
+     "command": "vp run ci",
+     "ran_next": true,
+     "next_versions": [
+      "14.2.35"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "vp run -F typestyles build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-bench-ci",
+     "command": "vp run -F @typestyles/benchmarks bench:ci",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build",
+     "command": "vp run -F \"./packages/*\" build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test",
+     "command": "vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "pingdotgg/t3code",
+   "commit": "7d13649477b8700a1842f553dd275f12e57017c2",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.3"
+   ],
+   "next_direct": [
+    ".repos/alchemy-effect/examples/prisma-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/railway-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/aws-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/fly-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/hetzner-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs-preview/package.json: catalog:",
+    ".repos/alchemy-effect/examples/cloudflare-website-service-bindings/apps/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/gcp-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/examples/neon-website-nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Cloudflare/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Cloudflare/Website/fixtures/nextjs-isr-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/integration-tests/test/Prisma/fixtures/website-artifact/next/package.json: 16.2.10",
+    ".repos/alchemy-effect/packages/integration-tests/test/AWS/Website/fixtures/nextjs-app/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs/package.json: catalog:",
+    ".repos/alchemy-effect/packages/frontend-frameworks/fixtures/nextjs-isr/package.json: catalog:",
+    ".repos/alchemy-effect/packages/alchemy/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-ensure-electron",
+     "command": "vp run --filter @t3tools/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-knip-check",
+     "command": "vp run knip:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-generate",
+     "command": "vp run --filter @t3tools/source-control-github generate --check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-build-desktop",
+     "command": "vp run build:desktop",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-test",
+     "command": "vp run --parallel --concurrency-limit 4 --filter '!t3' --filter '!@t3tools/monorepo' --filter '!@t3tools/web' test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-ensure-electron",
+     "command": "vp run --filter @t3tools/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-knip-check",
+     "command": "vp run knip:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-generate",
+     "command": "vp run --filter @t3tools/source-control-github generate --check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-build-desktop",
+     "command": "vp run build:desktop",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c6-test",
+     "command": "vp run --parallel --concurrency-limit 4 --filter '!t3' --filter '!@t3tools/monorepo' --filter '!@t3tools/web' test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-ensure-electron",
+     "command": "vp run --filter @t3tools/desktop ensure:electron",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-knip-check",
+     "command": "vp run knip:check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-generate",
+     "command": "vp run --filter @t3tools/source-control-github generate --check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-typecheck",
+     "command": "vpr typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-build-desktop",
+     "command": "vp run build:desktop",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c6-test",
+     "command": "vp run --parallel --concurrency-limit 4 --filter '!t3' --filter '!@t3tools/monorepo' --filter '!@t3tools/web' test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "commit": "db91f9f058ddb926caff393807679f71f386835a",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.3.3"
+   ],
+   "next_direct": [
+    "docs/package.json: 16.3.3"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "npm exec -- vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.3"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "vm",
+     "case": "c2-docs-types-check",
+     "command": "vp run docs#types:check && vp run docs#lint",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.3"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "vm",
+     "case": "c3-docs-lint",
+     "command": "vp run docs#types:check && vp run docs#lint",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.3"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-docs-build",
+     "command": "vp run docs#build",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.3"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "npm exec -- vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.3"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c2-docs-types-check",
+     "command": "vp run docs#types:check && vp run docs#lint",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.3"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c3-docs-lint",
+     "command": "vp run docs#types:check && vp run docs#lint",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.3"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-docs-build",
+     "command": "vp run docs#build",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.3"
+     ],
+     "next_swc_binding_loaded": true
+    }
+   ]
+  },
+  {
+   "repo": "pondorasti/pondorasti",
+   "commit": "08e4578dab444a62d5aa602d89eee161246f352c",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "12.3.1",
+    "16.2.6",
+    "16.4.2"
+   ],
+   "next_direct": [
+    "artifacts/amex-card-playbook/package.json: 16.2.6",
+    "zold/alexandru/package.json: ^12.3.1"
+   ],
+   "next_majors": [
+    "12",
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-test",
+     "command": "vp check && vp run -r --cache test && vp run -r --cache build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-build",
+     "command": "vp check && vp run -r --cache test && vp run -r --cache build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-test",
+     "command": "vp check && vp run -r --cache test && vp run -r --cache build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-build",
+     "command": "vp check && vp run -r --cache test && vp run -r --cache build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-test",
+     "command": "vp check && vp run -r --cache test && vp run -r --cache build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "vp check && vp run -r --cache test && vp run -r --cache build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "pradel/stackspulse",
+   "commit": "b5f36229ddf8d310d946cece5aaefdecbb431f9e",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.2"
+   ],
+   "next_direct": [
+    "apps/web/package.json: 16.4.2"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "vp run build",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.2"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "vm",
+     "case": "c2-test",
+     "command": "vp fmt && vp lint && vp run -r test && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-build",
+     "command": "vp fmt && vp lint && vp run -r test && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "vp run build",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.2"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c2-test",
+     "command": "vp fmt && vp lint && vp run -r test && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-build",
+     "command": "vp fmt && vp lint && vp run -r test && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "scatool/exscalibur",
+   "commit": "c596ff2afa26524dda7fb24e1222d673a9faa5f7",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "15.1.7",
+    "15.5.6"
+   ],
+   "next_direct": [
+    "packages/analyzer-plugin-javascript/src/yarnberry/__fixtures__/workspace/apps/www/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/yarnberry/__fixtures__/basic/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/yarnberry/__fixtures__/monorepo/a/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/pnpmlock/__fixtures__/workspace/apps/www/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/pnpmlock/__fixtures__/basic/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/pnpmlock/__fixtures__/monorepo/a/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/packagelockjson/__fixtures__/workspace/apps/www/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/packagelockjson/__fixtures__/basic/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/packagelockjson/__fixtures__/monorepo/a/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/bunlock/__fixtures__/workspace/apps/www/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/bunlock/__fixtures__/basic/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/bunlock/__fixtures__/monorepo/a/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/yarnlock/__fixtures__/workspace/apps/www/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/yarnlock/__fixtures__/basic/package.json: ^15.1.7",
+    "packages/analyzer-plugin-javascript/src/yarnlock/__fixtures__/monorepo/a/package.json: ^15.1.7"
+   ],
+   "next_majors": [
+    "15"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-ready",
+     "command": "vp run -w ready",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-test",
+     "command": "vp fmt && vp run -r build && vp lint && vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-check",
+     "command": "vp run -r check",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "sigle/sigle",
+   "commit": "94b5f2ffc81fd998ac806c4ae87d8c38c1533b87",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.6"
+   ],
+   "next_direct": [
+    "apps/sigle/package.json: 16.4.6"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "turbo build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-e2e",
+     "command": "turbo e2e",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-test",
+     "command": "turbo test",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-build",
+     "command": "turbo build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-e2e",
+     "command": "turbo e2e",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-test",
+     "command": "turbo test",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.6"
+     ],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "skygenesisenterprise/astron-collection",
+   "commit": "a603b78ad4a85520479a2c5ee2723ba05ae389c6",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "15.5.28",
+    "16.3.3",
+    "16.3.4"
+   ],
+   "next_direct": [
+    "apps/astron/package.json: 16.3.4",
+    "apps/status/package.json: 16.3.4",
+    "web/apps/website/package.json: 16.3.3",
+    "web/apps/docs/package.json: 16.3.3",
+    "packages/trpc-openapi/package.json: ^15.3.1",
+    "packages/trpc-openapi/examples/with-nextjs/package.json: ^15.3.1",
+    "packages/trpc-openapi/examples/with-nextjs-appdir/package.json: ^15.3.1"
+   ],
+   "next_majors": [
+    "15",
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "pnpm -r run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build-app",
+     "command": "pnpm --filter=@astron-collection/app run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-test",
+     "command": "pnpm --filter=@astron-collection/app run test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-check-bots",
+     "command": "node scripts/check-bots.mjs",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-typecheck",
+     "command": "pnpm -r run typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-docs-generate",
+     "command": "node scripts/docs/cli.mjs generate",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "stefvw93/wych",
+   "commit": "2dce577f5b11df736f765cc22a3bb2795bb83e06",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.3.3"
+   ],
+   "next_direct": [
+    "packages/website/package.json: 16.3.3"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "vpr -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.3"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c2-test",
+     "command": "vpr -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-test-types",
+     "command": "vp check && vpr -r test:types",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "ubugeeei-prod/vize",
+   "commit": "55aac8bc813ec55804b7ec0cefee35cb1ac67688",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.5"
+   ],
+   "next_direct": [
+    "npm/builder/turbopack/package.json: 16.4.5",
+    "npm/builder/turbopack/package.json: ^16.4.3"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-test-js",
+     "command": "vp run --workspace-root test:js",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-build-native",
+     "command": "vp run --workspace-root build:native",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-build-vite-plugin",
+     "command": "vp run --workspace-root build:vite-plugin",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-package-vscode-extension",
+     "command": "vp run --workspace-root package:vscode-extension",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-check-vscode-extension",
+     "command": "vp run --workspace-root check:vscode-extension",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c6-test-types-real-vite",
+     "command": "vp run --filter './npm/builder/vite' test:types:real-vite",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-test-js",
+     "command": "vp run --workspace-root test:js",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c2-build-native",
+     "command": "vp run --workspace-root build:native",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-build-vite-plugin",
+     "command": "vp run --workspace-root build:vite-plugin",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-package-vscode-extension",
+     "command": "vp run --workspace-root package:vscode-extension",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-check-vscode-extension",
+     "command": "vp run --workspace-root check:vscode-extension",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c6-test-types-real-vite",
+     "command": "vp run --filter './npm/builder/vite' test:types:real-vite",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "usekaneo/kaneo",
+   "commit": "e46680d28a00be1173922ad065ca69243e30ab31",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.1",
+    "16.4.3"
+   ],
+   "next_direct": [
+    "apps/site/package.json: 16.4.3"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-build",
+     "command": "vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.3"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "vm",
+     "case": "c2-test",
+     "command": "vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c3-test-integration",
+     "command": "vp run -r test:integration",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c4-typecheck",
+     "command": "vp run -r typecheck",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.3"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c5-build",
+     "command": "vp run --fail-if-no-match --filter \"./packages/*\" build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c1-build",
+     "command": "vp run -r build",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.3"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "cs",
+     "case": "c2-test",
+     "command": "vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c3-test-integration",
+     "command": "vp run -r test:integration",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c4-typecheck",
+     "command": "vp run -r typecheck",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.3"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "cs",
+     "case": "c5-build",
+     "command": "vp run --fail-if-no-match --filter \"./packages/*\" build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "x-ryoppippi/nishiki",
+   "commit": "2e64065565034176c920fa9c9d0386acab92d449",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.5"
+   ],
+   "next_direct": [
+    "examples/nextjs/package.json: 16.4.5"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-check",
+     "command": "check",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.5"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-test",
+     "command": "test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-bench",
+     "command": "bench",
+     "ran_next": true,
+     "next_versions": [
+      "16.4.5"
+     ],
+     "next_swc_binding_loaded": true
+    },
+    {
+     "machine": "gha",
+     "case": "c4-bench-compare",
+     "command": "bench:compare",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "xmlking/chakra",
+   "commit": "a8a5b438e7a5bb1ae71e579bbfeea65b1f24a728",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.4.6"
+   ],
+   "next_direct": [],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "vm",
+     "case": "c1-codegen",
+     "command": "vp run --filter './apps/*' --filter './packages/*' codegen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "vm",
+     "case": "c2-build",
+     "command": "vp check && vp test && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c1-codegen",
+     "command": "vp run --filter './apps/*' --filter './packages/*' codegen",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "vp check && vp test && vp run -r build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "yangshun/tilery",
+   "commit": "5407bea5938b3d19b33ed4715568d887cd03b0d0",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.3.8"
+   ],
+   "next_direct": [
+    "apps/docs/package.json: ^16.3.8"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "vp run --filter './packages/*' build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "vp run --filter @tilery/docs build",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.8"
+     ],
+     "next_swc_binding_loaded": true
+    }
+   ]
+  },
+  {
+   "repo": "yssf-c/glui",
+   "commit": "7ed03706079d846875ab9fbd5502f9f972f6a5fa",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "15.5.14"
+   ],
+   "next_direct": [
+    "web/package.json: ^15.3.1"
+   ],
+   "next_majors": [
+    "15"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-build",
+     "command": "vp run --filter './apps/*' build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-build",
+     "command": "vp run --filter @t3tools/marketing build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-build",
+     "command": "vp run --filter @t3tools/desktop --filter t3 build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-typecheck",
+     "command": "vp run -r --concurrency-limit 2 typecheck",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-test",
+     "command": "vp run -r test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-smoke-test",
+     "command": "vp run --filter @t3tools/desktop smoke-test",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  },
+  {
+   "repo": "zintljs/zintl",
+   "commit": "ee046d6b1fc8637fe0d7b0f49c2f31ff7f04e273",
+   "scan_status": "ok",
+   "next_lock_versions": [
+    "16.2.9",
+    "16.3.2"
+   ],
+   "next_direct": [
+    "examples/vinext-basic/package.json: catalog:"
+   ],
+   "next_majors": [
+    "16"
+   ],
+   "cases": [
+    {
+     "machine": "gha",
+     "case": "c1-verify",
+     "command": "vp run verify",
+     "ran_next": true,
+     "next_versions": [
+      "16.3.2"
+     ],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c2-browsers",
+     "command": "vp run browsers",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c3-build-examples",
+     "command": "vp run build:examples",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c4-build",
+     "command": "vp run build",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c5-smoke",
+     "command": "vp run smoke",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    },
+    {
+     "machine": "gha",
+     "case": "c6-test-contracts",
+     "command": "vpr test:contracts",
+     "ran_next": false,
+     "next_versions": [],
+     "next_swc_binding_loaded": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+$VM_HOME/exp/r2/noexec tmpfs rw,noexec,relatime,size=65536k,inode64
+== TMPDIR=$VM_HOME/exp/r2/noexec
+[untracked true] rc=0 0.00s :: |
+[untracked node] rc=0 0.02s :: node ok|
+[main true] rc=0 0.01s :: ERROR: ld.so: object '$VM_HOME/exp/r2/noexec/vp_run-501/fspy_preload_7c29625f8b1ab213f95bac86c30271a9.dylib' from LD_PRELOAD cannot be preloaded (failed to map segment from shared object): ignored.||fspy: 2 accesses. status: exit status: 0|
+[main node] rc=0 0.02s :: ERROR: ld.so: object '$VM_HOME/exp/r2/noexec/vp_run-501/fspy_preload_7c29625f8b1ab213f95bac86c30271a9.dylib' from LD_PRELOAD cannot be preloaded (failed to map segment from shared object): ignored.|node ok||fspy: 2 accesses. status: exit status: 0|
+[new2 true] rc=1 0.01s :: Error: underlying os error: Permission denied (os error 13)|
+[new2 node] rc=1 0.00s :: Error: underlying os error: Permission denied (os error 13)|
+total 580
+drwx------ 2 user user     80 Dec 13 00:48 .
+drwxrwxrwt 3 root   root       60 Dec 13 00:48 ..
+-rwxr-xr-x 1 user user 124792 Dec 13 00:48 fspy_preload_23470494bbe3c1b20040995596904b3c
+-rw------- 1 user user 464320 Dec 13 00:48 fspy_preload_7c29625f8b1ab213f95bac86c30271a9.dylib
+== TMPDIR=$VM_HOME/exp/r2/tmp/vm-gateA/a12
+[untracked true] rc=0 0.00s :: |
+[untracked node] rc=0 0.02s :: node ok|
+[main true] rc=0 0.01s :: |fspy: 2 accesses. status: exit status: 0|
+[main node] rc=0 0.02s :: node ok||fspy: 20 accesses. status: exit status: 0|
+[new2 true] rc=0 0.01s :: |fspy: 5 accesses. status: exit status: 0|
+[new2 node] rc=0 0.02s :: node ok||fspy: 30 accesses. status: exit status: 0|
+total 588
+drwx------ 2 user user   4096 Dec 13 00:48 .
+drwxrwxr-x 3 user user   4096 Dec 13 00:48 ..
+-rwxr-xr-x 1 user user 124792 Dec 13 00:48 fspy_preload_23470494bbe3c1b20040995596904b3c
+-rw------- 1 user user 464320 Dec 13 00:48 fspy_preload_7c29625f8b1ab213f95bac86c30271a9.dylib
+unmounted

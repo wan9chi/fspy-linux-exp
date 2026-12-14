@@ -1,0 +1,6 @@
+jest16 untracked: runs=3 ok=3 sigsegv=0 other=0 plugin-not-applied=0
+jest16 new1: runs=3 ok=0 sigsegv=3 other=0 plugin-not-applied=0
+jest16 new2: runs=20 ok=20 sigsegv=0 other=0 plugin-not-applied=0
+jest15 untracked: runs=3 ok=3 sigsegv=0 other=0 plugin-not-applied=0
+jest15 new1: runs=3 ok=0 sigsegv=3 other=0 plugin-not-applied=0
+jest15 new2: runs=20 ok=20 sigsegv=0 other=0 plugin-not-applied=0

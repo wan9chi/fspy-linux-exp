@@ -1,0 +1,6 @@
+[chrome][new2] run 1: CONTENT <html><head></head><body><p>file-page</p><script>doc|PROCS browser:same-userns:filters=1 gpu-process:same-userns:|fspy: 3017 accesses. status: exit status: 0|
+[chrome-headless-shell][new2] run 1: CONTENT <html><head></head><body><p>file-page</p><script>doc|PROCS browser:same-userns:filters=1 gpu-process:same-userns:|fspy: 1493 accesses. status: exit status: 0|
+[chrome][new2] run 2: CONTENT <html><head></head><body><p>file-page</p><script>doc|PROCS browser:same-userns:filters=1 gpu-process:same-userns:|fspy: 3020 accesses. status: exit status: 0|
+[chrome-headless-shell][new2] run 2: CONTENT <html><head></head><body><p>file-page</p><script>doc|PROCS browser:same-userns:filters=1 gpu-process:same-userns:|fspy: 1490 accesses. status: exit status: 0|
+[chrome][new2] run 3: CONTENT <html><head></head><body><p>file-page</p><script>doc|PROCS browser:same-userns:filters=1 gpu-process:same-userns:|fspy: 3031 accesses. status: exit status: 0|
+[chrome-headless-shell][new2] run 3: CONTENT <html><head></head><body><p>file-page</p><script>doc|PROCS browser:same-userns:filters=1 gpu-process:same-userns:|fspy: 1490 accesses. status: exit status: 0|

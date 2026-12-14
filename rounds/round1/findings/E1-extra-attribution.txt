@@ -1,0 +1,38 @@
+E1 — what EXTRA is made of (VM, aarch64): accesses the main backend fails to record
+
+EXTRA = path-level rows that both new runs recorded and main didn't. Across the soak, new records roughly
+1.3× main's rows (VM interim totals: n_new1 3.87M vs n_main 2.94M over 198 cases).
+
+Attribution sample: brandhaug/b2b-saas-starter (pnpm, TypeScript monorepo) c2-lint, c1-typecheck, c4-build.
+Fresh new1 + main runs in lane t1, plus an strace of an untracked run
+(trace=%file,%stat,%process,readlink,readlinkat,getdents64); each EXTRA path attributed to the program and syscall
+that touched it (~/exp/triage/extra/extra-attr.py, extra-results.py, proc-coverage.py).
+
+  case          EXTRA paths  attributed  by syscall                     by program
+  c2-lint            39184       39183   statx 37655, readlinkat 1481   tsrs 19575, node 19570
+  c1-typecheck       21514       21465   statx 19966, readlinkat 1453   tsrs 21419
+  c4-build           20458       18362   statx 17828, readlinkat 487    tsrs 9529, node 8795
+  (`tsrs` is the repo's native TypeScript checker, @tsrs/linux-arm64-gnu, a dynamically linked glibc binary.)
+
+Outcome of the syscalls behind EXTRA paths: 72–79% failed lookups (ENOENT/ENOTDIR — module-resolution and
+config-file probes such as `<lane>/tsconfig.json`, `~/exp/jsconfig.json`), the rest succeeded (existence checks
+on files and dirs that were never opened).
+
+Why main lacks them — coverage per program (paths only that program touched in the strace run):
+  c1-typecheck  tsrs  29964 paths: main recorded  7973 (27%), new 29392 (98%)
+                node   2685 paths: main 2679, new 2682
+  c2-lint       node  27557 paths: main 11850 (43%), new 27539
+                tsrs  26040 paths: main  6307 (24%), new 25882
+  Main loses most accesses of heavily multithreaded processes (tsrs; the node process running the linter);
+  single-threaded node is covered by both. Under main, tsrs's threads still call plain statx (233,798 statx,
+  no ENOSYS fallback, strace of a main run), and main's interposer handles statx and syscall(SYS_statx) and
+  reports before calling through (fspy_preload_unix interceptions/stat.rs, linux_syscall.rs). A direct test
+  (single-threaded Node fs.statSync/existsSync and Rust std::fs::metadata on existing and missing paths)
+  shows main recording all of them. So the loss is inside main's capture of concurrent calls; its root cause
+  wasn't pursued (main's behaviour, out of scope). Other EXTRA: glibc-internal opens main can't interpose
+  (sed's gconv cache, ld.so.cache), readlink/readlinkat (main doesn't intercept readlink).
+  Paths in the strace run that new lacked (572 tsrs / 3 node in c1) were absent from main too: run-to-run
+  variation between the strace run and the traced runs, not misses.
+
+Conclusion: EXTRA is new recording real accesses that main misses (concurrency, uninterposable libc internals,
+readlink), plus failed lookups. Nothing in it points to wrong paths from new.

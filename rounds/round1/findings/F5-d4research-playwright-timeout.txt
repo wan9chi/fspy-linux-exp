@@ -1,0 +1,8 @@
+F5 — dimaggi-ai/d4research c3-test-ui-regressions FLAKY (VM, aarch64) → one Playwright wait timed out under load
+
+Case: `vp run --no-cache test:ui-regressions` (the repo's own Playwright regression runner, Chromium).
+new1 failed one case: "FAIL agent-monitor-settings: TimeoutError: locator.waitFor: Timeout 10000ms exceeded."
+("1 browser regression cases failed"). untracked, main, new2, untracked_r and new_r passed (walls 190–205 s for all six).
+The VM ran 3 soak lanes plus triage at the time (8 of 8 CPUs busy).
+
+Verdict: timing flake under load (1 of 3 new runs; reruns pass), same kind as F1; not attributed to the backend.

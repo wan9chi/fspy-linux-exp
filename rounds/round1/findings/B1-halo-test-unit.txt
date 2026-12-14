@@ -1,0 +1,33 @@
+B1 — halo-dev/halo c4-app-test-unit BREAK (VM, aarch64) → not a blocker: nondeterministic test suite
+
+Case: cwd ui, `vp run --no-cache app:test:unit` → `vp test --run && vp run --parallel --filter @halo-dev/* test:unit`
+(after the 5 package builds). The root vitest run uses only the HTML reporter (build/test-result), so a failure
+prints nothing but "HTML Report is generated".
+Repo ran under a fixer override (JDK 21 on PATH; the repo is a Gradle + JS monorepo).
+
+Soak (attempt 2): untracked 0 (66 s), new1 1 (30 s), main 1 (0.5 s), new2 0 (64 s), untracked_r 0 (59 s), new_r 1 (32 s)
+→ harness verdict BREAK (new failed twice, untracked passed twice).
+  new1/new_r signature: root `vp test --run` exits 1, the 4 package test tasks never start ("5/6 successful"),
+  one TimeoutNaNWarning on stderr (passing runs print three).
+  main: "Failed to spawn process: underlying os error: Invalid argument (os error 22)" — main backend can't
+  spawn here (all 5 halo cases are MAIN_FAIL); unrelated to the new backend.
+
+Triage (lane t1, CPUs 6-7, the same prepared checkout, alternating modes, vitest HTML report kept after each run;
+parser: ~/exp/triage/vitest-html-fails.py):
+  round 1 new1 rc=0 | untracked rc=1 — components Switch.spec.ts "expected 1 click, got 0" (another flaky test)
+  round 2 new1 rc=0 | untracked rc=0
+  round 3 new1 rc=0 | untracked rc=1 — the soak signature exactly: root suite 373/373 tests passed,
+                                       vitest unhandled error "requestAnimationFrame is not defined" → exit 1,
+                                       "5/6 successful", one TimeoutNaNWarning
+  Every root report (6 of 6) has 373 passed tests; the failure is an unhandled error from a component scheduling
+  requestAnimationFrame after the jsdom environment was torn down.
+
+Verdict: nondeterminism in halo's tests (jsdom rAF after teardown, plus a flaky Switch click test), reproduced
+without the tracker. New passed 3 of 3 in triage (4 of 6 overall with the soak); untracked failed 2 of 5 overall.
+Not caused by the new backend.
+
+Repro (VM):
+  cd ~/exp && EXP_RESULTS=~/exp/triage/halo/results python3 -I harness/lane.py prep --lane t1 halo-dev__halo
+  EXP_RESULTS=~/exp/triage/halo/results python3 -I harness/lane.py case --lane t1 --cpus 6-7 --modes untracked halo-dev__halo c4-app-test-unit
+  python3 -I ~/exp/triage/vitest-html-fails.py ~/exp/lanes/t1/work/halo-dev__halo/ui/build/test-result/html.meta.json.gz
+  (repeat; about 1 in 3 untracked runs fails)

@@ -1,0 +1,18 @@
+G6 — agritheory/stonecrop c5-lint MISS 1 (VM, aarch64) → nondeterminism: every run probes a different subset of
+`<component>.vue/package.json`
+
+Case: `vp run --log labeled -r lint`. MISS row: main `Read $REPO/nuxt/documentation/app/components/rail/ApprovalsPanel.vue/package.json`.
+The linter's resolver probes `<file>.vue/package.json` (a file treated as a directory, ENOTDIR) for some components.
+The set changes from run to run (names of the components probed this way, from the official runs):
+  main-only (vs new1 ∪ new2): ApprovalsPanel.vue
+  new1-only (vs main):        CollaborationPanel.vue
+  new2-only (vs main):        AttachmentsPanel.vue, BlockEditorTableDemo.vue
+  new1 Δ new2:                ABadgeOptionsDemo.vue, AttachmentsPanel.vue, BlockEditorTableDemo.vue, CollaborationPanel.vue
+Rows per run: main 18, new1 17, new2 19. All three runs record ApprovalsPanel.vue itself.
+Verdict: the probed subset depends on the run (parallel lint workers), not on the tracker. Not a tracker MISS.
+
+Second instance (VM, 02:00Z): webrune-tim/The-Autonomy-Protocol c6-build-storybook MISS 1 — main read
+`packages/storybook/src/stories/content/FourAgreements.stories.svelte.tsx/tsconfig.json`. Every run makes exactly one
+such probe (a tsconfig lookup under a virtual `.svelte.tsx` path), for a different story each time: main
+content/FourAgreements, new1 blocks/Header, new2 ui/ThemeToggle. Same mechanism: which file reaches the probe is
+decided per run.

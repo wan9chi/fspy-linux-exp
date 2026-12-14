@@ -1,0 +1,13 @@
+Verdict: nondeterminism, not MAPS growth caused by the new backend.
+
+M1  wobsoriano/trpc-nuxt c1-build-lib flagged MAPS on the VM: new1 peak 3136 mappings (1.10 GB tree RSS) vs untracked 1938; new2 1969, main 1990.
+
+Rerun in triage lane t1 (CPUs 6-7), modes untracked,new1,main,new2 repeated (peak_maps, peak tree RSS kB, wall s):
+  round 1: untracked (3166, 1069256, 3.6)  new1 (1937, 757044, 2.42)  main (3079, 1079404, 3.66)  new2 (3073, 1070756, 4.04)
+  round 2: untracked (1935, 791916, 2.38)  new1 (1973, 772412, 2.29)  main (1968, 752384, 2.87)  new2 (1961, 768640, 2.53)
+The build is bimodal (~1950 or ~3100 mappings in its node MainThread, with ~300 MB more RSS and ~1 s more wall in the high mode) in every mode, untracked included. The official new1 sample happened to land in the high mode.
+
+Repro (VM):
+  export EXP_RESULTS=~/exp/triage/maps/results
+  python3 -I ~/exp/harness/lane.py prep --lane t1 wobsoriano__trpc-nuxt
+  for i in 1 2 3; do python3 -I ~/exp/harness/lane.py case --lane t1 --cpus 6-7 --modes untracked,new1,main,new2 wobsoriano__trpc-nuxt c1-build-lib >/dev/null; python3 -I -c "import json,os;r=json.load(open(os.path.expanduser('~/exp/triage/maps/results/wobsoriano__trpc-nuxt/c1-build-lib/runs.json')));print({m:v.get('peak_maps') for m,v in r.items()})"; done

@@ -1,0 +1,18 @@
+F4 — tobynguyen-works/oxim c5-build FLAKY + MAIN_FAIL (VM, aarch64) → race between parallel package builds
+
+Case: `vp run --no-cache -r build` (each package's `vp pack`, then apps/playgrounds building against them; the output
+shows several packages' pack steps listed twice, i.e. they run from more than one task). untracked, new1, untracked_r,
+new_r pass; main and new2 fail:
+  main: ERR_MODULE_NOT_FOUND ".../apps/vite/node_modules/@oxim/core/dist/index.mjs" during a build
+  new2: [astro] Unable to load your Astro config — Failed to resolve entry for package "@oxim/astro"
+Both are a consumer reading a workspace package's dist/ while that package is being re-packed (dist cleaned and
+rewritten). Different package each time, under both backends.
+
+Verdict: race in the repo's build graph, not caused by the new backend (main fails the same way).
+
+Second instance (Actions, x86-64): All-Of-Us-Mods/Moondark c2-build BREAK — `vp run -r build` builds apps/dashboard twice
+at once (the root `bun run build:dashboard` → `bun run --cwd apps/dashboard build`, and the recursive
+`~/apps/dashboard$ vp build`). new1/new2/new_r failed with ENOENT writing
+`apps/dashboard/.svelte-kit/output/server/manifest-full.js` (SvelteKit's compile plugin; the other build had removed
+the output dir). On the VM the untracked run of this case failed on the same file (ERR_MODULE_NOT_FOUND
+`.svelte-kit/output/server/manifest-full.js`), so the race happens without fspy. Explained as a build race.

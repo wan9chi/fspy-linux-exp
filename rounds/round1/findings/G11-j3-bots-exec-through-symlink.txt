@@ -1,0 +1,14 @@
+G11 — JPSAUD501/j3-bots c5-scripted MISS 12 (Actions) → symlink target that offline analysis can't see
+
+MISS: Read /usr/bin/{busctl,cat,fc-match,git,groups,gzip,hostnamectl,locale,printenv,systemd-inhibit,tar,tr}.
+The test mirrors /usr/bin into a temp dir ($TMP/j3-team-<random>/commands/, 2830 entries, Read + Write each in every
+mode) and runs a scripted bot with that dir first on PATH. Every mode recorded commands/<name> for all 2830 names. main
+also recorded the 12 programs the bot ran at their real /usr/bin paths. new recorded 29 /usr/bin paths, main 43;
+non-existent lookups (/usr/bin/zed, ...) appear in both.
+Mechanism, checked on the codespace with a symlink in a PATH dir:
+  ln -s /usr/bin/hostname $d/commands/hostname; PATH=$d/commands:$PATH hostname
+  main: Read $d/commands/hostname, Read /usr/bin/hostname
+  new:  Read $d/commands/hostname
+new records an exec path as the program spelled it (known, §8). main also reports the resolved executable. The
+symlink-target bucket would match these if the symlinks still existed at analysis time, but the test deletes its temp
+dir. Not a lost access.

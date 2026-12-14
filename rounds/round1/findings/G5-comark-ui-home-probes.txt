@@ -1,0 +1,19 @@
+G5 — onmax/comark-ui c1-packages-build MISS 5 (VM, aarch64) → nondeterminism: the program makes these probes in some runs only, with or without a tracker
+
+Case: `vp run --no-cache` over the packages' tsdown builds.
+MISS rows (soak): main `Read /home/chwan/{@comark/html,comark,react,svelte,vue}/package.json` (5 rows). Neither new run has them.
+`/home/chwan` is not a real directory: it is the VM home path cut short by the program. Every probe fails (ENOENT).
+Both backends record the sibling directory probes `/home/chwan/<pkg>` in the soak (15 rows per new run, 20 in main).
+
+Triage (lane t1, CPUs 6-7, ~/exp/triage/comark-run.sh): 3 rounds. Each round is one untracked run under strace
+(trace=%file,%stat), then one case run with modes new1, main, new2. Count of `/home/chwan/*/package.json` probes:
+  round 1: untracked 0 | new1 0 | main 0 | new2 0
+  round 2: untracked 5 | new1 0 | main 0 | new2 0
+  round 3: untracked 0 | new1 0 | main 0 | new2 0
+In round 2 the untracked strace has exactly the 5 soak rows, as
+`statx(AT_FDCWD, "/home/chwan/<pkg>/package.json", AT_STATX_SYNC_AS_STAT, STATX_ALL) = -1 ENOENT` from the `tsdown` node
+process with cwd packages/carousel.
+Verdict: the probes depend on run order or timing inside the program, not on the tracker: untracked runs make them in
+some rounds and not in others, and main skipped them in the triage rounds. Not a tracker MISS.
+Repro: EXP_RESULTS=~/exp/triage/comark/results harness/lane.py prep --lane t1 onmax__comark-ui; ~/exp/triage/comark-run.sh
+       (straces kept as ~/exp/triage/comark/u{1,2,3}.strace.gz)

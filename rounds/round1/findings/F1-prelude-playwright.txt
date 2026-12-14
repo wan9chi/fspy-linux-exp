@@ -1,0 +1,15 @@
+F1 — zyyyyynnn/Prelude c3-test-smoke FLAKY (VM, aarch64)
+
+Case: cwd frontend, `vp run --no-cache test:smoke` → `playwright test --grep @smoke --workers=1`.
+Soak result: new1 failed 1 of 44 tests (Playwright `expect(locator).toBeVisible()` 5 s timeout);
+new2, new_r, untracked, untracked_r and main all passed → harness verdict FLAKY.
+
+Triage (lane t1, CPUs 6-7, same clone): 3 rounds of new1 then untracked.
+  round 1 new1: 44 passed (2.1m)  untracked: 44 passed (1.8m)
+  round 2 new1: 44 passed (1.6m)  untracked: 44 passed (1.9m)
+  round 3 new1: 44 passed (1.9m)  untracked: 44 passed (1.7m)
+
+Verdict: nondeterminism (a UI wait under machine load, 3 lanes + P4 running at the time),
+not caused by the new backend. The other 5 new runs of this case (new2, new_r, 3 triage rounds) all passed.
+Repro: harness/lane.py prep --lane t1 zyyyyynnn__Prelude; then
+       harness/lane.py case --lane t1 --cpus 6-7 --modes new1,untracked zyyyyynnn__Prelude c3-test-smoke

@@ -1,0 +1,164 @@
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import path from "node:path";
+host: Linux 7.0.0-48-generic aarch64; node v24.21.0
+=== untracked
+  exe(csleep)=$VM_HOME/exp/r2/vm-gateA/a6/csleep
+  exe(sleep)=/usr/lib/cargo/bin/coreutils/sleep
+  comm(csleep)=csleep stat2=(csleep) ps=csleep
+  comm(sleep)=sleep ps=sleep
+  pgrep -x csleep: found
+  pgrep -x sleep: found
+  pidof csleep: found
+  pidof $VM_HOME/exp/r2/vm-gateA/a6/csleep: found
+  pidof /usr/bin/sleep: found
+  killall -0 csleep: match
+  killall -0 $VM_HOME/exp/r2/vm-gateA/a6/csleep: match
+  killall -0 sleep: match
+  palot scan csleep: found
+  palot scan sleep: found
+  process.title cmdline: "my-title"
+  FSPY_LAUNCH in sibling environ: 0
+  exec /proc/<sibling>/exe 0.01: rc=0
+  ps-list 9: found the started process by name 
+=== main
+  exe(csleep)=$VM_HOME/exp/r2/vm-gateA/a6/csleep
+  exe(sleep)=/usr/lib/cargo/bin/coreutils/sleep
+  comm(csleep)=csleep stat2=(csleep) ps=csleep
+  comm(sleep)=sleep ps=sleep
+  pgrep -x csleep: found
+  pgrep -x sleep: found
+  pidof csleep: found
+  pidof $VM_HOME/exp/r2/vm-gateA/a6/csleep: found
+  pidof /usr/bin/sleep: found
+  killall -0 csleep: match
+  killall -0 $VM_HOME/exp/r2/vm-gateA/a6/csleep: match
+  killall -0 sleep: match
+  palot scan csleep: found
+  palot scan sleep: found
+  process.title cmdline: "my-title"
+  FSPY_LAUNCH in sibling environ: 0
+  exec /proc/<sibling>/exe 0.01: rc=0
+  
+  fspy: 527 accesses. status: exit status: 0
+  ps-list 9: found the started process by name  
+  untracked observer: exe=$VM_HOME/exp/r2/vm-gateA/a6/csleep comm=csleep cmdline=$VM_HOME/exp/r2/vm-gateA/a6/csleep 3  pgrep-x=found pidof-path=found
+=== new1
+  exe(csleep)=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_d4496e7e6e459a9472a96582a932c9d6
+  exe(sleep)=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_d4496e7e6e459a9472a96582a932c9d6
+  comm(csleep)=fspy_preload_d4 stat2=(fspy_preload_d4) ps=fspy_preload_d4
+  comm(sleep)=fspy_preload_d4 ps=fspy_preload_d4
+  pgrep -x csleep: missing
+  pgrep -x sleep: missing
+  pidof csleep: found
+  pidof $VM_HOME/exp/r2/vm-gateA/a6/csleep: found
+  pidof /usr/bin/sleep: found
+  killall -0 csleep: csleep: no process found
+  no-match
+  killall -0 $VM_HOME/exp/r2/vm-gateA/a6/csleep: $VM_HOME/exp/r2/vm-gateA/a6/csleep: no process found
+  no-match
+  killall -0 sleep: match
+  palot scan csleep: not found (hits: none)
+  palot scan sleep: not found (hits: 1735086)
+  process.title cmdline: "$VM_HOME/node-v24.21.0-linux-arm64/bin/node -e process.title = \"my-title\"; process.stdout.write(\"ready\\n\"); process.stdin.resume()"
+  FSPY_LAUNCH in sibling environ: 1
+  exec /proc/<sibling>/exe 0.01: panicked at crates/fspy_elf_loader/src/mapping.rs:63:10: cannot reserve fixed ELF address range: Error(17) rc=101
+  
+  fspy: 1294 accesses. status: exit status: 0
+  ps-list 9: not found by name: fspy_preload_d4496e7e6e459a9472a96582a932c9d6 path=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_d4496e7e6e459a9472a96582a932c9d6  
+  untracked observer: exe=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_d4496e7e6e459a9472a96582a932c9d6 comm=fspy_preload_d4 cmdline=$VM_HOME/exp/r2/vm-gateA/a6/csleep 3  pgrep-x=missing pidof-path=found
+=== pr13
+  exe(csleep)=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_96babd1f4468afc80f5b27bd768ba000
+  exe(sleep)=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_96babd1f4468afc80f5b27bd768ba000
+  comm(csleep)=fspy_preload_96 stat2=(fspy_preload_96) ps=fspy_preload_96
+  comm(sleep)=fspy_preload_96 ps=fspy_preload_96
+  pgrep -x csleep: missing
+  pgrep -x sleep: missing
+  pidof csleep: found
+  pidof $VM_HOME/exp/r2/vm-gateA/a6/csleep: found
+  pidof /usr/bin/sleep: found
+  killall -0 csleep: csleep: no process found
+  no-match
+  killall -0 $VM_HOME/exp/r2/vm-gateA/a6/csleep: $VM_HOME/exp/r2/vm-gateA/a6/csleep: no process found
+  no-match
+  killall -0 sleep: match
+  palot scan csleep: not found (hits: none)
+  palot scan sleep: not found (hits: 1735438)
+  process.title cmdline: "$VM_HOME/node-v24.21.0-linux-arm64/bin/node -e process.title = \"my-title\"; process.stdout.write(\"ready\\n\"); process.stdin.resume()"
+  FSPY_LAUNCH in sibling environ: 1
+  exec /proc/<sibling>/exe 0.01: panicked at crates/fspy_elf_loader/src/mapping.rs:63:10: cannot reserve fixed ELF address range: Error(17) rc=101
+  
+  fspy: 1294 accesses. status: exit status: 0
+  ps-list 9: not found by name: fspy_preload_96babd1f4468afc80f5b27bd768ba000 path=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_96babd1f4468afc80f5b27bd768ba000  
+  untracked observer: exe=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_96babd1f4468afc80f5b27bd768ba000 comm=fspy_preload_96 cmdline=$VM_HOME/exp/r2/vm-gateA/a6/csleep 3  pgrep-x=missing pidof-path=found
+=== pr14
+  exe(csleep)=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_a960b2bdbb3e41ed9e0c9908f27ac6fa
+  exe(sleep)=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_a960b2bdbb3e41ed9e0c9908f27ac6fa
+  comm(csleep)=csleep stat2=(csleep) ps=csleep
+  comm(sleep)=sleep ps=sleep
+  pgrep -x csleep: found
+  pgrep -x sleep: found
+  pidof csleep: found
+  pidof $VM_HOME/exp/r2/vm-gateA/a6/csleep: found
+  pidof /usr/bin/sleep: found
+  killall -0 csleep: match
+  killall -0 $VM_HOME/exp/r2/vm-gateA/a6/csleep: $VM_HOME/exp/r2/vm-gateA/a6/csleep: no process found
+  no-match
+  killall -0 sleep: match
+  palot scan csleep: not found (hits: none)
+  palot scan sleep: not found (hits: 1735438)
+  process.title cmdline: "$VM_HOME/node-v24.21.0-linux-arm64/bin/node -e process.title = \"my-title\"; process.stdout.write(\"ready\\n\"); process.stdin.resume()"
+  FSPY_LAUNCH in sibling environ: 1
+  exec /proc/<sibling>/exe 0.01: panicked at crates/fspy_elf_loader/src/mapping.rs:63:10: cannot reserve fixed ELF address range: Error(17) rc=101
+  
+  fspy: 1294 accesses. status: exit status: 0
+  ps-list 9: not found by name: fspy_preload_a960b2bdbb3e41ed9e0c9908f27ac6fa path=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_a960b2bdbb3e41ed9e0c9908f27ac6fa  
+  untracked observer: exe=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_a960b2bdbb3e41ed9e0c9908f27ac6fa comm=csleep cmdline=$VM_HOME/exp/r2/vm-gateA/a6/csleep 3  pgrep-x=found pidof-path=found
+=== pr15
+  exe(csleep)=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_26805aa270784c5a54d32ee2314b17cf
+  exe(sleep)=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_26805aa270784c5a54d32ee2314b17cf
+  comm(csleep)=csleep stat2=(csleep) ps=csleep
+  comm(sleep)=sleep ps=sleep
+  pgrep -x csleep: found
+  pgrep -x sleep: found
+  pidof csleep: found
+  pidof $VM_HOME/exp/r2/vm-gateA/a6/csleep: found
+  pidof /usr/bin/sleep: found
+  killall -0 csleep: match
+  killall -0 $VM_HOME/exp/r2/vm-gateA/a6/csleep: $VM_HOME/exp/r2/vm-gateA/a6/csleep: no process found
+  no-match
+  killall -0 sleep: match
+  palot scan csleep: not found (hits: none)
+  palot scan sleep: not found (hits: 1735749)
+  process.title cmdline: "my-title"
+  FSPY_LAUNCH in sibling environ: 0
+  exec /proc/<sibling>/exe 0.01: panicked at crates/fspy_elf_loader/src/mapping.rs:63:10: cannot reserve fixed ELF address range: Error(17) rc=101
+  
+  fspy: 1294 accesses. status: exit status: 0
+  ps-list 9: not found by name: fspy_preload_26805aa270784c5a54d32ee2314b17cf path=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_26805aa270784c5a54d32ee2314b17cf  
+  untracked observer: exe=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_26805aa270784c5a54d32ee2314b17cf comm=csleep cmdline=$VM_HOME/exp/r2/vm-gateA/a6/csleep 3  pgrep-x=found pidof-path=found
+=== new2
+  exe(csleep)=$VM_HOME/exp/r2/vm-gateA/a6/csleep
+  exe(sleep)=/usr/lib/cargo/bin/coreutils/sleep
+  comm(csleep)=csleep stat2=(csleep) ps=csleep
+  comm(sleep)=sleep ps=sleep
+  pgrep -x csleep: found
+  pgrep -x sleep: found
+  pidof csleep: found
+  pidof $VM_HOME/exp/r2/vm-gateA/a6/csleep: found
+  pidof /usr/bin/sleep: found
+  killall -0 csleep: match
+  killall -0 $VM_HOME/exp/r2/vm-gateA/a6/csleep: match
+  killall -0 sleep: match
+  palot scan csleep: found
+  palot scan sleep: found
+  process.title cmdline: "my-title"
+  FSPY_LAUNCH in sibling environ: 0
+  exec /proc/<sibling>/exe 0.01: rc=0
+  
+  fspy: 1303 accesses. status: exit status: 0
+  ps-list 9: found the started process by name  
+  untracked observer: exe=$VM_HOME/exp/r2/tmp/vm-gateA/a6/vp_run-501/fspy_preload_23470494bbe3c1b20040995596904b3c comm=csleep cmdline=$VM_HOME/exp/r2/vm-gateA/a6/csleep 3  pgrep-x=found pidof-path=found
+main untracked observer: killall -0 /path: match | palot: found
+new2 untracked observer: killall -0 /path: $VM_HOME/exp/r2/vm-gateA/a6/csleep: no process found
+no-match | palot: not found (hits: none)

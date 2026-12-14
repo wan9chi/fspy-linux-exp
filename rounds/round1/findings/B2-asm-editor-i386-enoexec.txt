@@ -1,0 +1,38 @@
+B2 — Specy/asm-editor c5-asm-editor-runtime-test-nativ BREAK (codespace, x86-64) → BLOCKER per criterion 1:
+32-bit (i386) executables cannot be executed under the new backend (ENOEXEC). Not a regression against main: main kills
+them with SIGSYS.
+
+Case: `vp run --no-cache @asm-editor/runtime#test:native` at Specy/asm-editor 8c8f649b9157736673487cf551aae9a507bcbb9b.
+The task (packages/runtime/scripts/test-native.mjs) compiles a C runtime for x86_64, i386 and "uchar" targets, runs the
+resulting static binaries from node, and compares their output.
+Soak results: untracked rc 0 (42 s), untracked_r rc 0; new1 rc 2, new2 rc 2, new_r rc 2 (all ~34 s); main rc 1.
+- new: node crashes with `ENOENT: open '<tmp>/runs/343/Vj\xefL$\x04…\x04\b…'`. The file name is i386 machine code.
+- main: every i386 test fails with "exit status: expected 0, got 128" and empty stdout (the minimal repro below shows
+  main kills i386 binaries with SIGSYS).
+
+Mechanism (verified with a hand-built static i386 ELF that does open(O_CREAT)+write+exit via int 0x80):
+- new rejects every exec of a non-native ELF with ENOEXEC: `fspy_elf_loader::is_native_executable` accepts only
+  little-endian ELF64 of the host machine (crates/fspy/src/linux/mod.rs:76-77 for the root exec,
+  crates/fspy_preload_linux/src/exec.rs:124-125 for execs inside a traced process). There is no untracked fallback.
+- libuv's spawn uses execvp; glibc execvp answers ENOEXEC by running the file as a `/bin/sh` script. The shell parses the
+  ELF bytes (shown by the node repro below). A redirection byte in them most likely created the file named by ELF bytes
+  in runs/343/ that test-native.mjs then fails to open (not traced byte by byte).
+
+Repro (any x86-64 Linux; no 32-bit toolchain needed; fspy-cli built from NEW and from main):
+  python3 -I B2-mk-i386.py a32 && chmod +x a32          # static i386 ELF: open("i386-out.txt", O_CREAT)+write+exit
+  ./a32                                                  # prints "done", creates i386-out.txt
+  fspy-cli-new  -o new.csv  ./a32                        # Error: Exec format error (os error 8)
+  fspy-cli-new  -o new.csv  /bin/sh -c './a32; echo $?'  # "/bin/sh: 1: ./a32: Exec format error", 126
+  fspy-cli-new  -o new.csv  node -e 'console.log(require("child_process").spawnSync("./a32").stderr+"")'
+                                                         # "./a32: 1: ELF…: not found / Syntax error": sh runs the ELF
+  fspy-cli-main -o main.csv /bin/sh -c './a32; echo $?'  # "Bad system call (core dumped)", 159
+  (scripts: B2-i386-run.sh, B2-i386-run2.sh; codespace kernel 6.8.0-1070-azure, Ubuntu 24.04)
+
+Related observation (synthetic, no real repo hit it): a 64-bit process that makes i386-ABI syscalls with `int 0x80`
+is not traced under new. The filter returns SECCOMP_RET_ALLOW for any non-native arch (`filter.jf(native, allow)` in
+crates/fspy_elf_loader/src/sigsys/filter.rs). Repro: `ELF64=1 python3 -I B2-mk-i386.py a64int80 int80-out.txt`;
+`fspy-cli-new -o x.csv ./a64int80` creates int80-out.txt, and the CSV has no row for it (only the exec Read).
+main kills the same process with SIGSYS.
+
+Scope: x86-64 hosts with IA-32 emulation. On aarch64 the same check would reject AArch32 binaries on CPUs that run
+them; the VM's CPU (Apple silicon) has no AArch32, so it was not tested.

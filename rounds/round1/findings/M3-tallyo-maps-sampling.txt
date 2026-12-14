@@ -1,0 +1,15 @@
+M3 — alexgaudon/tallyo c2-check-types MAPS (VM, aarch64) → sampling noise
+
+Case: `vp run -w check-types` (~3 s). Soak peak mappings: untracked 130, new1 197, main 488, new2 808
+(threshold 130 × 1.5 + 200 = 395).
+Triage (lanes t1, CPUs 6-7, ~/exp/triage/vm-th-run.sh), 3 rounds of untracked, new1, main, new2:
+  round 1: untracked 684 | new1 265 | main 472 | new2 527
+  round 2: untracked 458 | new1 207 | main 267 | new2 544
+  round 3: untracked 196 | new1 211 | main 266 | new2 451
+Untracked ranges 196–684, new 207–544, main 266–472; the highest reading is untracked's. The peak depends on when the
+sampler catches the short-lived processes. Not a mapping leak.
+
+Second instance (VM, 02:10Z): Thisisjuke/skills-benchmark c4-instructions MAPS — a 0.22–0.27 s run with 2 samples per
+mode. Untracked's samples saw only `timeout` (42 maps, 1 process) and main's only `fspy-cli-main` (44, 3 processes):
+both ended before vp's node started. new1/new2 samples landed on vp's node main thread (273 maps, 5 processes),
+the normal count for a node process. Peak-map sampling artefact, not growth.

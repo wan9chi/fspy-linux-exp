@@ -1,0 +1,18 @@
+B5 — A Landlock exec restriction denies every exec under new (EACCES)
+
+Real case: Lingwcy/eta c4-eta-bot-test and c5-eta-bot-verify-package (Actions, x86-64, commit df04cf0b6135). The bot's
+sandbox (packages/core/src/platform/sandbox/linux-launcher.c) creates a Landlock ruleset handling FS_EXECUTE/READ_FILE/
+READ_DIR (+ write rights), allows them beneath the workspace and system dirs, sets NO_NEW_PRIVS, restricts itself and
+execv()s the command. untracked 2/2 and main 1/1 pass; under new every sandboxed exec fails: "沙盒执行进程已退出 (1)：
+execv: Permission denied" (sandboxed process exited (1): execv: Permission denied) — c4: 133 failed tests, walls ~600 s
+vs ~175 s; c5: assertion error, 3/3 new runs.
+
+Mechanism: under new an exec runs fspy's launcher file (/tmp/vp_run-<uid>/fspy_preload_<hash>) in place of the program
+(same design point as B4). Landlock checks FS_EXECUTE on the file actually executed, the launcher in /tmp, which the
+sandbox does not allow → EACCES. Under main the real program is executed; the preload library can't be read inside the
+sandbox, so ld.so prints a warning and the program runs untracked.
+
+Repro (codespace x86-64, kernel 6.8; findings/B5-landlock-exec.c, `gcc -O2 -o landlock-exec B5-landlock-exec.c`):
+  ./landlock-exec /usr:/lib:/lib64:/etc -- /usr/bin/echo hello                         → hello
+  fspy-cli-new  -o /dev/null ./landlock-exec /usr:/lib:/lib64:/etc -- /usr/bin/echo hello → execv: Permission denied
+  fspy-cli-main -o /dev/null ./landlock-exec /usr:/lib:/lib64:/etc -- /usr/bin/echo hello → ld.so: ... cannot be preloaded: ignored. / hello

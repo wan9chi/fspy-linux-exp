@@ -1,0 +1,480 @@
+    Finished `test` profile [unoptimized] target(s) in 0.06s
+warning: the following packages contain code that will be rejected by a future version of Rust: memchr v2.8.0
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running unittests src/lib.rs ($VM_HOME/e2e-target/debug/build/fspy/6fa874e395310851/out/fspy-6fa874e395310851)
+
+running 3 tests
+test command::tests::env_names_follow_platform_rules ... ok
+test ipc::tests::finish_decodes_reported_loss ... ok
+test ipc::tests::finish_decodes_unsupported_process_architecture ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/altstack.rs ($VM_HOME/e2e-target/debug/build/fspy/c6e7cb68e2fac2bd/out/altstack-c6e7cb68e2fac2bd)
+
+running 3 tests
+test trap_after_registering_huge_alternate_stack ... ok
+test register_from_handler_on_autodisarm_stack ... ok
+test trap_after_unmapping_alternate_stack ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/exec_empty_path.rs ($VM_HOME/e2e-target/debug/build/fspy/3671ef61b3ef90c5/out/exec_empty_path-3671ef61b3ef90c5)
+
+running 1 test
+test exec_empty_path_fails_like_untraced ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/execl_many_args.rs ($VM_HOME/e2e-target/debug/build/fspy/2c002e0d3aac1457/out/execl_many_args-2c002e0d3aac1457)
+
+running 1 test
+test execl_with_many_arguments ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/invalid_dirfd.rs ($VM_HOME/e2e-target/debug/build/fspy/99ce5d23f3f22f27/out/invalid_dirfd-99ce5d23f3f22f27)
+
+running 3 tests
+test empty_path_at_invalid_dirfd ... ok
+test relative_path_at_invalid_dirfd ... ok
+test absolute_path_at_invalid_dirfd ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/nested.rs ($VM_HOME/e2e-target/debug/build/fspy/69840cafa37f9a8e/out/nested-69840cafa37f9a8e)
+
+running 1 test
+test nested_spawn_returns_already_traced_and_plain_spawn_is_tracked_by_outer ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/node_fs.rs ($VM_HOME/e2e-target/debug/build/fspy/cb4c0bc56c9ed4f2/out/node_fs-cb4c0bc56c9ed4f2)
+
+running 27 tests
+test create_read_stream_bun ... ok
+test create_read_stream_node ... ok
+test create_write_stream_node ... ok
+test create_write_stream_bun ... ok
+test exist_sync_bun ... ok
+test read_dir_sync_bun ... ok
+test exist_sync_node ... ok
+test read_sync_bun ... ok
+test read_dir_sync_node ... ok
+test create_read_stream_deno ... ok
+test create_write_stream_deno ... ok
+test read_sync_node ... ok
+test exist_sync_deno ... ok
+test stat_sync_bun ... ok
+test stat_sync_node ... ok
+test read_dir_sync_deno ... ok
+test subprocess_bun ... ok
+test symlink_junction_sync_bun ... ok
+test read_sync_deno ... ok
+test subprocess_node ... ok
+test symlink_junction_sync_node ... ok
+test write_sync_bun ... ok
+test stat_sync_deno ... ok
+test write_sync_node ... ok
+test subprocess_deno ... ok
+test symlink_junction_sync_deno ... ok
+test write_sync_deno ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests/node_sea.rs ($VM_HOME/e2e-target/debug/build/fspy/9d06ea8ecbd7a88a/out/node_sea-9d06ea8ecbd7a88a)
+
+running 1 test
+test node_sea ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.21s
+
+     Running tests/own_seccomp.rs ($VM_HOME/e2e-target/debug/build/fspy/40cc3b3043131efa/out/own_seccomp-40cc3b3043131efa)
+
+running 2 tests
+test path_handled_by_own_filter_is_recorded ... ok
+test tracker_syscall_trapped_after_exec ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/oxlint.rs ($VM_HOME/e2e-target/debug/build/fspy/3f0b1a4874e29f5e/out/oxlint-3f0b1a4874e29f5e)
+
+running 3 tests
+No files found to lint. Please check your paths and ignore patterns.
+Finished in 4ms on 0 files with 96 rules using 8 threads.
+Found 0 warnings and 0 errors.
+Finished in 3ms on 1 file with 96 rules using 8 threads.
+Found 0 warnings and 0 errors.
+Finished in 4ms on 1 file with 96 rules using 8 threads.
+test oxlint_reads_js_file ... ok
+test oxlint_reads_directory ... ok
+Found 0 warnings and 0 errors.
+Finished in 63ms on 1 file with 111 rules using 8 threads.
+test oxlint_type_aware ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/proc_identity.rs ($VM_HOME/e2e-target/debug/build/fspy/e45a68d2cffb0385/out/proc_identity-e45a68d2cffb0385)
+
+running 7 tests
+test programs_run_where_renaming_traps ... ok
+test proc_records_describe_the_program ... ok
+test programs_run_where_proc_records_cannot_change ... ok
+test untracked_observers_see_the_name ... ok
+test exec_name_reaches_the_program ... ok
+test exe_links_name_programs_to_tracked_observers ... ok
+test tracked_processes_are_named_after_what_they_exec ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/proc_self_exe.rs ($VM_HOME/e2e-target/debug/build/fspy/b0b9bd9636721941/out/proc_self_exe-b0b9bd9636721941)
+
+running 6 tests
+test path_open_of_exe_link_records_a_read ... ok
+test exe_link_names_the_program_without_descriptors ... ok
+test exe_link_needs_procfs ... ok
+test exe_link_names_the_program ... ok
+test exec_through_exe_link_runs_the_program ... ok
+test exclusive_create_keeps_exe_link ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/rust_std.rs ($VM_HOME/e2e-target/debug/build/fspy/b1b3a07de18ef87c/out/rust_std-b1b3a07de18ef87c)
+
+running 12 tests
+test open_read ... ok
+test open_write ... ok
+test hard_link_destination ... ok
+test mkdir ... ok
+test metadata ... ok
+test readdir ... ok
+test renameat2_destination ... ok
+test rename_destination ... ok
+test read_program ... ok
+test symlink_destination ... ok
+test read_in_subprocess ... ok
+test syscall_during_dlopen ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/rust_tokio.rs ($VM_HOME/e2e-target/debug/build/fspy/c29a94acf9c303d2/out/rust_tokio-c29a94acf9c303d2)
+
+running 4 tests
+test open_read ... ok
+test readdir ... ok
+test open_write ... ok
+test subprocess ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/shebang.rs ($VM_HOME/e2e-target/debug/build/fspy/73f7c9ee1de27fe1/out/shebang-73f7c9ee1de27fe1)
+
+running 3 tests
+test spawn_root_shebang_script ... ok
+test spawn_shebang_with_long_interpreter_path ... ok
+test spawn_sh_shebang ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/spawn.rs ($VM_HOME/e2e-target/debug/build/fspy/cf1955c96e992a96/out/spawn-cf1955c96e992a96)
+
+running 1 test
+test invalid_working_directory_is_spawn_error ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/static_executable.rs ($VM_HOME/e2e-target/debug/build/fspy/36f86bf5096cc293/out/static_executable-36f86bf5096cc293)
+
+running 15 tests
+test open_relative ... ok
+test open_read ... ok
+test hard_link_destination ... ok
+test mkdir ... ok
+test open_readwrite ... ok
+test execve ... ok
+test open_write ... ok
+test openat2_read ... ok
+test openat2_readwrite ... ok
+test openat2_write ... ok
+test readdir ... ok
+test rename_destination ... ok
+test symlink_destination ... ok
+test renameat2_destination ... ok
+test stat ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/untracked_fallback.rs ($VM_HOME/e2e-target/debug/build/fspy/443e3627589a1ba4/out/untracked_fallback-443e3627589a1ba4)
+
+running 2 tests
+test exec_errors_are_not_reported_as_lost ... ok
+test seccomp_blocked_sandbox_falls_back_to_untracked ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vfork_exec.rs ($VM_HOME/e2e-target/debug/build/fspy/53b21a0ee4cbca52/out/vfork_exec-53b21a0ee4cbca52)
+
+running 2 tests
+test spawns_through_exe_links_leave_no_memory_behind ... ok
+test spawns_leave_no_mappings_behind ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.16s
+
+     Running tests/winapi.rs ($VM_HOME/e2e-target/debug/build/fspy/ff6eadb68030443d/out/winapi-ff6eadb68030443d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs ($VM_HOME/e2e-target/debug/build/fspy_e2e/573cb2f7e114bd58/out/fspy_e2e-573cb2f7e114bd58)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs ($VM_HOME/e2e-target/debug/build/fspy_elf_loader/30c0d85cf12bc67f/out/fspy_elf_loader-30c0d85cf12bc67f)
+
+running 24 tests
+test image::tests::accepts_pt_interp_padded_with_extra_nuls ... ok
+test image::tests::accepts_page_congruent_segment_incongruent_with_large_p_align ... ok
+test image::tests::does_not_dirty_readonly_or_exec_tail_when_filesz_equals_memsz ... ok
+test image::tests::maps_unordered_non_overlapping_loads ... ok
+test image::tests::recognizes_native_executable_headers ... ok
+test image::tests::records_the_file_bytes_of_executable_segments_as_code ... ok
+test image::tests::preserves_previous_load_when_bss_only_starts_mid_page ... ok
+test image::tests::rejects_empty_pt_interp - should panic ... ok
+test image::tests::rejects_overlapping_load_segments - should panic ... ok
+test image::tests::rejects_unterminated_pt_interp - should panic ... ok
+test image::tests::reports_no_interpreter_when_pt_interp_is_absent ... ok
+test records::tests::reads_fields_after_the_last_parenthesis ... ok
+test records::tests::rejects_missing_and_non_numeric_fields ... ok
+test image::tests::unordered_shared_page_does_not_wipe_higher_segment ... ok
+test image::tests::zeroes_spare_file_bytes_on_writable_segment_when_filesz_equals_memsz ... ok
+test sigsys::filter::tests::fails_seccomp_filters_for_every_thread ... ok
+test sigsys::filter::tests::handles_code_ending_at_a_4_gib_boundary ... ok
+test sigsys::filter::tests::traps_listed_syscalls_outside_the_launcher ... ok
+test sigsys::other_exe::tests::splits_maps_lines ... ok
+test sigsys::other_exe::tests::unescapes_paths_of_files_only ... ok
+test stack::tests::stops_at_at_null_and_aligns_at_random ... ok
+test stack::tests::args_and_envs_are_contiguous_in_forward_order ... ok
+test image::tests::zeroes_the_entire_last_file_page_and_anonymous_bss ... ok
+test stack::tests::rejects_stack_without_call_headroom - should panic ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/exec_elf.rs ($VM_HOME/e2e-target/debug/build/fspy_elf_loader_tests/885f39c15454eb46/out/exec_elf-885f39c15454eb46)
+
+running 10 tests
+test does_not_require_section_headers ... ok
+test initializes_dynamic_pie_runtime ... ok
+test initializes_static_pie_runtime ... ok
+test panic_terminates_with_read_only_stderr ... ok
+test initializes_fixed_runtime ... ok
+test rejects_fixed_image_overlapping_launcher ... ok
+test initializes_static_runtime ... ok
+test echo_matches_kernel_exec ... FAILED
+test rejects_malformed_images ... ok
+test node_runs_javascript ... ok
+
+failures:
+
+---- echo_matches_kernel_exec stdout ----
+
+thread '<unnamed>' (1709870) panicked at crates/fspy_elf_loader_tests/tests/exec_elf.rs:31:5:
+assertion `left == right` failed: Output { status: ExitStatus(unix_wait_status(256)), stdout: "", stderr: "Security violation: Requested utility `echo` does not match executable name:\n  $VM_HOME/e2e-target/aarch64-unknown-none-softfloat/debug/build/fspy_elf_loader_test_launcher/f2b8edb678a20895/artifact/bin/fspy_elf_loader_test_launcher\n" }
+  left: Some(1)
+ right: Some(0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    echo_matches_kernel_exec
+
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p fspy_elf_loader_tests --test exec_elf`
+     Running tests/launcher_image.rs ($VM_HOME/e2e-target/debug/build/fspy_elf_loader_tests/3e1ae81e289aec9d/out/launcher_image-3e1ae81e289aec9d)
+
+running 1 test
+test launcher_uses_high_fixed_addresses_without_runtime_relocations ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sigsys.rs ($VM_HOME/e2e-target/debug/build/fspy_elf_loader_tests/f73cd5fcf83e510e/out/sigsys-f73cd5fcf83e510e)
+
+running 1 test
+test target_runs_with_trapped_syscalls ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running unittests src/lib.rs ($VM_HOME/e2e-target/debug/build/fspy_exec/16e5d38232c1e41f/out/fspy_exec-16e5d38232c1e41f)
+
+running 12 tests
+test shebang::tests::keeps_interpreter_paths_longer_than_128_bytes ... ok
+test shebang::tests::linux_accepts_line_up_to_256_bytes ... ok
+test shebang::tests::linux_accepts_missing_newline_at_end_of_file ... ok
+test shebang::tests::macos_ends_line_at_hash ... ok
+test shebang::tests::linux_refuses_truncated_interpreter ... ok
+test shebang::tests::linux_accepts_space_in_last_byte ... ok
+test shebang::tests::linux_truncates_long_arguments ... ok
+test shebang::tests::macos_accepts_line_up_to_512_bytes ... ok
+test shebang::tests::macos_requires_newline ... ok
+test shebang::tests::missing_interpreter_is_an_error ... ok
+test shebang::tests::not_a_script ... ok
+test which::tests::test_which ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs ($VM_HOME/e2e-target/debug/build/fspy_nostd/cb47d838a66f32a3/out/fspy_nostd-cb47d838a66f32a3)
+
+running 31 tests
+test c_str::tests::thin_strings_round_trip_through_wincode_without_copying ... ok
+test c_str::tests::checked_construction_accepts_only_a_single_trailing_nul ... ok
+test c_str::tests::wide_strings_iterate_and_retain_code_unit_lengths ... ok
+test c_str::tests::thin_units_exclude_the_nul_and_remain_fused ... ok
+test c_str::tests::wincode_rejects_strings_without_a_single_trailing_nul ... ok
+test c_str::tests::thin_view_accepts_a_checked_non_null_pointer ... ok
+test env::initial_stack::tests::preserves_strings_and_auxiliary_values ... ok
+test env::initial_stack::tests::accepts_empty_regions ... ok
+test c_str::tests::representations_retain_the_expected_metadata ... ok
+test env::initial_stack::tests::slices_borrow_storage_independently_of_view ... ok
+test env::linux::tests::entry_accepts_an_empty_value ... ok
+test env::linux::tests::entry_splits_only_at_the_first_equals ... ok
+test env::linux::tests::entry_without_equals_has_no_value ... ok
+test env::linux::tests::iterates_argument_and_environment_ranges ... ok
+test env::linux::tests::parses_current_process_bounds ... ok
+test env::linux::tests::parses_only_complete_in_range_decimal_fields ... ok
+test fd::tests::empty_text_needs_no_write ... ok
+test env::linux::tests::rejects_an_unterminated_range ... ok
+test env::linux::tests::process_snapshot_contains_argv_zero_and_path ... ok
+test fd::tests::formats_into_a_borrowed_descriptor ... ok
+test env::linux::tests::parses_bounds_after_a_multiline_comm_containing_a_parenthesis ... ok
+test fd::tests::reports_an_error_after_a_partial_write ... ok
+test fd::tests::standard_descriptors_have_the_expected_numbers ... ok
+test fd::tests::retries_interrupted_and_partial_writes ... ok
+test fd::tests::writing_a_read_only_descriptor_returns_an_error ... ok
+test fd::tests::zero_progress_and_errors_do_not_retry ... ok
+test fs::tests::getcwd_rejects_an_empty_buffer ... ok
+test fs::tests::getcwd_returns_current_directory ... ok
+test fs::tests::readlinkat_returns_the_initialized_target ... ok
+test param::linux::tests::probe_is_stable_and_cached ... ok
+test fs::tests::faccessat_checks_execute_permission ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/no_global_alloc.rs ($VM_HOME/e2e-target/debug/build/fspy_nostd/9263d373a4c77ebb/out/no_global_alloc-9263d373a4c77ebb)
+
+running 1 test
+test global_allocator_is_checked_at_link_time ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+
+     Running unittests src/lib.rs ($VM_HOME/e2e-target/debug/build/fspy_nostd_alloc/a29ea6255ca2099b/out/fspy_nostd_alloc-a29ea6255ca2099b)
+
+running 17 tests
+test c_string::tests::new_in_appends_a_nul ... ok
+test fs::tests::getcwd_allocates_a_c_string ... ok
+test fs::tests::readlinkat_allocates_the_complete_target ... ok
+test mmap::tests::out_of_profile_requests_are_refused ... ok
+test mmap::tests::deallocate_accepts_any_fitting_size ... ok
+test pool::tests::big_requests_bypass_the_cache ... ok
+test pool::tests::custom_chunk_size_and_alignment_work ... ok
+test pool::tests::allocate_zeroed_scrubs_recycled_chunks ... ok
+test pool::tests::kernel_backed_pool_smoke ... ok
+test pool::tests::overflowing_the_cache_is_fine ... ok
+test pool::tests::deallocating_with_the_requested_size_also_recycles ... ok
+test pool::tests::refuses_zero_size_and_over_chunk_alignment ... ok
+test pool::tests::small_requests_get_whole_recycled_chunks ... ok
+test tests::bump_chunk_requests_fit_the_pool_gates ... ok
+test tests::pooled_bump_allocates_and_returns_chunks_to_the_pool ... ok
+test pool::tests::concurrent_use_smoke ... ok
+test mmap::tests::blocks_are_aligned_zeroed_and_page_rounded ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs ($VM_HOME/e2e-target/debug/build/fspy_shared/b8f7cf39ec3192b8/out/fspy_shared-b8f7cf39ec3192b8)
+
+running 52 tests
+test ipc::channel::shm_io::layout::tests::abort_slot_codec_roundtrips ... ok
+test ipc::channel::shm_io::tests::abandoned_abort_frame_leaves_channel_complete ... ok
+test ipc::channel::shm_io::layout::tests::slot_codec_roundtrips ... ok
+test ipc::channel::shm_io::layout::tests::a_region_too_small_for_the_table_is_rejected ... ok
+test ipc::channel::shm_io::layout::tests::the_table_lands_aligned_for_a_slot ... ok
+test ipc::channel::shm_io::tests::abandoned_frame_is_ignored ... ok
+test ipc::channel::shm_io::tests::abort_with_empty_payload_roundtrips ... ok
+test ipc::channel::shm_io::tests::abort_with_payload_roundtrips_and_gates_claims ... ok
+test ipc::channel::shm_io::tests::abort_when_region_full_reports_capacity ... ok
+test ipc::channel::shm_io::tests::abort_after_seal_does_not_corrupt_reader ... ok
+test ipc::channel::shm_io::tests::commit_after_seal_shows_up_in_a_later_read ... ok
+test ipc::channel::shm_io::tests::claims_after_seal_are_gated_without_poisoning ... ok
+test ipc::channel::shm_io::tests::crash_after_claim_is_skipped ... ok
+test ipc::channel::shm_io::tests::consecutive_crashes_do_not_hide_later_frames ... ok
+test ipc::channel::shm_io::tests::frame_spanning_many_u64s_roundtrips_exactly ... ok
+test ipc::channel::shm_io::tests::full_region_fails_the_seal ... ok
+test ipc::channel::shm_io::tests::concurrent_exceeded_size ... ok
+test ipc::channel::shm_io::tests::abort_racing_with_seal_is_sound ... ok
+test ipc::channel::shm_io::tests::misaligned_region_is_rejected ... ok
+test ipc::channel::shm_io::tests::crash_during_partial_write_is_skipped ... ok
+test ipc::channel::shm_io::tests::overshot_claim_counter_clamps_to_the_table ... ok
+test ipc::channel::shm_io::tests::oversized_frame_is_refused_and_fails_the_seal ... ok
+test ipc::channel::shm_io::tests::concurrent ... ok
+test ipc::channel::shm_io::tests::concurrent_aborts_first_wins_without_data_race ... ok
+test ipc::channel::shm_io::tests::seal_error_precedence_is_already_sealed_then_aborted_then_capacity ... ok
+test ipc::channel::shm_io::tests::slot_capacity_failure_fails_the_seal ... ok
+test ipc::channel::shm_io::tests::zero_sized_frames_are_rejected ... ok
+test ipc::channel::shm_io::tests::single_thread_basic ... ok
+test ipc::channel::tests::a_capacity_too_small_for_the_table_fails_the_channel ... ok
+test ipc::channel::shm_io::tests::seal_races_with_active_writers ... ok
+test ipc::channel::tests::capacity_exhaustion_returns_capacity_close_error ... ok
+test ipc::channel::tests::attached_sender_cannot_claim_after_close ... ok
+test ipc::channel::shm_io::tests::killed_writer_does_not_poison_the_channel ... ok
+test ipc::channel::tests::forbid_new_senders_after_close ... ok
+test ipc::channel::tests::report_loss_returns_reported_close_error ... ok
+test ipc::channel::tests::forbid_new_senders_after_receiver_dropped ... ok
+test ipc::channel::tests::report_loss_when_region_full_falls_back_to_capacity ... ok
+test ipc::channel::tests::report_loss_across_processes_round_trips_payload ... ok
+test ipc::channel::tests::sender_round_trips_records ... ok
+test ipc::channel::tests::report_loss_supports_zero_sized_payload ... ok
+test ipc::channel::tests::receiver_sender_shares_the_region_with_other_processes ... ok
+test windows_arch::tests::is_wow64_process_fallback_pre_1709 ... ok
+test windows_arch::tests::unknown_process_machine_info_falls_back_to_wow64 ... ok
+test windows_arch::tests::win11_arm64_host_emulated_x64_tracker ... ok
+test windows_arch::tests::win11_arm64_host_native_arm64_tracker ... ok
+test windows_arch::tests::win11_x64_host ... ok
+test windows_arch::tests::wow64_fallback_emulated_x64_on_arm64_does_not_false_positive ... ok
+test windows_arch::tests::wow64_fallback_x64_host ... ok
+test ipc::channel::tests::sender_ignores_changed_temp_and_working_directory ... ok
+test ipc::channel::tests::smoke ... ok
+test ipc::channel::shm_io::tests::real_shm_across_processes ... ok
+test ipc::channel::tests::concurrent_senders ... ok
+
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running unittests src/lib.rs ($VM_HOME/e2e-target/debug/build/fspy_shared_unix/e3bbd64906658c08/out/fspy_shared_unix-e3bbd64906658c08)
+
+running 4 tests
+test linux::tests::other_entries_and_invalid_values_are_told_apart ... ok
+test elf::tests::dynamic_executable ... ok
+test linux::tests::launch_round_trips ... ok
+test elf::tests::static_executable ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs ($VM_HOME/e2e-target/debug/build/fspy_shm/b3e3eeb1c4b8a3bd/out/fspy_shm-b3e3eeb1c4b8a3bd)
+
+running 10 tests
+test tests::create_rejects_an_existing_path ... ok
+test tests::opened_mapping_survives_remove ... ok
+test tests::mappings_of_one_backing_file_are_shared ... ok
+test tests::four_gib_mapping_is_sparse_and_supports_endpoint_access ... ok
+test tests::one_handle_maps_repeatedly ... ok
+test tests::remove_prevents_new_opens ... ok
+test tests::remove_deletes_backing_file_and_preserves_existing_mappings ... ok
+test tests::remove_with_open_handle_removes_name_and_handle_still_maps ... ok
+test tests::mapping_is_visible_across_processes ... ok
+test tests::new_mapping_is_zero_initialized_in_all_views ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p fspy_elf_loader_tests --test exec_elf`

@@ -1,0 +1,12 @@
+{
+ "pre_install": [
+  "dpkg -s libx11-dev libxkbfile-dev >/dev/null 2>&1 || { sudo -n apt-get update -qq && sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libx11-dev libxkbfile-dev; }"
+ ],
+ "cases": [
+  {"id": "c1-build", "task": "build", "args": ["run", "--no-cache", "--filter", "@nkzw/codiff-core", "build"], "cwd": ".", "pre": [], "env": {"FORCE_JAVASCRIPT_ACTIONS_TO_NODE24": "true"}},
+  {"id": "c2-build", "task": "build", "args": ["run", "--no-cache", "--filter", "@nkzw/codiff-service", "build"], "cwd": ".", "pre": [{"cmd": "vp run --no-cache --filter @nkzw/codiff-core build", "cwd": "."}], "env": {"FORCE_JAVASCRIPT_ACTIONS_TO_NODE24": "true"}},
+  {"id": "c3-build", "task": "build", "args": ["run", "--no-cache", "build"], "cwd": ".", "pre": [], "env": {}},
+  {"id": "c5-test", "task": "test", "args": ["run", "--no-cache", "--filter", "@nkzw/codiff-integration-tests", "test"], "cwd": ".", "pre": [{"cmd": "vp run --no-cache build", "cwd": "."}], "env": {}},
+  {"id": "c6-build", "task": "build", "args": ["run", "--no-cache", "--filter", "@nkzw/codiff-web", "build"], "cwd": ".", "pre": [], "env": {}}
+ ]
+}

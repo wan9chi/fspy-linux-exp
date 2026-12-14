@@ -1,0 +1,127 @@
+Verdict: (b) program behaviour difference. This is a race inside the repo's own `@videojs/react#build` and `@videojs/element#build` (tsdown runs its dev and default configs in parallel). It is not a tracker MISS.
+
+G2  videojs/video.js c5-site-api-docs-generate and c6-typecheck-workspace: main has TypeScript module-resolution `Read` probes that neither new1 nor new2 has.
+
+Summary
+- Which process: the dev config's dts step for packages/react and packages/element. That step is tsgo (static Go binary, `--declaration --emitDeclarationOnly -p tsconfig.dts.json --noCheck`, cwd packages/<pkg>), started by `vp pack` (tsdown, rolldown-plugin-dts).
+- Which syscall: aarch64 `newfstatat(AT_FDCWD, "<absolute path>", buf, 0)` (nr 79, Sysno::fstatat). Every probe in the group is one of these calls, and most return ENOENT.
+- What it resolves: tsconfig.dts.json includes self-importing test files: packages/react/src/presets/tests/player-exports.test-d.tsx imports `@videojs/react/{audio,background,live-audio,live-video,video}`, and packages/element/src/tests/destroy-mixin.test.ts imports `@videojs/element`.
+  TypeScript resolves the self-name through `exports`:
+  1. The `types` target is ./dist/dev/.../index.d.ts. It never exists at this point: tsdown has just cleaned dist/, and this same dts step produces that file.
+  2. TS therefore falls back to the `default` target ./dist/default/.../index.js, which the parallel default config may or may not have written yet.
+- Three outcomes, depending on whether the default build has already done its mkdirat + write:
+    X  dist/default/<p> exists and index.js exists:
+       probes dist/default/<p>/index.{ts,tsx,d.ts}, then finds index.js.
+       These are the c5 MISS rows (react presets).
+    Y  dist/default/<p> does not exist yet:
+       TS skips files in that directory (directoryProbablyExists), the self-name lookup fails, and TS walks node_modules:
+       packages/<pkg>/node_modules/@videojs/<x>[/sub], @types/videojs__<x>[/sub], $REPO/node_modules/...
+       These are the c6 MISS rows.
+    Z  the directory exists but index.js is not written yet:
+       probes index.{ts,tsx,d.ts,js,jsx}, all fail, then the node_modules walk.
+       These are the c5 MISS rows for element: dist/default/index.jsx plus @videojs/element{,.ts,.tsx,.d.ts,.js,.jsx}.
+- new reports X, Y and Z whenever the program takes that path. In every official run, new1/new2 recorded the other outcome. The rows main lacked show up as EXTRA (c5 extra_groups: `$REPO…/node_modules/@videojs/react` 12, `…/@types/videojs__react` 12).
+
+Official data: which outcome each run took for `@videojs/react/audio`
+(X = dist/default/presets/audio/index.ts probed; Y = node_modules walk)
+  results/videojs__video.js/c5   main X | new1 Y | new2 Y   -> MISS (X rows), EXTRA (Y rows)
+  results/videojs__video.js/c6   main Y | new1 X | new2 X   -> MISS (Y rows), EXTRA (X rows)
+  .partial-1797014430/c5         audio: Y in all three modes.
+                                 background, live-audio, live-video, video: main X, new Y.
+                                 So the outcome is mixed even inside one run: one race per subpath.
+  element, official c5: main Z (index.jsx + walk) | new1 X | new2 X.
+  A triage rerun of c6 (lane t1, modes pre,untracked,new1,main,new2): main, new1 and new2 all Y -> MISS = 0.
+
+Repeating the single package build in the triage copy (react `vp pack` about 2 s; counts are CSV rows):
+  react, fspy-cli-new, 6 runs: outcomes Y X Y X Y X
+    (Y = nm_walk=1 types_walk=2; X = distDefault index.ts=1)
+  react, fspy-cli-main, 6 runs: X X X X X X
+  element, fspy-cli-new, 8 runs: X Z Z Z X Z Z Z
+    (Z = index.jsx=1 nm_walk=1)
+  element, fspy-cli-main, 4 runs: X X X X
+Under new, the build produces exactly the rows main had as MISS whenever it takes that path.
+
+Strace evidence
+1) Untracked, fresh triage copy, outcome X. tsgo is pid 2814659, thread 2814691; parent chain: tsgo <- node (tsdown) <- vp run.
+   Command: EXP_RESULTS=~/exp/triage/results python3 -I ~/exp/harness/lane.py trace --lane t1 --cpus 6-7 --strace 'trace=%file,%stat,%process' videojs__video.js c6-typecheck-workspace ~/exp/triage/G2/c6-untracked.strace
+   Lines:
+   2814606 openat(AT_FDCWD<$REPO/packages/react>, "$REPO/packages/react/dist/default/presets/audio/index.js", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666)   <- node (rolldown default build) writes first
+   2814691 newfstatat(AT_FDCWD<$REPO/packages/react>, "$REPO/packages/react/dist/dev/presets/audio/index.d.ts", ...) = -1 ENOENT
+   2814691 newfstatat(AT_FDCWD<$REPO/packages/react>, "$REPO/packages/react/dist/default/presets/audio/index.ts", 0x3344829701b8, 0) = -1 ENOENT
+   2814691 newfstatat(..., "$REPO/packages/react/dist/default/presets/audio/index.tsx", ..., 0) = -1 ENOENT
+   2814691 newfstatat(..., "$REPO/packages/react/dist/default/presets/audio/index.d.ts", ..., 0) = -1 ENOENT
+   2814691 newfstatat(..., "$REPO/packages/react/dist/default/presets/audio/index.js", {st_mode=S_IFREG|0664, st_size=474, ...}, 0) = 0
+   2814605 openat(..., "$REPO/packages/react/dist/dev/presets/audio/index.d.ts", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666)   <- dev d.ts written later
+   In this run, none of the c6 MISS paths (the node_modules walk) were touched by any process. who.py reports NO SYSCALL for all 20.
+
+2) Under new, react `vp pack` traced with strace.
+   Command: strace -f -qq -y -e trace=%file,%stat,%process -e signal=SIGSYS fspy-cli-new -o X.csv vp pack
+   Script: ~/exp/triage/G2/strace-new.sh new N
+   Each tsgo probe appears three times:
+   - the trapped attempt, which shows `= -1 ENETDOWN` in strace
+   - `--- SIGSYS {si_code=SYS_SECCOMP, si_syscall=__NR_newfstatat, si_arch=AUDIT_ARCH_AARCH64} ---`
+   - the handler's replay, which returns the real result
+   Run new-1, outcome X (the node mkdirat/write of dist/default/presets/audio comes before tsgo's stat of the directory):
+     2848063 mkdirat(..., "$REPO/packages/react/dist/default/presets/audio", 0777) = 0
+     2848063 openat(..., "$REPO/packages/react/dist/default/presets/audio/index.js", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 23
+     2848216 newfstatat(AT_FDCWD<$REPO/packages/react>, "$REPO/packages/react/dist/dev/presets/audio/index.d.ts", 0x6b6249fe72f8, 0) = -1 ENETDOWN   [trap]
+     2848216 --- SIGSYS {si_signo=SIGSYS, si_code=SYS_SECCOMP, si_errno=21328, si_call_addr=0x19310, si_syscall=__NR_newfstatat, si_arch=AUDIT_ARCH_AARCH64} ---
+     2848216 newfstatat(AT_FDCWD<$REPO/packages/react>, "$REPO/packages/react/dist/dev/presets/audio/index.d.ts", 0x6b6249fe72f8, 0) = -1 ENOENT   [replay]
+     2848216 newfstatat(..., "$REPO/packages/react/dist/default/presets/audio", {st_mode=S_IFDIR|0775, ...}, 0) = 0
+     2848202 newfstatat(..., "$REPO/packages/react/dist/default/presets/audio/index.ts", ..., 0) = -1 ENOENT
+     2848216 newfstatat(..., ".../dist/default/presets/audio/index.tsx", ..., 0) = -1 ENOENT
+     2848216 newfstatat(..., ".../dist/default/presets/audio/index.d.ts", ..., 0) = -1 ENOENT
+     2848140 newfstatat(..., ".../dist/default/presets/audio/index.js", {st_mode=S_IFREG|0664, st_size=474, ...}, 0) = 0
+     CSV: dist/default/presets/audio/index.ts 1 row; packages/react/node_modules/@videojs/react/audio 0 rows (strace also shows 0 calls).
+   Run new-3, outcome Y (tsgo stats the directory before node creates it):
+     2849000 newfstatat(..., "$REPO/packages/react/dist/dev/presets/audio/index.d.ts", ..., 0) = -1 ENOENT
+     2849000 newfstatat(..., "$REPO/packages/react/dist/default/presets/audio", ..., 0) = -1 ENOENT
+     2849002 newfstatat(..., "$REPO/packages/react/node_modules/@videojs/react/audio", ..., 0) = -1 ENOENT
+     2849025 newfstatat(..., "$REPO/packages/react/node_modules/@videojs/react", ..., 0) = -1 ENOENT
+     2849024 newfstatat(..., "$REPO/packages/react/node_modules/@types/videojs__react/audio", ..., 0) = -1 ENOENT
+     2849001 newfstatat(..., "$REPO/node_modules/@videojs/react/audio", ..., 0) = -1 ENOENT
+     2848978 newfstatat(..., "$REPO/node_modules/@types/videojs__react/audio", ..., 0) = -1 ENOENT
+     2848948 mkdirat(..., "$REPO/packages/react/dist/default/presets/audio", 0777) = 0   <- node creates the directory only afterwards
+     CSV: walk rows 1+1 (+ root 2); dist/default/presets/audio/index.ts 0 rows (strace also shows 0 calls).
+   Across 3 straced new runs (2 X, 1 Y), the strace calls and the CSV rows match path for path.
+   Every probe the program made was reported, and every row missing from the CSV was also absent from strace.
+
+How new handles the syscall (vite-task stack top e6699521, crates/fspy_preload_linux/src)
+- main.rs TRACKED_SYSCALLS (aarch64) includes Sysno::fstatat (= newfstatat, nr 79), plus statx, faccessat(2) and openat(2).
+- handle() reports through report::syscall(sysno, args) and then returns SyscallAction::Replay. The access is therefore reported before the syscall runs, so ENOENT lookups are reported too.
+- report.rs: `Sysno::fstatat => (dirfd(0), args[1], AccessMode::Read)` -> path_at -> path_bytes_at.
+  Absolute paths go straight to send(). send() drops only the /dev/, /proc/ and /sys/ prefixes.
+  These probes are absolute $REPO paths with AT_FDCWD and flags 0: no AT_EMPTY_PATH, no dirfd resolution, nothing filtered.
+- Go's SIGSYS handling is not a factor: the X and Y rows are tsgo newfstatat calls, and new records them in both outcomes.
+
+Why it looks systematic
+- Each run takes one outcome per self-imported subpath. The 5 react presets usually flip together because they are resolved at about the same moment.
+- Official order is untracked, new1, main, new2. In both official cases, new1 and new2 happened to agree and main took the other outcome. NOISE (new1 Δ new2) is therefore empty for these rows, and they become MISS in one direction and EXTRA in the other.
+- Within one run the outcome can also differ per subpath (partial attempt).
+- In the react loop above, new alternated Y/X run by run while main stayed X. That points to a timing bias, but every outcome is reachable under both trackers (official c6 main = Y).
+- Not investigated further, because it does not affect the verdict.
+
+Effect on caching
+- None from fspy. Both trackers record whatever lookups the build actually made.
+- The repo's builds really do resolve their own `exports` against a half-written dist/ (a race in the repo's build design). The resulting inputs legitimately vary from run to run.
+
+Repro (VM)
+  cd ~/exp/triage
+  EXP_RESULTS=~/exp/triage/results python3 -I ~/exp/harness/lane.py prep --lane t1 videojs__video.js
+  # builds every workspace package once; c6 has no pre steps
+  EXP_RESULTS=~/exp/triage/results python3 -I ~/exp/harness/lane.py case --lane t1 --cpus 6-7 --modes pre,untracked videojs__video.js c6-typecheck-workspace
+  ~/exp/triage/G2/loop.sh new 6        # react vp pack under fspy-cli-new; per run: distDefault_index.ts (X) vs nm_walk/types_walk (Y)
+  ~/exp/triage/G2/loop.sh main 6
+  ~/exp/triage/G2/loop-el.sh new 8     # element: index.jsx + nm_walk (Z) vs neither (X)
+  for i in 1 2 3; do ~/exp/triage/G2/strace-new.sh new $i; done   # strace -f of fspy-cli-new; compares strace lines with CSV rows
+  python3 -I ~/exp/triage/G2/seq.py ~/exp/triage/G2/st/new-1.strace   # ordered resolution syscalls (all threads)
+  ~/exp/harness/clean-triage.sh t1
+  (The helpers run commands with harness common.base_env("t1", 24) through ~/exp/triage/G2/run.py, pinned to CPUs 6-7.)
+
+Artifacts (VM ~/exp/triage/G2/)
+- c6-untracked.strace.gz: fresh untracked c6, trace=%file,%stat,%process
+- st/new-{1,2,3}.strace.gz, .csv.gz, .log: straced new runs
+- loop/*.csv.gz, *.log: repeat-build CSVs
+- who.py: path -> process/syscall attribution
+- seq.py: ordered per-path syscalls
+- c6-case.out: the triage rerun of the case; results in ~/exp/triage/results/videojs__video.js/c6-typecheck-workspace (MISS 0)

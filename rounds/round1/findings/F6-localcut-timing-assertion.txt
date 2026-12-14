@@ -1,0 +1,13 @@
+F6 — shenghaoc/localcut c1-check BREAK (codespace, x86-64) → wall-clock assertion under load
+
+Case: `vp run --no-cache c1-check` (vp check + tests). Soak: new1, new2, new_r failed one test,
+`src/engine/auto-zoom.test.ts > clusterEvents > completes under 100ms for 216,000 entries` (measured 122, 123, 140 ms);
+untracked 2/2 and main 1/1 passed. The timed region is pure JS (clustering an in-memory array); it makes no syscalls,
+so the seccomp filter is not involved. During those runs the codespace ran the other soak lane plus a triage job
+(load average ≈ 10 on 4 CPUs).
+
+Triage (codespace after the soak, nothing else running, the official case via the lane harness on 4 CPUs,
+~/exp/triage/cs-post-soak.sh): 2 rounds × untracked/new1/main/new2 → all 8 runs pass (walls 38.9–40.7 s), new 4/4.
+On the VM (aarch64) the case passed in all 4 modes during the soak.
+
+Verdict: a wall-clock assertion that fails under CPU contention; not caused by the new backend.

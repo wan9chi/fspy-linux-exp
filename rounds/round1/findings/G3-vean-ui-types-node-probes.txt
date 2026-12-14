@@ -1,0 +1,37 @@
+G3 — soybeanjs/vean-ui c1-build-ui MISS 12 (VM, aarch64) → nondeterminism in the program
+
+Case: `vp run --no-cache build-ui` after the override's setup `pnpm build:libs` (fixer round 1).
+MISS rows: main `Read $REPO/node_modules/.pnpm/@types+node@26.6.6/node_modules/{events,http,https,inspector,net,vm}.{js,jsx}`.
+These are TypeScript module-resolution probes: for a bare Node module name resolved from @types/node's own
+directory, the TypeScript-extension pass finds nothing (the module is declared ambiently), so resolution falls
+back to a JavaScript-extension pass. Which names reach that pass depends on the order resolutions happen and hit
+the per-directory resolution cache.
+
+Soak: main probed the JS pass for 39 module names; new1 and new2 for 33, both missing the same 6.
+
+Triage (lane t1, CPUs 6-7, same prepared checkout; counts are module names with .js/.jsx probes):
+  A. order pre, main, new1 ×3:            main 39 39 39 | new1 39 39 39 | untracked strace 39
+  B. soak order pre, untracked(strace), new1, main, new2 ×2:
+       round 1: untracked 39, new1 39, main 33, new2 39
+       round 2: untracked 33 (missing events http https inspector net vm), new1 39, main 39, new2 39
+  The 33-name outcome happens untracked under strace and under main; new records all 39 whenever the program
+  probes them (7 of 7 triage runs).
+
+Verdict: nondeterminism in the program (resolution order), reproduced without fspy (strace) — not a tracker MISS.
+Repro (VM):
+  EXP_RESULTS=~/exp/triage/vean/results python3 -I ~/exp/harness/lane.py prep --lane t1 soybeanjs__vean-ui
+  ~/exp/triage/vean-run2.sh   (prints the per-run counts; strace files kept as ~/exp/triage/vean/u*.strace.gz)
+
+Second instance (codespace, x86-64): wobsoriano/trpc-nuxt c3-test MISS 4 — main probed the JS pass for `http` and
+`http2` under `@types+node@22.12.0/node_modules/`, new1 and new2 skipped those two and probed the other 32 names (same
+set in both new runs). Same signature as above (a subset of names skipped in some runs; the case also has 10,469
+NOISE rows between new1 and new2). Classified as G3 by mechanism; not re-triaged separately (the codespace lanes were busy).
+
+Third and fourth instances (codespace, x86-64, 00:11Z): soybeanjs/vean-ui c1-build-ui and c2-build-docs, MISS 12 each —
+exactly the same six names (events, http, https, inspector, net, vm) × {.js,.jsx} under @types+node@26.6.6, probed by
+main and skipped by new1/new2. Same repo and mechanism as the VM case above; classified G3.
+
+New inside strace (VM, 00:2xZ, ~/exp/triage/vean-newstrace.sh, 6 runs of c1-build-ui under fspy-cli-new wrapped in strace -f):
+  run 1 strace 49 = CSV 49 | run 2 strace 43 = CSV 43 (the program skipped events http https inspector net vm) |
+  runs 3–6 strace 49 = CSV 49. In every run the set of @types/node JS-pass probes strace saw equals what new recorded:
+  when the six names are missing from new's CSV, the program did not probe them.

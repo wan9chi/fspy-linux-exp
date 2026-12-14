@@ -1,0 +1,62 @@
+host: Linux 7.0.0-48-generic aarch64
+### A: own seccomp trap
+[owntrap][untracked] rc=0 :: kill(SIGSYS): handler ran|getppid trapped by own filter: ret=4242 handler_nr=173 data=7|openat trapped by own filter: ret=-1 handler_nr=56 data=9| 
+[owntrap][new1] rc=0 :: kill(SIGSYS): handler ran|getppid trapped by own filter: ret=4242 handler_nr=173 data=7|openat trapped by own filter: ret=-1 handler_nr=56 data=9| status: exit status: 0
+[owntrap][new2] rc=0 :: kill(SIGSYS): handler ran|getppid trapped by own filter: ret=4242 handler_nr=173 data=7|openat trapped by own filter: ret=-1 handler_nr=56 data=9| status: exit status: 0
+[owntrap][main] rc=0 :: kill(SIGSYS): handler ran|getppid trapped by own filter: ret=4242 handler_nr=173 data=7|openat trapped by own filter: ret=-1 handler_nr=56 data=9| status: exit status: 0
+### A: Playwright Firefox (TSYNC fallback under #1104)
+[firefox][untracked] rc=0 :: CONTENT <html><head></head><body><p>file-page</p><script>document.write("js-ran")</script>js-ran </body></html>|elapsed_ms 723| 
+[firefox][new1] rc=0 :: CONTENT <html><head></head><body><p>file-page</p><script>document.write("js-ran")</script>js-ran </body></html>|elapsed_ms 725| status: exit status: 0
+[firefox][new2] rc=0 :: CONTENT <html><head></head><body><p>file-page</p><script>document.write("js-ran")</script>js-ran </body></html>|elapsed_ms 725| status: exit status: 0
+[firefox][main] rc=0 :: CONTENT <html><head></head><body><p>file-page</p><script>document.write("js-ran")</script>js-ran </body></html>|elapsed_ms 741| status: exit status: 0
+### A: headless Chromium, sandbox on (chromium-1248 and headless_shell-1248)
+[chrome][untracked] rc=0 :: CONTENT <html><head></head><body><p>file-page</p><script>document.write("js-ran")</script>js-ran </body></ht|PROCS browser:same-userns:filters=0 gpu-process:same-userns:filters=0 renderer:own-userns:filters=1 utility:own-userns:filters=1 utility:same-userns:filters=0 zygote:own-userns:filters=0 zygote:same-userns:filters=0|elapsed_ms 180| 
+[chrome][new1] rc=0 :: CONTENT <html><head></head><body><p>file-page</p><script>document.write("js-ran")</script>js-ran </body></ht|PROCS browser:same-userns:filters=1 utility:same-userns:filters=1 zygote:own-userns:filters=1 zygote:own-userns:filters=2 zygote:same-userns:filters=1|elapsed_ms 185| status: exit status: 0
+[chrome][new2] rc=0 :: CONTENT <html><head></head><body><p>file-page</p><script>document.write("js-ran")</script>js-ran </body></ht|PROCS browser:same-userns:filters=1 gpu-process:same-userns:filters=1 renderer:own-userns:filters=2 utility:own-userns:filters=2 utility:same-userns:filters=1 zygote:own-userns:filters=1 zygote:same-userns:filters=1|elapsed_ms 179| status: exit status: 0
+[chrome][main] rc=0 :: [pid=1747583][err] [1213/005051.023695:ERROR:third_party/crashpad/crashpad/snapshot/elf/elf_dynamic_array_reader.h:64] tag not found|[pid=1747583][err] [1213/005051.026694:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)|[pid=1747583][err] [1213/005051.026708:ERROR:third_party/crashpad/cras status: exit status: 1
+[chrome-headless-shell][untracked] rc=0 :: CONTENT <html><head></head><body><p>file-page</p><script>document.write("js-ran")</script>js-ran </body></ht|PROCS browser:same-userns:filters=0 gpu-process:same-userns:filters=0 renderer:own-userns:filters=1 utility:same-userns:filters=0 zygote:own-userns:filters=0 zygote:same-userns:filters=0|elapsed_ms 81| 
+[chrome-headless-shell][new1] rc=0 :: CONTENT <html><head></head><body><p>file-page</p><script>document.write("js-ran")</script>js-ran </body></ht|PROCS browser:same-userns:filters=1 utility:same-userns:filters=1 zygote:own-userns:filters=1 zygote:own-userns:filters=2 zygote:same-userns:filters=1|elapsed_ms 81| status: exit status: 0
+[chrome-headless-shell][new2] rc=0 :: CONTENT <html><head></head><body><p>file-page</p><script>document.write("js-ran")</script>js-ran </body></ht|PROCS browser:same-userns:filters=1 gpu-process:same-userns:filters=1 renderer:own-userns:filters=2 utility:same-userns:filters=1 zygote:own-userns:filters=1 zygote:same-userns:filters=1|elapsed_ms 81| status: exit status: 0
+[chrome-headless-shell][main] rc=0 ::  status: exit status: 1
+### A/#1104: TSYNC rejected
+[tsync][untracked] rc=0 :: probe TSYNC, NULL filter = -1 EFAULT|install TSYNC = 0 |install no flags = 0 | 
+[tsync][new1] rc=0 :: probe TSYNC, NULL filter = -1 EINVAL|install TSYNC = -1 EINVAL|install no flags = 0 | status: exit status: 0
+[tsync][new2] rc=0 :: probe TSYNC, NULL filter = -1 EINVAL|install TSYNC = -1 EINVAL|install no flags = 0 | status: exit status: 0
+[tsync][main] rc=0 :: probe TSYNC, NULL filter = -1 EFAULT|install TSYNC = 0 |install no flags = 0 | status: exit status: 0
+### D: /proc/self/exe
+[dotnet][untracked] rc=0 :: Microsoft.NETCore.App 10.0.16 [$VM_HOME/edge-research/selfexe/dl/dotnet/shared/Microsoft.NETCore.App]| 
+[dotnet][new1] rc=0 :: Microsoft.NETCore.App 10.0.16 [$VM_HOME/edge-research/selfexe/dl/dotnet/shared/Microsoft.NETCore.App]| status: exit status: 0
+[dotnet][new2] rc=0 :: Microsoft.NETCore.App 10.0.16 [$VM_HOME/edge-research/selfexe/dl/dotnet/shared/Microsoft.NETCore.App]| status: exit status: 0
+[dotnet][main] rc=0 :: Microsoft.NETCore.App 10.0.16 [$VM_HOME/edge-research/selfexe/dl/dotnet/shared/Microsoft.NETCore.App]| status: exit status: 0
+[pyinstaller][untracked] rc=0 :: pyi ok $VM_HOME/edge-research/selfexe/pyi/dist/pyiapp True| 
+[pyinstaller][new1] rc=0 :: pyi ok $VM_HOME/edge-research/selfexe/pyi/dist/pyiapp True| status: exit status: 0
+[pyinstaller][new2] rc=0 :: pyi ok $VM_HOME/edge-research/selfexe/pyi/dist/pyiapp True| status: exit status: 0
+[pyinstaller][main] rc=0 :: pyi ok $VM_HOME/edge-research/selfexe/pyi/dist/pyiapp True| status: exit status: 0
+[appimage][untracked] rc=0 :: 936456| 
+[appimage][new1] rc=0 :: 936456| status: exit status: 0
+[appimage][new2] rc=0 :: 936456| status: exit status: 0
+[appimage][main] rc=0 :: 936456| status: exit status: 0
+[selfexe][untracked] 625a6234 14 lines; diff-vs-untracked: 0
+[selfexe][new1] ca87a4d6 15 lines; diff-vs-untracked: 6
+[selfexe][new2] 3a11f6f4 15 lines; diff-vs-untracked: 6
+[selfexe][main] e919ac2d 15 lines; diff-vs-untracked: 5
+### D: ELOOP for NOFOLLOW exec
+[eloop][untracked] rc=0 :: execveat(./link-rtrue, NOFOLLOW) = -1 ELOOP|execveat(./rtrue, NOFOLLOW) ran, exit 7| 
+[eloop][new1] rc=0 :: execveat(./link-rtrue, NOFOLLOW) = -1 ELOOP|execveat(./rtrue, NOFOLLOW) ran, exit 7| status: exit status: 0
+[eloop][new2] rc=0 :: execveat(./link-rtrue, NOFOLLOW) = -1 ELOOP|execveat(./rtrue, NOFOLLOW) ran, exit 7| status: exit status: 0
+[eloop][main] rc=0 :: execveat(./link-rtrue, NOFOLLOW) = -1 ELOOP|execveat(./rtrue, NOFOLLOW) ran, exit 7| status: exit status: 0
+### E: executable stack (not a Gate A item; informational)
+[execstack-tunable][untracked] rc=0 ::  
+[execstack-tunable][new1] rc=0 :: Fatal glibc error: cannot enable executable stack as tunable requires| status: exit status: 127
+[execstack-tunable][new2] rc=0 :: Fatal glibc error: cannot enable executable stack as tunable requires| status: exit status: 127
+[execstack-tunable][main] rc=0 ::  status: exit status: 0
+### M: process name
+[comm][untracked] rc=0 :: sleep|pgrep-found| 
+[comm][new1] rc=0 :: fspy_preload_d4|pgrep-found| status: exit status: 0
+[comm][new2] rc=0 :: sleep|pgrep-found| status: exit status: 0
+[comm][main] rc=0 :: sleep|pgrep-found| status: exit status: 0
+### B: vfork leak (500 posix_spawns)
+[spawn][untracked] spawns=0 maps=17 VmSize_kB=4080 VmRSS_kB=1152|spawns=1 maps=17 VmSize_kB=4080 VmRSS_kB=1412|spawns=10 maps=17 VmSize_kB=4080 VmRSS_kB=1412|spawns=100 maps=17 VmSize_kB=4080 VmRSS_kB=1412|spawns=500 maps=17 VmSize_kB=4080 VmRSS_kB=1412|
+[spawn][new1] spawns=0 maps=33 VmSize_kB=4205960 VmRSS_kB=1324|spawns=1 maps=35 VmSize_kB=4206344 VmRSS_kB=1596|spawns=10 maps=35 VmSize_kB=4206344 VmRSS_kB=1596|spawns=100 maps=35 VmSize_kB=4206344 VmRSS_kB=1608|spawns=500 maps=35 VmSize_kB=4206344 VmRSS_kB=1676|
+[spawn][new2] spawns=0 maps=34 VmSize_kB=4207604 VmRSS_kB=1340|spawns=1 maps=36 VmSize_kB=4207988 VmRSS_kB=1612|spawns=10 maps=36 VmSize_kB=4207988 VmRSS_kB=1612|spawns=100 maps=36 VmSize_kB=4207988 VmRSS_kB=1624|spawns=500 maps=36 VmSize_kB=4207988 VmRSS_kB=1692|
+[spawn][main] spawns=0 maps=26 VmSize_kB=4198724 VmRSS_kB=1660|spawns=1 maps=28 VmSize_kB=4198852 VmRSS_kB=1940|spawns=10 maps=28 VmSize_kB=4198852 VmRSS_kB=1948|spawns=100 maps=28 VmSize_kB=4198852 VmRSS_kB=1952|spawns=500 maps=28 VmSize_kB=4198852 VmRSS_kB=1996|

@@ -1,0 +1,16 @@
+host: Linux 7.0.0-48-generic aarch64 glibc 2.43
+[untracked] run 1: ok rc=0 
+[untracked] run 2: ok rc=0 
+[untracked] run 3: ok rc=0 
+[main] run 1: ok  fspy: 2 accesses. status: exit status: 0 
+[main] run 2: ok  fspy: 2 accesses. status: exit status: 0 
+[main] run 3: ok  fspy: 2 accesses. status: exit status: 0 
+[new1] run 1:  fspy: 5 accesses. status: signal: 11 (SIGSEGV) (core dumped) 
+[new1] run 2:  fspy: 5 accesses. status: signal: 11 (SIGSEGV) (core dumped) 
+[new1] run 3:  fspy: 5 accesses. status: signal: 11 (SIGSEGV) (core dumped) 
+[pr13] run 1: ok  fspy: 5 accesses. status: exit status: 0 
+[pr13] run 2: ok  fspy: 5 accesses. status: exit status: 0 
+[pr13] run 3: ok  fspy: 5 accesses. status: exit status: 0 
+[new2] run 1: ok  fspy: 5 accesses. status: exit status: 0 
+[new2] run 2: ok  fspy: 5 accesses. status: exit status: 0 
+[new2] run 3: ok  fspy: 5 accesses. status: exit status: 0 

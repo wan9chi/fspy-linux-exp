@@ -1,0 +1,13 @@
+M4 — Actions MAPS cases where untracked's sample missed bun's `bun.native` process → sampling artefact
+
+everton-dgn/boilerplate_solidjs c6-build and ted-too/relayit c3-build (Actions, x86-64), both `bun` builds.
+Actions peak mappings (process with the peak):
+  everton c6: untracked 408 (MainThread) | new1 1134 | main 1128 (bun.native) | new2 1135
+  relayit c3: untracked 705 (MainThread) | new1 1353 | main 1341 (bun.native) | new2 1354
+Rerun on the codespace (~/exp/triage/cs-maps.sh, lane t1, CPUs 0-1), 2 rounds × untracked, new1, main, new2:
+  everton round 1: untracked 401 (MainThread) | new1 1135 | main 1123 (bun.native) | new2 1135
+  everton round 2: untracked 1118 (bun.native) | new1 1132 | main 1122 | new2 1136
+  relayit round 1: untracked 704 (MainThread) | new1 1354 | main 1343 (bun.native) | new2 1353
+  relayit round 2: untracked 1332 (bun.native) | new1 1354 | main 1342 | new2 1354
+When untracked's samples catch `bun.native` it peaks within 1% of main and new. new is 10-12 mappings above main
+(the launcher image and its private stacks). The low untracked readings are samples that missed the process. No growth.

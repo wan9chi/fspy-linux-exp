@@ -1,0 +1,1267 @@
+[
+ {
+  "machine": "vm",
+  "repo": "SegaraRai/stillwind",
+  "case": "c3-stillwind-native-test",
+  "tags": "MISS_NEW:-",
+  "miss": 5,
+  "sampled": 5,
+  "cats": {
+   "build-state": 5
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "vm",
+  "repo": "agritheory/stonecrop",
+  "case": "c1-build",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "new-r1": 1
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "vm",
+  "repo": "aybinv7/capubridge",
+  "case": "c6-test-all",
+  "tags": "MISS_NEW:-",
+  "miss": 952,
+  "sampled": 200,
+  "cats": {
+   "build-state": 122,
+   "new-r1": 78
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "vm",
+  "repo": "pkc918/mpc-plus",
+  "case": "c1-build",
+  "tags": "MISS_NEW:-",
+  "miss": 0,
+  "sampled": 0,
+  "cats": {},
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "vm",
+  "repo": "sigle/sigle",
+  "case": "c2-e2e",
+  "tags": "NEW_COVERAGE|MISS_NEW:-",
+  "miss": 7,
+  "sampled": 7,
+  "cats": {
+   "random-name": 6,
+   "open": 1
+  },
+  "open": [
+   "Read /proc"
+  ],
+  "n_open": 1
+ },
+ {
+  "machine": "vm",
+  "repo": "stefvw93/weft",
+  "case": "c5-build-static",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "new-r1": 1
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "vm",
+  "repo": "theogmiguel/houston",
+  "case": "c3-build",
+  "tags": "MISS_NEW:-",
+  "miss": 10,
+  "sampled": 10,
+  "cats": {
+   "new2-elsewhere": 10
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "vm",
+  "repo": "videojs/video.js",
+  "case": "c5-site-api-docs-generate",
+  "tags": "MISS_NEW:-",
+  "miss": 36,
+  "sampled": 36,
+  "cats": {
+   "new2-elsewhere": 15,
+   "random-name": 21
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "Chia1104/solyx",
+  "case": "c1-solyx-kernel-build",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 454,
+  "sampled": 200,
+  "cats": {
+   "build-state": 54,
+   "new-r1": 146
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "OrbisK/vue-use-barcode-detection",
+  "case": "c3-docs-generate",
+  "tags": "MISS_NEW:-",
+  "miss": 83,
+  "sampled": 83,
+  "cats": {
+   "random-name": 75,
+   "open": 8
+  },
+  "open": [
+   "Read $REPO/docs/.output/public/_nuxt/BKWRd-dY.js",
+   "Read $REPO/docs/.output/public/_nuxt/C-x5B98g.js",
+   "Read $REPO/docs/.output/public/_nuxt/C3-eHLkh.js",
+   "Read $REPO/docs/.output/public/_nuxt/CXY-fOfX.js",
+   "Read $REPO/docs/.output/public/_nuxt/DpbkylUz.js",
+   "Read $REPO/docs/.output/public/_nuxt/MHFt2-hN.js",
+   "Read $REPO/docs/.output/public/_nuxt/_N2UktB-.js",
+   "Read $REPO/docs/.output/public/_nuxt/kw-Smqs2.js"
+  ],
+  "n_open": 8
+ },
+ {
+  "machine": "x86",
+  "repo": "SegaraRai/fetchlet",
+  "case": "c3-test-conformance",
+  "tags": "MISS_NEW:-",
+  "miss": 1961,
+  "sampled": 200,
+  "cats": {
+   "new-r1": 1,
+   "build-state": 199
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "SegaraRai/fraci",
+  "case": "c1-check",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "random-name": 1
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "SegaraRai/stillwind",
+  "case": "c3-stillwind-native-test",
+  "tags": "MISS_NEW:-",
+  "miss": 5,
+  "sampled": 5,
+  "cats": {
+   "build-state": 5
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "Threadlines/threadlines",
+  "case": "c6-test",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 267,
+  "sampled": 200,
+  "cats": {
+   "open": 23,
+   "random-name": 177
+  },
+  "open": [
+   "Mkdir $TMP/*/origin.git/./objects/tmp_objdir-incoming-ewpfsg/1b",
+   "Read $TMP/*/origin.git/./objects/tmp_objdir-incoming-ewpfsg/1b",
+   "Read $TMP/*/origin.git/./objects/tmp_objdir-incoming-ewpfsg/1b/*",
+   "Read $TMP/*/tFdNneq",
+   "Read $TMP/*/tJbiTfe",
+   "Read $TMP/*/tdxBKsp",
+   "Read $TMP/*/tgoscSh",
+   "Read $TMP/*/tisjXrr",
+   "Read $TMP/*/tnaBpZj",
+   "Read $TMP/*/tzImXuv",
+   "Read $TMP/threadlines-git-remote-AVBLTE/tWvamnt",
+   "ReadDir $TMP/*/origin.git/./objects/tmp_objdir-incoming-ewpfsg/1b",
+   "ReadWrite $TMP/*/origin.git/./objects/tmp_objdir-incoming-ewpfsg/1b/tmp_obj_9c611H",
+   "ReadWrite $TMP/*/origin.git/./objects/tmp_objdir-incoming-ewpfsg/1b/tmp_obj_w6EVH5",
+   "ReadWrite $TMP/*/tFdNneq",
+   "ReadWrite $TMP/*/tJbiTfe",
+   "ReadWrite $TMP/*/tdxBKsp",
+   "ReadWrite $TMP/*/tgoscSh",
+   "ReadWrite $TMP/*/tisjXrr",
+   "ReadWrite $TMP/*/tnaBpZj",
+   "ReadWrite $TMP/*/tzImXuv",
+   "ReadWrite $TMP/threadlines-git-remote-AVBLTE/tWvamnt",
+   "Write $TMP/*/origin.git/./objects/tmp_objdir-incoming-ewpfsg/1b/*"
+  ],
+  "n_open": 23
+ },
+ {
+  "machine": "x86",
+  "repo": "UnDuoMe/unduo.me",
+  "case": "c6-check-plugin",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 10,
+  "sampled": 10,
+  "cats": {
+   "build-state": 10
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "agritheory/stonecrop",
+  "case": "c1-build",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "new-r1": 1
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "antdv-next/x",
+  "case": "c1-docs-build",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "open": 1
+  },
+  "open": [
+   "Write $REPO/packages/docs/dist/assets/basic-Bcy-jMvj2.js"
+  ],
+  "n_open": 1
+ },
+ {
+  "machine": "x86",
+  "repo": "campdotdev/bones",
+  "case": "c5-build",
+  "tags": "MISS_NEW:-",
+  "miss": 1201,
+  "sampled": 200,
+  "cats": {
+   "open": 200
+  },
+  "open": [
+   "Read $HOME/browserslist-stats.json",
+   "Read $HOME/exp/browserslist-stats.json",
+   "Read $HOME/exp/lanes/browserslist-stats.json",
+   "Read $HOME/exp/lanes/x10/browserslist-stats.json",
+   "Read $HOME/exp/lanes/x10/work/browserslist-stats.json",
+   "Read $REPO/apps/browserslist-stats.json",
+   "Read $REPO/apps/demo/browserslist-stats.json",
+   "Read $REPO/apps/demo/static",
+   "Read $REPO/apps/demo/static/css",
+   "Read $REPO/browserslist-stats.json",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/aac",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/aac.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/abortcontroller",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/abortcontroller.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/ac3-ec3",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/ac3-ec3.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/accelerometer",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/accelerometer.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/addeventlistener",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/addeventlistener.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/alternate-stylesheet",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/alternate-stylesheet.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/ambient-light",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/ambient-light.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/apng",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/apng.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/array-find",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/array-find-index",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/array-find-index.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/array-find.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/array-flat",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/array-flat.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/array-includes",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/array-includes.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/arrow-functions",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/arrow-functions.js",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/asmjs",
+   "Read $REPO/node_modules/.pnpm/caniuse-lite@1.0.30001788/node_modules/caniuse-lite/data/features/asmjs.js"
+  ],
+  "n_open": 200
+ },
+ {
+  "machine": "x86",
+  "repo": "chlbri/new-package",
+  "case": "c5-ci",
+  "tags": "MISS_CANDIDATE:G7",
+  "miss": 12,
+  "sampled": 12,
+  "cats": {
+   "new2-elsewhere": 12
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "diegoavalon/pulse",
+  "case": "c3-build",
+  "tags": "MISS_NEW:-",
+  "miss": 4,
+  "sampled": 4,
+  "cats": {
+   "random-name": 4
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "diegoavalon/pulse",
+  "case": "c4-frontend-build",
+  "tags": "MISS_NEW:-",
+  "miss": 4,
+  "sampled": 4,
+  "cats": {
+   "open": 1,
+   "random-name": 3
+  },
+  "open": [
+   "Read $REPO/apps/frontend/build/_app/immutable/chunks/0nf8R-6q.js"
+  ],
+  "n_open": 1
+ },
+ {
+  "machine": "x86",
+  "repo": "dimaggi-ai/d4research",
+  "case": "c3-test-ui-regressions",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 30,
+  "sampled": 30,
+  "cats": {
+   "open": 8,
+   "random-name": 22
+  },
+  "open": [
+   "Read $TMP/d4-browser-test.OCRwa0/notes-workspace/.",
+   "Read $TMP/d4-browser-test.OCRwa0/notes-workspace/.claude/settings.json",
+   "Read $TMP/d4-browser-test.OCRwa0/notes-workspace/.claude/settings.local.json",
+   "Read /usr/lib/ssl/certs",
+   "Read /usr/lib/ssl/certs/cda39fac.0",
+   "Read /usr/lib/ssl/certs/e512321b.0",
+   "ReadDir $TMP/d4-browser-test.OCRwa0/notes-workspace/.claude/skills",
+   "ReadDir /usr/lib/ssl/certs"
+  ],
+  "n_open": 8
+ },
+ {
+  "machine": "x86",
+  "repo": "dimaggi-ai/d4research",
+  "case": "c4-test-ui-regression-guards",
+  "tags": "MISS_NEW:-",
+  "miss": 6,
+  "sampled": 6,
+  "cats": {
+   "new-r1": 3,
+   "random-name": 3
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "evcc-io/evcc",
+  "case": "c4-lint-i18n",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "random-name": 1
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "gajus/zod-compiler",
+  "case": "c1-ci",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 77,
+  "sampled": 77,
+  "cats": {
+   "random-name": 77
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "halo-dev/halo",
+  "case": "c1-api-client-gen",
+  "tags": "NEW_COVERAGE|MISS_CANDIDATE:G13",
+  "miss": 4,
+  "sampled": 4,
+  "cats": {
+   "random-name": 4
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "hamedniroomand/nuxt-layerscope",
+  "case": "c6-ready",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 37,
+  "sampled": 37,
+  "cats": {
+   "random-name": 21,
+   "open": 14,
+   "new-r1": 2
+  },
+  "open": [
+   "Mkdir $TMP/*/origin.git/./objects/tmp_objdir-incoming-DXZGFW/ce",
+   "Mkdir $TMP/*/origin.git/./objects/tmp_objdir-incoming-KCVDIK/a8",
+   "Read $TMP/*/origin.git/./objects/tmp_objdir-incoming-DXZGFW/ce",
+   "Read $TMP/*/origin.git/./objects/tmp_objdir-incoming-DXZGFW/ce/*",
+   "Read $TMP/*/origin.git/./objects/tmp_objdir-incoming-KCVDIK/a8",
+   "Read $TMP/*/origin.git/./objects/tmp_objdir-incoming-KCVDIK/a8/*",
+   "ReadDir $TMP/*/origin.git/./objects/tmp_objdir-incoming-DXZGFW/ce",
+   "ReadDir $TMP/*/origin.git/./objects/tmp_objdir-incoming-KCVDIK/a8",
+   "ReadWrite $TMP/*/origin.git/./objects/tmp_objdir-incoming-DXZGFW/ce/tmp_obj_GnZxmN",
+   "ReadWrite $TMP/*/origin.git/./objects/tmp_objdir-incoming-DXZGFW/ce/tmp_obj_jpAMn1",
+   "ReadWrite $TMP/*/origin.git/./objects/tmp_objdir-incoming-KCVDIK/a8/tmp_obj_VDrKJA",
+   "ReadWrite $TMP/*/origin.git/./objects/tmp_objdir-incoming-KCVDIK/a8/tmp_obj_nYYAMk",
+   "Write $TMP/*/origin.git/./objects/tmp_objdir-incoming-DXZGFW/ce/*",
+   "Write $TMP/*/origin.git/./objects/tmp_objdir-incoming-KCVDIK/a8/*"
+  ],
+  "n_open": 14
+ },
+ {
+  "machine": "x86",
+  "repo": "hyfdev/taffyjs",
+  "case": "c1-check-test",
+  "tags": "MISS_NEW:-",
+  "miss": 548,
+  "sampled": 200,
+  "cats": {
+   "build-state": 43,
+   "new-r1": 157
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "intlify/intlify",
+  "case": "c1-build",
+  "tags": "NEW_COVERAGE|MISS_NEW:-",
+  "miss": 424,
+  "sampled": 200,
+  "cats": {
+   "build-state": 47,
+   "open": 150,
+   "random-name": 3
+  },
+  "open": [
+   "Read $HOME/.cargo/bin/gnm",
+   "Read $HOME/.cargo/bin/gstrip",
+   "Read $HOME/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ctor-1.0.7/src/parse.rs",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/cc",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/.",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/cc",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/collect-ld",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/collect2",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/crtbeginS.o",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/crtendS.o",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/crti.o",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/crtn.o",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/gnm",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/gstrip",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libc.a",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libc.so",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libdl.a",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libdl.so",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libgcc.a",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libgcc.so",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libgcc_s.a",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libgcc_s.so",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libgcc_s.so.1",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/liblto_plugin.so",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libm.a",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libm.so",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libpthread.a",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libpthread.so",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/librt.a",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/librt.so",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libutil.a",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/libutil.so",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/lto-wrapper",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/nm",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/real-ld",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/specs",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/strip",
+   "Read $HOME/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/x86_64-linux-gnu/."
+  ],
+  "n_open": 150
+ },
+ {
+  "machine": "x86",
+  "repo": "jamiedavenport/policystack",
+  "case": "c3-test",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "open": 1
+  },
+  "open": [
+   "Write $TMP/*/src/policystack.gen.ts.229426-huafwnikgua.tmp"
+  ],
+  "n_open": 1
+ },
+ {
+  "machine": "x86",
+  "repo": "langgenius/dify",
+  "case": "c5-knip",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 3,
+  "sampled": 3,
+  "cats": {
+   "random-name": 3
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "langgenius/dify",
+  "case": "c6-e2e-web-build",
+  "tags": "NEW_COVERAGE|MISS_CANDIDATE:G13",
+  "miss": 5,
+  "sampled": 5,
+  "cats": {
+   "random-name": 5
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "lcweden/loudness-worklet",
+  "case": "c4-application-build",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "open": 1
+  },
+  "open": [
+   "Read $REPO/packages/application/build/_app/immutable/chunks/ChHpmr-x.js"
+  ],
+  "n_open": 1
+ },
+ {
+  "machine": "x86",
+  "repo": "lcweden/loudness-worklet",
+  "case": "c4-application-build",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "open": 1
+  },
+  "open": [
+   "Read $REPO/packages/application/build/_app/immutable/chunks/ChHpmr-x.js"
+  ],
+  "n_open": 1
+ },
+ {
+  "machine": "x86",
+  "repo": "liangmiQwQ/vue-oxlint-toolkit",
+  "case": "c1-vue-oxlint-toolkit-build-debug",
+  "tags": "FIXED:MAPS(gone in both)|MISS_CANDIDATE:G13",
+  "miss": 349,
+  "sampled": 200,
+  "cats": {
+   "build-state": 36,
+   "new-r1": 161,
+   "open": 3
+  },
+  "open": [
+   "Read $TMP/cc0MHTHo.res",
+   "Read $TMP/cctTXoiv.cdtor.o",
+   "Read $TMP/ccuoOhYf.cdtor.c"
+  ],
+  "n_open": 3
+ },
+ {
+  "machine": "x86",
+  "repo": "marimo-team/marimohub",
+  "case": "c2-test",
+  "tags": "NEW_COVERAGE|MISS_CANDIDATE:G13",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "open": 1
+  },
+  "open": [
+   "Write $TMP/*/_system/snapshots/snap-eabtpenznkhrsyde.json"
+  ],
+  "n_open": 1
+ },
+ {
+  "machine": "x86",
+  "repo": "markdown-confluence/markdown-confluence",
+  "case": "c6-test-integration",
+  "tags": "MISS_NEW:-",
+  "miss": 2,
+  "sampled": 2,
+  "cats": {
+   "open": 2
+  },
+  "open": [
+   "Mkdir $TOOLS/pnpm-store/v11/files/9a",
+   "Read $TOOLS/pnpm-store/v11/files/9a"
+  ],
+  "n_open": 2
+ },
+ {
+  "machine": "x86",
+  "repo": "nightire/ainotation",
+  "case": "c5-ainotation-vite-test",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "open": 1
+  },
+  "open": [
+   "Read $TMP/*/service/connection.json (deleted)"
+  ],
+  "n_open": 1
+ },
+ {
+  "machine": "x86",
+  "repo": "nkzw-tech/fate",
+  "case": "c2-build-docs",
+  "tags": "MISS_NEW:-",
+  "miss": 4,
+  "sampled": 4,
+  "cats": {
+   "random-name": 4
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "nkzw-tech/fate",
+  "case": "c3-build-api-docs",
+  "tags": "MISS_NEW:-",
+  "miss": 4,
+  "sampled": 4,
+  "cats": {
+   "random-name": 4
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "qntx/nostr",
+  "case": "c2-build",
+  "tags": "MISS_NEW:-",
+  "miss": 3,
+  "sampled": 3,
+  "cats": {
+   "new2-elsewhere": 3
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "soybeanjs/vean-ui",
+  "case": "c1-build-ui",
+  "tags": "MISS_NEW:-",
+  "miss": 8,
+  "sampled": 8,
+  "cats": {
+   "random-name": 8
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "soybeanjs/vean-ui",
+  "case": "c2-build-docs",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 18,
+  "sampled": 18,
+  "cats": {
+   "random-name": 18
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "ubugeeei-prod/oxlint-plugins",
+  "case": "c3-build-workspace",
+  "tags": "MISS_NEW:-",
+  "miss": 4591,
+  "sampled": 200,
+  "cats": {
+   "build-state": 200
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "unplugin/unplugin-turbo-console",
+  "case": "c1-build",
+  "tags": "MISS_NEW:-",
+  "miss": 7,
+  "sampled": 7,
+  "cats": {
+   "random-name": 6,
+   "new-r1": 1
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "usekaneo/kaneo",
+  "case": "c2-test",
+  "tags": "MISS_NEW:-",
+  "miss": 2,
+  "sampled": 2,
+  "cats": {
+   "new-r1": 2
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "videojs/video.js",
+  "case": "c1-videojs-e2e-prepare-player",
+  "tags": "MISS_NEW:-",
+  "miss": 15,
+  "sampled": 15,
+  "cats": {
+   "new-r1": 3,
+   "new2-elsewhere": 12
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "x86",
+  "repo": "vuejs-ai/vue-tui",
+  "case": "c1-check",
+  "tags": "MISS_CANDIDATE:G7+G9|MAIN_FAIL_GONE",
+  "miss": 74,
+  "sampled": 74,
+  "cats": {
+   "random-name": 74
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "Chia1104/solyx",
+  "case": "c1-solyx-kernel-build",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 382,
+  "sampled": 200,
+  "cats": {
+   "build-state": 62,
+   "new-r1": 115,
+   "open": 23
+  },
+  "open": [
+   "Read $TMP/cc9O4ZJK.res",
+   "Read $TMP/ccR5iWZR.cdtor.c",
+   "Read $TMP/ccWxpT2R.cdtor.o",
+   "Read /lib/aarch64-linux-gnu/13/.",
+   "Read /lib/aarch64-linux-gnu/libmvec.so.1",
+   "Read /usr/bin/aarch64-linux-gnu-gcc-13",
+   "Read /usr/bin/aarch64-linux-gnu-ld.bfd",
+   "Read /usr/lib/aarch64-linux-gnu/13/.",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/.",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../.",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/bin/.",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/bin/aarch64-linux-gnu/.",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/bin/aarch64-linux-gnu/13/.",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/.",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/.",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/crti.o",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/crtn.o",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/aarch64-linux-gnu/.",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/aarch64-linux-gnu/13/.",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/aarch64-linux-gnu/13/crti.o",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/aarch64-linux-gnu/13/crtn.o",
+   "Read /usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/aarch64-linux-gnu/13/specs"
+  ],
+  "n_open": 23
+ },
+ {
+  "machine": "arm",
+  "repo": "PluxelJS/pluxel",
+  "case": "c4-workspace-build",
+  "tags": "MISS_NEW:-",
+  "miss": 2,
+  "sampled": 2,
+  "cats": {
+   "build-state": 2
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "PluxelJS/pluxel",
+  "case": "c6-workspace-typecheck",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "build-state": 1
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "SegaraRai/fetchlet",
+  "case": "c3-test-conformance",
+  "tags": "NEW_COVERAGE|MISS_NEW:-",
+  "miss": 1956,
+  "sampled": 200,
+  "cats": {
+   "new-r1": 1,
+   "build-state": 199
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "SegaraRai/fraci",
+  "case": "c1-check",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "random-name": 1
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "SegaraRai/stillwind",
+  "case": "c3-stillwind-native-test",
+  "tags": "MISS_NEW:-",
+  "miss": 5,
+  "sampled": 5,
+  "cats": {
+   "build-state": 5
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "agritheory/stonecrop",
+  "case": "c1-build",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "new-r1": 1
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "brandhaug/b2b-saas-starter",
+  "case": "c6-test",
+  "tags": "NEW_COVERAGE|MISS_CANDIDATE:G7+G9",
+  "miss": 96,
+  "sampled": 96,
+  "cats": {
+   "open": 96
+  },
+  "open": [
+   "Mkdir $REPO/apps/web/.context/client-boundary-GJDLNM/.tanstack",
+   "Mkdir $REPO/apps/web/.context/client-boundary-GJDLNM/.tanstack/tmp",
+   "Mkdir $REPO/apps/web/.context/client-boundary-GJDLNM/shared",
+   "Mkdir $REPO/apps/web/.context/client-boundary-GJDLNM/src",
+   "Mkdir $REPO/apps/web/.context/client-boundary-GJDLNM/src/routes",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.env",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.env.local",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.env.production",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.env.production.local",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.postcssrc",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.postcssrc.cjs",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.postcssrc.cts",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.postcssrc.js",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.postcssrc.json",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.postcssrc.mjs",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.postcssrc.mts",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.postcssrc.ts",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.postcssrc.yaml",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.postcssrc.yml",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.tanstack",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/.tanstack/tmp",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/deno.json",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/deno.jsonc",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/dist/client",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/lerna.json",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/node_modules",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/node_modules/@mdx-js/rollup/package.json",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/node_modules/@tanstack/react-start/package.json",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/node_modules/vite/package.json",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/package.json",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/pnpm-workspace.yaml",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/postcss.config.cjs",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/postcss.config.cts",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/postcss.config.js",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/postcss.config.mjs",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/postcss.config.mts",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/postcss.config.ts",
+   "Read $REPO/apps/web/.context/client-boundary-GJDLNM/public"
+  ],
+  "n_open": 96
+ },
+ {
+  "machine": "arm",
+  "repo": "evcc-io/evcc",
+  "case": "c4-lint-i18n",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "random-name": 1
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "frontsail-ai/aspicio",
+  "case": "c3-aspicio-demo-e2e",
+  "tags": "NEW_COVERAGE|MISS_NEW:-",
+  "miss": 128,
+  "sampled": 128,
+  "cats": {
+   "build-state": 125,
+   "random-name": 2,
+   "open": 1
+  },
+  "open": [
+   "Read $REPO/apps/demo/project#chromium"
+  ],
+  "n_open": 1
+ },
+ {
+  "machine": "arm",
+  "repo": "gajus/zod-compiler",
+  "case": "c1-ci",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 58,
+  "sampled": 58,
+  "cats": {
+   "random-name": 58
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "halo-dev/halo",
+  "case": "c1-api-client-gen",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 4,
+  "sampled": 4,
+  "cats": {
+   "random-name": 4
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "hamedniroomand/nuxt-layerscope",
+  "case": "c6-ready",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 21,
+  "sampled": 21,
+  "cats": {
+   "random-name": 14,
+   "open": 7
+  },
+  "open": [
+   "Mkdir $TMP/*/origin.git/./objects/tmp_objdir-incoming-fnxzvi/ce",
+   "Read $TMP/*/origin.git/./objects/tmp_objdir-incoming-fnxzvi/ce",
+   "Read $TMP/*/origin.git/./objects/tmp_objdir-incoming-fnxzvi/ce/*",
+   "ReadDir $TMP/*/origin.git/./objects/tmp_objdir-incoming-fnxzvi/ce",
+   "ReadWrite $TMP/*/origin.git/./objects/tmp_objdir-incoming-fnxzvi/ce/tmp_obj_T1KPny",
+   "ReadWrite $TMP/*/origin.git/./objects/tmp_objdir-incoming-fnxzvi/ce/tmp_obj_VeibaC",
+   "Write $TMP/*/origin.git/./objects/tmp_objdir-incoming-fnxzvi/ce/*"
+  ],
+  "n_open": 7
+ },
+ {
+  "machine": "arm",
+  "repo": "langgenius/dify",
+  "case": "c5-knip",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 3,
+  "sampled": 3,
+  "cats": {
+   "random-name": 3
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "langgenius/dify",
+  "case": "c6-e2e-web-build",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 5,
+  "sampled": 5,
+  "cats": {
+   "random-name": 5
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "lcweden/loudness-worklet",
+  "case": "c4-application-build",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "random-name": 1
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "load-game/gamedev",
+  "case": "c6-test",
+  "tags": "MISS_CANDIDATE:G13",
+  "miss": 4,
+  "sampled": 4,
+  "cats": {
+   "random-name": 4
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "mangowm/mangowm.github.io",
+  "case": "c3-showcase-generate",
+  "tags": "MISS_NEW:-",
+  "miss": 224,
+  "sampled": 200,
+  "cats": {
+   "open": 200
+  },
+  "open": [
+   "Write $REPO/apps/site/public/showcase/Alexxami-screenshot-508bd53880-1080.webp",
+   "Write $REPO/apps/site/public/showcase/Alexxami-screenshot-508bd53880-1440.webp",
+   "Write $REPO/apps/site/public/showcase/Alexxami-screenshot-508bd53880-480.webp",
+   "Write $REPO/apps/site/public/showcase/Alexxami-screenshot-508bd53880-768.webp",
+   "Write $REPO/apps/site/public/showcase/DizzyJune-1-d39f3a8ad5-1080.webp",
+   "Write $REPO/apps/site/public/showcase/DizzyJune-1-d39f3a8ad5-1440.webp",
+   "Write $REPO/apps/site/public/showcase/DizzyJune-1-d39f3a8ad5-1920.webp",
+   "Write $REPO/apps/site/public/showcase/DizzyJune-1-d39f3a8ad5-480.webp",
+   "Write $REPO/apps/site/public/showcase/DizzyJune-1-d39f3a8ad5-768.webp",
+   "Write $REPO/apps/site/public/showcase/DreamMaoMao-screenshot-c5a42bef16-1080.webp",
+   "Write $REPO/apps/site/public/showcase/DreamMaoMao-screenshot-c5a42bef16-1440.webp",
+   "Write $REPO/apps/site/public/showcase/DreamMaoMao-screenshot-c5a42bef16-1920.webp",
+   "Write $REPO/apps/site/public/showcase/DreamMaoMao-screenshot-c5a42bef16-480.webp",
+   "Write $REPO/apps/site/public/showcase/DreamMaoMao-screenshot-c5a42bef16-768.webp",
+   "Write $REPO/apps/site/public/showcase/KueBrto-image-78abe23402-1024.webp",
+   "Write $REPO/apps/site/public/showcase/KueBrto-image-78abe23402-480.webp",
+   "Write $REPO/apps/site/public/showcase/KueBrto-image-78abe23402-768.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-1-ef777cd62d-1080.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-1-ef777cd62d-1440.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-1-ef777cd62d-1920.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-1-ef777cd62d-480.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-1-ef777cd62d-768.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-2-5dd1c2d474-1080.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-2-5dd1c2d474-1440.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-2-5dd1c2d474-1920.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-2-5dd1c2d474-480.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-2-5dd1c2d474-768.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-3-4ad198f877-1080.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-3-4ad198f877-1440.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-3-4ad198f877-1920.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-3-4ad198f877-480.webp",
+   "Write $REPO/apps/site/public/showcase/LilacShades-3-4ad198f877-768.webp",
+   "Write $REPO/apps/site/public/showcase/Matko802-screenshot-e9bfb2a9e1-1080.webp",
+   "Write $REPO/apps/site/public/showcase/Matko802-screenshot-e9bfb2a9e1-1440.webp",
+   "Write $REPO/apps/site/public/showcase/Matko802-screenshot-e9bfb2a9e1-1920.webp",
+   "Write $REPO/apps/site/public/showcase/Matko802-screenshot-e9bfb2a9e1-480.webp",
+   "Write $REPO/apps/site/public/showcase/Matko802-screenshot-e9bfb2a9e1-768.webp",
+   "Write $REPO/apps/site/public/showcase/Senderman-image-7d830a1c04-1080.webp",
+   "Write $REPO/apps/site/public/showcase/Senderman-image-7d830a1c04-1440.webp",
+   "Write $REPO/apps/site/public/showcase/Senderman-image-7d830a1c04-1920.webp"
+  ],
+  "n_open": 200
+ },
+ {
+  "machine": "arm",
+  "repo": "nkzw-tech/fate",
+  "case": "c2-build-docs",
+  "tags": "MISS_NEW:-",
+  "miss": 4,
+  "sampled": 4,
+  "cats": {
+   "random-name": 4
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "nkzw-tech/fate",
+  "case": "c3-build-api-docs",
+  "tags": "MISS_NEW:-",
+  "miss": 4,
+  "sampled": 4,
+  "cats": {
+   "random-name": 4
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "pkc918/mpc-plus",
+  "case": "c1-build",
+  "tags": "MISS_NEW:-",
+  "miss": 1,
+  "sampled": 1,
+  "cats": {
+   "open": 1
+  },
+  "open": [
+   "Read $REPO/packages/xhs/dist/node_modules"
+  ],
+  "n_open": 1
+ },
+ {
+  "machine": "arm",
+  "repo": "silen-z/fiveway",
+  "case": "c2-ci",
+  "tags": "MISS_NEW:-",
+  "miss": 5,
+  "sampled": 5,
+  "cats": {
+   "new-r1": 5
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "theogmiguel/houston",
+  "case": "c3-build",
+  "tags": "MISS_CANDIDATE:G7",
+  "miss": 3,
+  "sampled": 3,
+  "cats": {
+   "new2-elsewhere": 3
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "ubugeeei-prod/oxlint-plugins",
+  "case": "c3-build-workspace",
+  "tags": "NEW_COVERAGE|MISS_NEW:-",
+  "miss": 4526,
+  "sampled": 200,
+  "cats": {
+   "build-state": 200
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "usekaneo/kaneo",
+  "case": "c2-test",
+  "tags": "MISS_NEW:-",
+  "miss": 2,
+  "sampled": 2,
+  "cats": {
+   "new-r1": 2
+  },
+  "open": [],
+  "n_open": 0
+ },
+ {
+  "machine": "arm",
+  "repo": "videojs/video.js",
+  "case": "c1-videojs-e2e-prepare-player",
+  "tags": "MISS_NEW:-",
+  "miss": 11,
+  "sampled": 11,
+  "cats": {
+   "new2-elsewhere": 11
+  },
+  "open": [],
+  "n_open": 0
+ }
+]

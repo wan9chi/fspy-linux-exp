@@ -1,0 +1,7 @@
+# Decisions — report (ROUND-2-REPORT.md draft)
+- 2026-12-13T01:10Z Criterion 6 marked "FAIL on the letter (cosmetic); supervisor to decide" instead of PASS or FAIL. Why: the fexecve comm difference on kernels before 6.14 (E2, E4) is not one of D4's accepted limits, LOG 18:18Z left its severity to the report, and the verdict is NOT READY because of B8 either way.
+- 2026-12-13T01:10Z Criterion 7 marked PASS from the §4.3 scan alone, with the sweep cross-check noted as pending. Why: the criterion is defined as "§4.3: no corpus repo depends on D1's residual", and the scan answers it completely; the sweep only adds runtime evidence.
+- 2026-12-13T01:10Z Sweep placeholders carry the interim SWEEP.md (00:30Z) numbers, labelled interim. Why: the brief asks for placeholders; the interim figures help the supervisor see what to confirm, and the label keeps them from being read as final.
+- 2026-12-13T01:10Z B7 is not counted against criterion 2, following decisions-integ 19:25Z. Why: 0/1,500 at `vp run` level on all five target machines; the exposure is multi-threaded embedders (a follow-up).
+- 2026-12-13T01:10Z B8 counted against criteria 2 and 8, not 6 or 3. Why: found by targeted repros and E1 step 1, not by a §4 probe; NEW1 has it too, so it is not a NEW1→NEW2 regression (criterion 3).
+- 2026-12-13T01:10Z E5's A1 recorded as "not found" for the N2 runner itself. Why: no A1 C-repro run on ubuntu-24.04-arm appears in the results; only the probe suite's altstack rows (which exercise the same mechanism) ran there.

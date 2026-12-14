@@ -1,0 +1,15 @@
+M5 — liangmiQwQ/vue-oxlint-toolkit c1 and ueberBrot/monque c3 MAPS (Actions, x86-64) → cold run / single outlier
+
+Actions peak mappings:
+  liangmi c1-vue-oxlint-toolkit-build-debug: untracked 289 (47 s) | new1 967 | main 985 | new2 966 (all ~2-3 s)
+  monque c3-generate-api: untracked 5714 | new1 6117 | main 5912 | new2 9026   (threshold 5714 × 1.5 + 200 = 8771)
+Codespace reruns (~/exp/triage/cs-maps2.sh, lane t2, CPUs 2-3), 2 rounds × untracked, new1, main, new2:
+  liangmi round 1: untracked 923 (71.6 s, cold) | new1 958 | main 946 | new2 980
+  liangmi round 2: untracked 1001 (2.6 s)       | new1 945 | main 1023 | new2 1021
+  monque round 1:  untracked 3593 | new1 3671 | main 3614 | new2 3640
+  monque round 2:  untracked 3618 | new1 3639 | main 3687 | new2 3751
+liangmi: Actions' untracked was the first, cold run (47 s against ~2 s for the others), whose peak fell in a different
+phase. A warm untracked run peaks at 1001, between new and main. No growth.
+monque: on the codespace every mode exits 1 in the same place (astro sync fails in the Starlight integration), so
+the workload is shorter than on Actions. All four modes still agree within 4%. On Actions only new2 is high; new1
+is 3.5% above main. This is a single-sample outlier, and no rerun reproduces it.

@@ -1,0 +1,24 @@
+B4 — Other processes see fspy's launcher as a traced program's executable and name (/proc/<pid>/exe, comm)
+
+Real case: ItsWendell/palot c2-test (Actions, x86-64, commit d716301b816b), `vp run --no-cache --filter @palot/desktop test`.
+untracked 2/2 and main 1/1 pass; new1, new2, new_r fail the same 3 tests of apps/desktop
+scripts/linux-install-lifecycle.test.ts (out of 6252): "expected [] to deeply equal [ 189972 ]". The helper under test
+(apps/desktop/scripts/linux-install-lifecycle.ts, installedLinuxProcesses) scans /proc and keeps PIDs whose
+`readlink("/proc/<pid>/exe")` equals the installed executable, then checks /proc/<pid>/cmdline. Under new no process
+matches.
+
+Mechanism (NEW e6699521, crates/fspy/README.md): fspy spawns the freestanding launcher (fspy_preload_linux,
+materialized as /tmp/vp_run-<uid>/fspy_preload_<hash>) in place of every program, and the launcher loads the program
+in-process. The kernel's view stays the launcher's: /proc/<pid>/exe → the launcher file, /proc/<pid>/comm →
+"fspy_preload_<h" (15 chars). A process reading its own /proc/self/exe gets the program (fix D); other processes don't.
+cmdline is the program's.
+
+Repro (codespace x86-64, kernel 6.8.0-1070-azure; same on any Linux):
+  fspy-cli-new -o /dev/null /bin/sh -c 'sleep 3 & sleep 0.5; readlink /proc/$!/exe; cat /proc/$!/comm'
+      → /tmp/vp_run-1000/fspy_preload_82b8d8dcd7bb6e185fe8630302616810, fspy_preload_82
+  /bin/sh -c '...same...'  and  fspy-cli-main ...      → /usr/bin/sleep, sleep
+  From an untracked observer, `fspy-cli-new -o /dev/null /usr/bin/sleep 4.321 &`:
+      exe=/tmp/vp_run-1000/fspy_preload_82b8d8dcd7bb6e185fe8630302616810 comm=fspy_preload_82 cmdline=/usr/bin/sleep 4.321
+Consequences beyond palot: anything that finds processes by executable path or name (pgrep -x/pidof/killall/ps -C,
+process-singleton and "is my app running" checks) misses programs running under new; `ps` shows fspy_preload_* for
+programs that don't set their own thread name.

@@ -1,0 +1,17 @@
+F2 — kenn-io/forge c1-check FLAKY (codespace, x86-64) → the program exits 130 without fspy too
+
+Case: `vp run --no-cache -w check` (CI lint job). Soak: untracked, new1, main pass; new2 rc 130; reruns untracked_r and
+new_r pass. In new2 the last step, `node node_modules/@effect/language-service/cli.js diagnostics --project
+tsconfig.json --format text --severity error` (@effect/language-service 0.87.5), printed nothing and exited 130; vp
+propagated it ("4/5 successful"). new2's wall was 206 s vs 228–288 s for the other five runs.
+
+Exit 130 here is the CLI's own code, not a signal from the harness (it only sends SIGKILL; disk_abort unset):
+Effect's runMain (effect 4.0.5, Runtime.defaultTeardown) exits 130 when the main fiber ends with an interrupt-only
+cause, which happens on SIGINT/SIGTERM or an internal interruption.
+
+Triage (codespace lane t1, same prepared checkout and lane env, the step run alone at nice 19 while the two soak lanes
+were busy, load average ≈ 10.5 on 4 CPUs; ~/exp/triage/forge-effect.sh, results in ~/exp/triage/forge-effect.txt):
+  untracked run 1: rc 130 after 335 s, empty stdout and stderr — the same failure with no tracer at all.
+  (further rounds: see below)
+
+Verdict: program behaviour under load (reproduced untracked), not caused by the new backend.

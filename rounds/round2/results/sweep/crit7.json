@@ -1,0 +1,1037 @@
+{
+ "flagged_repos": 78,
+ "flagged_repos_with_r2_results": 78,
+ "cases": 801,
+ "verdicts": {
+  "same": 705,
+  "MAIN_FAIL_NEW": 19,
+  "MISS_NEW": 10,
+  "FIXED": 6,
+  "NOT_RUN": 22,
+  "ENV_FAIL_NEW": 5,
+  "MAIN_FAIL_GONE": 3,
+  "FIX_REGRESSION": 2,
+  "DRIFT": 2,
+  "MISS_MATCHED": 6,
+  "MISS_CANDIDATE": 9,
+  "NEW_COVERAGE": 12
+ },
+ "bad_cases": [
+  {
+   "machine": "vm",
+   "repo": "AndersCan/mantaq",
+   "case": "c1-ready",
+   "r1_classes": "FLAKY|MAIN_FAIL",
+   "r2_classes": "FLAKY|MAIN_FAIL",
+   "new1_classes": "FLAKY",
+   "verdict": "same"
+  },
+  {
+   "machine": "vm",
+   "repo": "cloudflare/vinext",
+   "case": "c4-cloudflare-workers-response-s",
+   "r1_classes": "PASS|MISS_KIND|EXTRA",
+   "r2_classes": "FLAKY",
+   "new1_classes": "PASS",
+   "verdict": "FIX_REGRESSION"
+  },
+  {
+   "machine": "vm",
+   "repo": "halo-dev/halo",
+   "case": "c4-app-test-unit",
+   "r1_classes": "BREAK|MAIN_FAIL",
+   "r2_classes": "FLAKY|MAIN_FAIL",
+   "new1_classes": "FLAKY",
+   "verdict": "DRIFT"
+  },
+  {
+   "machine": "x86",
+   "repo": "AndersCan/mantaq",
+   "case": "c1-ready",
+   "r1_classes": "FLAKY|MAIN_FAIL",
+   "r2_classes": "FLAKY|MAIN_FAIL",
+   "new1_classes": "FLAKY",
+   "verdict": "same"
+  },
+  {
+   "machine": "x86",
+   "repo": "Lingwcy/eta",
+   "case": "c4-eta-bot-test",
+   "r1_classes": "BREAK|SLOW",
+   "r2_classes": "BREAK|SLOW",
+   "new1_classes": "BREAK|SLOW",
+   "verdict": "same"
+  },
+  {
+   "machine": "x86",
+   "repo": "Lingwcy/eta",
+   "case": "c5-eta-bot-verify-package",
+   "r1_classes": "BREAK",
+   "r2_classes": "BREAK",
+   "new1_classes": "BREAK",
+   "verdict": "same"
+  },
+  {
+   "machine": "arm",
+   "repo": "AndersCan/mantaq",
+   "case": "c1-ready",
+   "r1_classes": "FLAKY|MAIN_FAIL",
+   "r2_classes": "FLAKY|MAIN_FAIL",
+   "new1_classes": "FLAKY",
+   "verdict": "same"
+  },
+  {
+   "machine": "arm",
+   "repo": "Threadlines/threadlines",
+   "case": "c6-test",
+   "r1_classes": "ENV_FAIL",
+   "r2_classes": "FLAKY",
+   "new1_classes": "PASS",
+   "verdict": "FIX_REGRESSION"
+  },
+  {
+   "machine": "arm",
+   "repo": "marimo-team/marimohub",
+   "case": "c2-test",
+   "r1_classes": "PASS|MISS_KIND|EXTRA",
+   "r2_classes": "FLAKY|MAIN_FAIL",
+   "new1_classes": "FLAKY",
+   "verdict": "DRIFT"
+  }
+ ],
+ "repos": {
+  "0xethen/bogey": {
+   "classes": {
+    "inside_tree": 1
+   },
+   "mechanisms": [
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "10xdev4u-alt/openbuff": {
+   "classes": {
+    "doc_mention": 7,
+    "not_a_lookup": 3,
+    "inside_tree": 2
+   },
+   "mechanisms": [
+    "cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "851-labs/tokenmaxxing": {
+   "classes": {
+    "outside_tree": 1,
+    "inside_tree": 2
+   },
+   "mechanisms": [
+    "cmdline",
+    "comm"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "Absterrg0/Kurambit": {
+   "classes": {
+    "doc_mention": 2,
+    "not_a_lookup": 10,
+    "inside_tree": 8
+   },
+   "mechanisms": [
+    "cmdline",
+    "cwd",
+    "exe",
+    "exe+cmdline",
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "AndersCan/justus": {
+   "classes": {
+    "inside_tree": 2,
+    "not_a_lookup": 3,
+    "remote": 1,
+    "outside_tree": 4
+   },
+   "mechanisms": [
+    "comm+cmdline",
+    "ppid+cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "AndersCan/mantaq": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "AnnaSuSu/Cadro": {
+   "classes": {
+    "doc_mention": 2,
+    "not_a_lookup": 5,
+    "self": 2,
+    "inside_tree": 9,
+    "outside_tree": 2
+   },
+   "mechanisms": [
+    "cmdline",
+    "exe",
+    "pgid",
+    "ppid+cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "AnnaSuSu/Cadro:apps/desktop/src/backend/LinuxProcessIdentity.ts",
+    "AnnaSuSu/Cadro:apps/server/src/daemon/pinnedRuntime.ts"
+   ]
+  },
+  "AnthonyFangqing/agentic-ctf-solver-public": {
+   "classes": {
+    "not_a_lookup": 2,
+    "inside_tree": 1,
+    "doc_mention": 1
+   },
+   "mechanisms": [
+    "cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "ItsWendell/palot": {
+   "classes": {
+    "inside_tree": 2,
+    "outside_tree": 4
+   },
+   "mechanisms": [
+    "exe"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "ItsWendell/palot:apps/desktop/scripts/linux-install-lifecycle.ts"
+   ]
+  },
+  "JPSAUD501/j3-bots": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "KOU050223/animeishi": {
+   "classes": {
+    "outside_tree": 9
+   },
+   "mechanisms": [
+    "cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "Lingwcy/eta": {
+   "classes": {
+    "inside_tree": 1
+   },
+   "mechanisms": [
+    "cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "Mr-Dark-debug/Moonfold": {
+   "classes": {
+    "doc_mention": 2,
+    "not_a_lookup": 5,
+    "inside_tree": 8,
+    "remote": 2,
+    "outside_tree": 1,
+    "self": 2
+   },
+   "mechanisms": [
+    "cmdline",
+    "exe",
+    "ppid+cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "Mr-Dark-debug/Moonfold:apps/server/src/cloud/pinnedRuntime.ts"
+   ]
+  },
+  "Phoenixmatrix/timelines": {
+   "classes": {
+    "outside_tree": 2,
+    "self": 4,
+    "not_a_lookup": 1
+   },
+   "mechanisms": [
+    "exe+cwd+maps"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "Phoenixmatrix/timelines:tools/agent/browsers.ts"
+   ]
+  },
+  "ScoreSaber/encore": {
+   "classes": {
+    "outside_tree": 1,
+    "remote": 1
+   },
+   "mechanisms": [
+    "exe"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "ScoreSaber/encore:apps/main/src/modules/stores/main/steam-client.ts"
+   ]
+  },
+  "Sdju/projector": {
+   "classes": {
+    "inside_tree": 4
+   },
+   "mechanisms": [
+    "cwd"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "Threadlines/threadlines": {
+   "classes": {
+    "doc_mention": 4,
+    "not_a_lookup": 4,
+    "outside_tree": 4,
+    "inside_tree": 3
+   },
+   "mechanisms": [
+    "cmdline",
+    "ppid+cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "ZelinZhu-Richard/z9code": {
+   "classes": {
+    "doc_mention": 2,
+    "not_a_lookup": 5,
+    "inside_tree": 10,
+    "remote": 2,
+    "self": 2,
+    "outside_tree": 2
+   },
+   "mechanisms": [
+    "cmdline",
+    "exe",
+    "pgid",
+    "ppid+cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "ZelinZhu-Richard/z9code:apps/desktop/src/backend/LinuxProcessIdentity.ts",
+    "ZelinZhu-Richard/z9code:apps/server/src/service/pinnedRuntime.ts"
+   ]
+  },
+  "adihex/agentx": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "agritheory/stonecrop": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "allure-framework/allure-js": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "allure-framework/allure3": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "antdv-next/x": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "areal-project/AReaL-Harness": {
+   "classes": {
+    "inside_tree": 1,
+    "outside_tree": 4
+   },
+   "mechanisms": [
+    "cmdline",
+    "exe"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "boardsesh/boardsesh": {
+   "classes": {
+    "doc_mention": 2,
+    "inside_tree": 6,
+    "outside_tree": 1,
+    "remote": 4,
+    "self": 5
+   },
+   "mechanisms": [
+    "comm",
+    "fd",
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "boburning/portcove": {
+   "classes": {
+    "inside_tree": 46,
+    "self": 9,
+    "not_a_lookup": 9
+   },
+   "mechanisms": [
+    "exe",
+    "exe+fd",
+    "ns",
+    "ppid",
+    "title"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "braintrustdata/braintrust-sdk-javascript": {
+   "classes": {
+    "outside_tree": 10
+   },
+   "mechanisms": [
+    "cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "cascivo/cascivo": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "chenxin-yan/crust": {
+   "classes": {
+    "self": 3,
+    "inside_tree": 3
+   },
+   "mechanisms": [
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "cloudflare/cloudflare-os": {
+   "classes": {
+    "inside_tree": 3
+   },
+   "mechanisms": [
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "cloudflare/cloudflare-os-workshop": {
+   "classes": {
+    "inside_tree": 3
+   },
+   "mechanisms": [
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "cloudflare/vinext": {
+   "classes": {
+    "inside_tree": 4,
+    "outside_tree": 1
+   },
+   "mechanisms": [
+    "pgid",
+    "ppid",
+    "uid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "deathemperor/infinitus": {
+   "classes": {
+    "doc_mention": 2,
+    "not_a_lookup": 5,
+    "inside_tree": 10,
+    "remote": 2,
+    "outside_tree": 30,
+    "self": 2
+   },
+   "mechanisms": [
+    "cmdline",
+    "comm+cmdline",
+    "exe",
+    "pgid",
+    "ppid+cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "deathemperor/infinitus:apps/desktop/src/backend/LinuxProcessIdentity.ts",
+    "deathemperor/infinitus:apps/server/src/cloud/pinnedRuntime.ts"
+   ]
+  },
+  "dimaggi-ai/d4research": {
+   "classes": {
+    "not_a_lookup": 5,
+    "doc_mention": 3,
+    "inside_tree": 10,
+    "remote": 2,
+    "self": 2,
+    "outside_tree": 1
+   },
+   "mechanisms": [
+    "cmdline",
+    "exe",
+    "pgid",
+    "ppid+cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "dimaggi-ai/d4research:apps/server/src/cloud/pinnedRuntime.ts"
+   ]
+  },
+  "dmmulroy/overseer": {
+   "classes": {
+    "inside_tree": 1
+   },
+   "mechanisms": [
+    "cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "eersnington/sideffect": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "evcc-io/evcc": {
+   "classes": {
+    "outside_tree": 2
+   },
+   "mechanisms": [
+    "uid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "fguitton/vscode-gedcom": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "freecorps/freecorpsNFE": {
+   "classes": {
+    "outside_tree": 2
+   },
+   "mechanisms": [
+    "exe",
+    "exe+cwd"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "freecorps/freecorpsNFE:scripts/lib/worktree/exec.mjs",
+    "freecorps/freecorpsNFE:scripts/lib/worktree/orphans.mjs"
+   ]
+  },
+  "gannonh/kata-code": {
+   "classes": {
+    "not_a_lookup": 9,
+    "inside_tree": 10
+   },
+   "mechanisms": [
+    "cmdline",
+    "exe",
+    "ppid",
+    "ppid+cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "garden-co/jazz": {
+   "classes": {
+    "self": 4,
+    "remote": 3,
+    "doc_mention": 1,
+    "outside_tree": 7
+   },
+   "mechanisms": [
+    "cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "gjermundgaraba/clankersuite": {
+   "classes": {
+    "inside_tree": 1
+   },
+   "mechanisms": [
+    "cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "go-to-k/cdkd": {
+   "classes": {
+    "not_a_lookup": 109,
+    "inside_tree": 1
+   },
+   "mechanisms": [
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "goat-si/goat": {
+   "classes": {
+    "doc_mention": 3,
+    "not_a_lookup": 7,
+    "inside_tree": 12,
+    "outside_tree": 4,
+    "self": 1,
+    "remote": 3
+   },
+   "mechanisms": [
+    "cmdline",
+    "exe",
+    "pgid",
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "goat-si/goat:apps/server/src/cloud/pinnedRuntime.ts",
+    "goat-si/goat:apps/server/src/cua/ComputerUseLeaseProxyCli.ts",
+    "goat-si/goat:packages/shared/src/cuaDriverManifest.ts"
+   ]
+  },
+  "halo-dev/halo": {
+   "classes": {
+    "doc_mention": 1
+   },
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "heyq02/heyq02": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "hypervel/components": {
+   "classes": {
+    "outside_tree": 4,
+    "not_a_lookup": 4,
+    "self": 1,
+    "doc_mention": 1
+   },
+   "mechanisms": [
+    "cmdline",
+    "comm"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "jacobragsdale/basis-ui": {
+   "classes": {
+    "inside_tree": 2
+   },
+   "mechanisms": [
+    "exe"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "junyudev/nodex": {
+   "classes": {
+    "inside_tree": 1,
+    "outside_tree": 1,
+    "not_a_lookup": 1,
+    "remote": 1
+   },
+   "mechanisms": [
+    "comm",
+    "exe"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "k0chiii/Refine-demo": {
+   "classes": {
+    "doc_mention": 1,
+    "outside_tree": 1,
+    "inside_tree": 1
+   },
+   "mechanisms": [
+    "cmdline",
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "kenn-io/forge": {
+   "classes": {
+    "doc_mention": 1,
+    "inside_tree": 6,
+    "remote": 7
+   },
+   "mechanisms": [
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "marimo-team/marimohub": {
+   "classes": {
+    "not_a_lookup": 1
+   },
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "mubeda/BibCode": {
+   "classes": {
+    "inside_tree": 11,
+    "self": 1,
+    "not_a_lookup": 1,
+    "outside_tree": 1,
+    "doc_mention": 49
+   },
+   "mechanisms": [
+    "-",
+    "cmdline",
+    "exe"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "mubeda/BibCode:apps/desktop/src-tauri/src/backend/ui_process_observer/linux.rs"
+   ]
+  },
+  "nkzw-tech/fate": {
+   "classes": {
+    "inside_tree": 2
+   },
+   "mechanisms": [
+    "title"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "nulab/bee": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [
+    {
+     "file": "pnpm-lock.yaml",
+     "name": "find-process",
+     "versions": [
+      "2.1.1"
+     ]
+    }
+   ],
+   "exe_outside": []
+  },
+  "onmax/comark-ui": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "pdfme/pdfme": {
+   "classes": {
+    "inside_tree": 7
+   },
+   "mechanisms": [
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "pingdotgg/t3code": {
+   "classes": {
+    "doc_mention": 2,
+    "not_a_lookup": 5,
+    "inside_tree": 10,
+    "remote": 2,
+    "outside_tree": 2,
+    "self": 2
+   },
+   "mechanisms": [
+    "cmdline",
+    "exe",
+    "pgid",
+    "ppid+cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "pingdotgg/t3code:apps/desktop/src/backend/LinuxProcessIdentity.ts",
+    "pingdotgg/t3code:apps/server/src/cloud/pinnedRuntime.ts"
+   ]
+  },
+  "pondorasti/pondorasti": {
+   "classes": {
+    "outside_tree": 2
+   },
+   "mechanisms": [
+    "comm"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "qntx/wallet": {
+   "classes": {
+    "remote": 1,
+    "inside_tree": 5
+   },
+   "mechanisms": [
+    "cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "raylee-ai/lancer": {
+   "classes": {
+    "not_a_lookup": 5,
+    "outside_tree": 1,
+    "self": 2,
+    "inside_tree": 7
+   },
+   "mechanisms": [
+    "cmdline",
+    "exe",
+    "ppid+cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "raylee-ai/lancer:apps/server/src/cloud/pinnedRuntime.ts"
+   ]
+  },
+  "remoodle/heresy": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "samebase/samebase": {
+   "classes": {
+    "doc_mention": 1,
+    "inside_tree": 1
+   },
+   "mechanisms": [
+    "cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "skygenesisenterprise/astron-collection": {
+   "classes": {
+    "outside_tree": 2
+   },
+   "mechanisms": [
+    "cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "supabitapp/supaterm": {
+   "classes": {
+    "doc_mention": 2,
+    "not_a_lookup": 5,
+    "self": 2,
+    "inside_tree": 3,
+    "outside_tree": 2
+   },
+   "mechanisms": [
+    "exe",
+    "pgid"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "supabitapp/supaterm:apps/desktop/src/backend/LinuxProcessIdentity.ts",
+    "supabitapp/supaterm:apps/server/src/service/pinnedRuntime.ts"
+   ]
+  },
+  "syumai/void-docs-ja-unofficial": {
+   "classes": {
+    "inside_tree": 3,
+    "not_a_lookup": 1
+   },
+   "mechanisms": [
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "tedix-hq/tedix": {
+   "classes": {
+    "outside_tree": 3
+   },
+   "mechanisms": [
+    "cmdline",
+    "comm"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "theogmiguel/houston": {
+   "classes": {
+    "doc_mention": 6,
+    "not_a_lookup": 5,
+    "outside_tree": 2,
+    "self": 2,
+    "inside_tree": 3
+   },
+   "mechanisms": [
+    "exe",
+    "exe+comm",
+    "ppid"
+   ],
+   "pkgs": [],
+   "exe_outside": [
+    "theogmiguel/houston:apps/desktop/native/houston-v1-cleanup/src/v1_cleanup/v1_daemon.rs",
+    "theogmiguel/houston:apps/server/src/cloud/pinnedRuntime.ts"
+   ]
+  },
+  "tyler-mitchell/type-atlas": {
+   "classes": {
+    "doc_mention": 1,
+    "outside_tree": 1
+   },
+   "mechanisms": [
+    "port/cmdline"
+   ],
+   "pkgs": [
+    {
+     "file": "package.json",
+     "section": "devDependencies",
+     "name": "find-process",
+     "range": "catalog:"
+    }
+   ],
+   "exe_outside": []
+  },
+  "ubugeeei-prod/vize": {
+   "classes": {
+    "inside_tree": 27,
+    "doc_mention": 1
+   },
+   "mechanisms": [
+    "cmdline",
+    "exe"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "uwu/flora": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [
+    {
+     "file": "pnpm-lock.yaml",
+     "name": "fkill",
+     "versions": [
+      "9.0.0"
+     ]
+    },
+    {
+     "file": "pnpm-lock.yaml",
+     "name": "process-exists",
+     "versions": [
+      "5.0.0"
+     ]
+    },
+    {
+     "file": "pnpm-lock.yaml",
+     "name": "ps-list",
+     "versions": [
+      "8.1.1"
+     ]
+    }
+   ],
+   "exe_outside": []
+  },
+  "vadimvalov/zhongwen": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "vaebe/ccui": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "vuejs-ai/vue-tui": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "x-ryoppippi/nishiki": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "xaviergonz/mobx-keystone": {
+   "classes": {},
+   "mechanisms": [],
+   "pkgs": [
+    {
+     "file": "pnpm-lock.yaml",
+     "name": "ps-list",
+     "versions": [
+      "8.1.1"
+     ]
+    }
+   ],
+   "exe_outside": []
+  },
+  "yielded-dev/sync": {
+   "classes": {
+    "outside_tree": 1
+   },
+   "mechanisms": [
+    "comm"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  },
+  "yssf-c/glui": {
+   "classes": {
+    "doc_mention": 2,
+    "not_a_lookup": 9,
+    "inside_tree": 4,
+    "outside_tree": 4
+   },
+   "mechanisms": [
+    "cmdline",
+    "exe",
+    "ppid+cmdline"
+   ],
+   "pkgs": [],
+   "exe_outside": []
+  }
+ }
+}

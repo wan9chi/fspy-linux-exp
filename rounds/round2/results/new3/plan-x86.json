@@ -1,0 +1,327 @@
+{
+ "machine": "x86",
+ "shards": 4,
+ "entries": [
+  {
+   "repo": "dineug/erd-editor",
+   "shard": 1,
+   "cost": 3302
+  },
+  {
+   "repo": "Lingwcy/eta",
+   "shard": 2,
+   "cost": 3173
+  },
+  {
+   "repo": "usekaneo/kaneo",
+   "shard": 3,
+   "cost": 2459
+  },
+  {
+   "repo": "cascivo/cascivo",
+   "shard": 4,
+   "cost": 2327
+  },
+  {
+   "repo": "openstatusHQ/health",
+   "shard": 4,
+   "cost": 2167
+  },
+  {
+   "repo": "SegaraRai/fetchlet",
+   "shard": 3,
+   "cost": 1825
+  },
+  {
+   "repo": "boardsesh/boardsesh",
+   "shard": 2,
+   "cost": 1448
+  },
+  {
+   "repo": "discordkit/discordkit",
+   "shard": 1,
+   "cost": 1362
+  },
+  {
+   "repo": "cloudflare/vinext",
+   "shard": 3,
+   "cost": 1339
+  },
+  {
+   "repo": "TypeCellOS/BlockNote",
+   "shard": 4,
+   "cost": 1300
+  },
+  {
+   "repo": "AndersCan/mantaq",
+   "shard": 2,
+   "cost": 1207
+  },
+  {
+   "repo": "jamiedavenport/stet",
+   "shard": 1,
+   "cost": 1142
+  },
+  {
+   "repo": "Moltenship/time",
+   "shard": 3,
+   "cost": 1096
+  },
+  {
+   "repo": "xaviergonz/mobx-keystone",
+   "shard": 4,
+   "cost": 913
+  },
+  {
+   "repo": "areal-project/AReaL-Harness",
+   "shard": 1,
+   "cost": 795
+  },
+  {
+   "repo": "zyyyyynnn/Prelude",
+   "shard": 2,
+   "cost": 696
+  },
+  {
+   "repo": "langgenius/dify",
+   "shard": 2,
+   "cost": 654
+  },
+  {
+   "repo": "phthalo-dev/typestyles",
+   "shard": 1,
+   "cost": 650
+  },
+  {
+   "repo": "syumai/void-docs-ja-unofficial",
+   "shard": 4,
+   "cost": 644
+  },
+  {
+   "repo": "x-ryoppippi/nishiki",
+   "shard": 3,
+   "cost": 620
+  },
+  {
+   "repo": "zintljs/zintl",
+   "shard": 2,
+   "cost": 539
+  },
+  {
+   "repo": "Absterrg0/Kurambit",
+   "shard": 1,
+   "cost": 533
+  },
+  {
+   "repo": "gajus/zod-compiler",
+   "shard": 3,
+   "cost": 526
+  },
+  {
+   "repo": "garden-co/jazz",
+   "shard": 4,
+   "cost": 515
+  },
+  {
+   "repo": "kirill-konshin/next-electron-rsc",
+   "shard": 2,
+   "cost": 515
+  },
+  {
+   "repo": "Specy/asm-editor",
+   "shard": 1,
+   "cost": 434
+  },
+  {
+   "repo": "kyu-rong/webview-ts",
+   "shard": 3,
+   "cost": 397
+  },
+  {
+   "repo": "Koutaro-Hanabusa/myslides",
+   "shard": 4,
+   "cost": 394
+  },
+  {
+   "repo": "audreyt/ethercalc",
+   "shard": 1,
+   "cost": 358
+  },
+  {
+   "repo": "ted-too/relayit",
+   "shard": 2,
+   "cost": 341
+  },
+  {
+   "repo": "everton-dgn/boilerplate_solidjs",
+   "shard": 4,
+   "cost": 308
+  },
+  {
+   "repo": "pkc918/mpc-plus",
+   "shard": 3,
+   "cost": 299
+  },
+  {
+   "repo": "marimo-team/mdx-marimo",
+   "shard": 3,
+   "cost": 285
+  },
+  {
+   "repo": "Michael-Obele/svelte-motion",
+   "shard": 4,
+   "cost": 251
+  },
+  {
+   "repo": "vite-hub/vitehub",
+   "shard": 2,
+   "cost": 226
+  },
+  {
+   "repo": "campdotdev/bones",
+   "shard": 1,
+   "cost": 218
+  },
+  {
+   "repo": "allure-framework/allure-js",
+   "shard": 1,
+   "cost": 216
+  },
+  {
+   "repo": "nkzw-tech/codiff",
+   "shard": 2,
+   "cost": 154
+  },
+  {
+   "repo": "lyufan610610-cpu/dify-showcase",
+   "shard": 4,
+   "cost": 147
+  },
+  {
+   "repo": "hamedniroomand/nuxt-layerscope",
+   "shard": 3,
+   "cost": 145
+  },
+  {
+   "repo": "aidenybai/cnfast",
+   "shard": 2,
+   "cost": 143
+  },
+  {
+   "repo": "stefvw93/wych",
+   "shard": 4,
+   "cost": 138
+  },
+  {
+   "repo": "pradel/stackspulse",
+   "shard": 3,
+   "cost": 135
+  },
+  {
+   "repo": "heyq02/heyq02",
+   "shard": 1,
+   "cost": 125
+  },
+  {
+   "repo": "yielded-dev/sync",
+   "shard": 2,
+   "cost": 123
+  },
+  {
+   "repo": "ltruchot/seed-pixi-typescript",
+   "shard": 4,
+   "cost": 122
+  },
+  {
+   "repo": "yangshun/tilery",
+   "shard": 3,
+   "cost": 119
+  },
+  {
+   "repo": "besscroft/etf",
+   "shard": 1,
+   "cost": 114
+  },
+  {
+   "repo": "eersnington/sideffect",
+   "shard": 2,
+   "cost": 101
+  },
+  {
+   "repo": "braintrustdata/agentbehavior",
+   "shard": 4,
+   "cost": 95
+  },
+  {
+   "repo": "K-Mistele/stegosaurus",
+   "shard": 3,
+   "cost": 93
+  },
+  {
+   "repo": "wobsoriano/trpc-nuxt",
+   "shard": 1,
+   "cost": 92
+  },
+  {
+   "repo": "uinaf/design",
+   "shard": 2,
+   "cost": 92
+  },
+  {
+   "repo": "aidenybai/tailwind-stylex",
+   "shard": 4,
+   "cost": 89
+  },
+  {
+   "repo": "gitify-app/gitify",
+   "shard": 3,
+   "cost": 86
+  },
+  {
+   "repo": "chlbri/new-package",
+   "shard": 1,
+   "cost": 82
+  },
+  {
+   "repo": "awaiden/dialex",
+   "shard": 4,
+   "cost": 82
+  },
+  {
+   "repo": "ches3/anideck",
+   "shard": 2,
+   "cost": 75
+  },
+  {
+   "repo": "danieljvdm/effect-cf",
+   "shard": 1,
+   "cost": 71
+  },
+  {
+   "repo": "svar-widgets/calendar",
+   "shard": 3,
+   "cost": 66
+  },
+  {
+   "repo": "diegoavalon/pulse",
+   "shard": 2,
+   "cost": 65
+  },
+  {
+   "repo": "TituxMetal/FORK-ardoise",
+   "shard": 3,
+   "cost": 65
+  },
+  {
+   "repo": "svar-widgets/grid",
+   "shard": 4,
+   "cost": 62
+  }
+ ],
+ "shard_secs": [
+  9494,
+  9552,
+  9555,
+  9554
+ ]
+}

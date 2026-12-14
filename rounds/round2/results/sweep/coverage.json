@@ -1,0 +1,56 @@
+{
+ "machines": {
+  "vm": {
+   "queue": "harness2/queues/vm.jsonl",
+   "entries": 209,
+   "totals": {
+    "done": 149,
+    "trimmed (arm-only on aarch64)": 60
+   },
+   "by_prio": {
+    "done/prio0": 55,
+    "done/prio1": 35,
+    "done/prio2": 39,
+    "trimmed (arm-only on aarch64)/prio2": 43,
+    "done/prio3": 20,
+    "trimmed (arm-only on aarch64)/prio4": 17
+   },
+   "unfinished": []
+  },
+  "arm": {
+   "queue": "harness2/queues/arm.jsonl",
+   "entries": 189,
+   "totals": {
+    "done": 173,
+    "fail": 16
+   },
+   "by_prio": {
+    "done/prio0": 55,
+    "done/prio1": 35,
+    "done/prio2": 82,
+    "done/prio4": 1,
+    "fail/prio4": 16
+   },
+   "unfinished": []
+  },
+  "x86": {
+   "queue": "harness2/queues/x86.jsonl",
+   "entries": 355,
+   "totals": {
+    "done": 324,
+    "fail": 31
+   },
+   "by_prio": {
+    "done/prio0": 92,
+    "fail/prio0": 1,
+    "done/prio1": 77,
+    "done/prio2": 132,
+    "done/prio3": 20,
+    "done/prio4": 3,
+    "fail/prio4": 30
+   },
+   "unfinished": []
+  }
+ },
+ "notes": []
+}
